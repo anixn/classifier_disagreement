@@ -1,0 +1,18 @@
+{
+  "n_months_total": 144,
+  "n_months_valid": 135,
+  "first_month": "2013-04",
+  "last_month": "2024-12",
+  "pairs": [
+    "CART-MD",
+    "CART-NB",
+    "CART-RF",
+    "MD-NB",
+    "MD-RF",
+    "NB-RF"
+  ],
+  "x_max_ha": 9076.0,
+  "y_min_ha": -5495.0,
+  "y_max_ha": 5509.0,
+  "source_dir": "202609_Code_Rectified/GEE_rectified"
+}

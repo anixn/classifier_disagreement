@@ -1,0 +1,583 @@
+---
+title: Figure set the narratives
+author: Ankit Deshmukh
+date: 2026-08-16
+# bibliography: ./bibliography.bib
+---
+
+## Required Libraries
+
+```{r}
+library(terra) # raster handling (modern replacement for 'raster')
+library(tidyverse) # ggplot2, dplyr, tidyr
+library(patchwork) # multi-panel layouts
+library(ggplotify) # convert base plots to ggplot objects
+library(colorspace) # perceptually uniform color palettes
+library(Kendall) # Mann-Kendall test
+library(broom) # tidy model outputs
+```
+
+---
+
+## A. Spatial Disagreement Map (4-Panel Figure)
+
+**What it shows:** (1) Landsat false-color context, (2) a single classifier for reference, (3) the disagreement index $D(\mathbf{x})$, and (4) the ensemble persistence $P(\mathbf{x},t)$ decomposed into stable vs. uncertain zones.
+
+**Key calculations:**
+- $P(\mathbf{x},t) = \frac{1}{4}\sum_{c}\hat{y}_c \in \{0, 0.25, 0.5, 0.75, 1\}$
+- $D(\mathbf{x}) = \frac{1}{6}\sum_{a<b} |\hat{y}_a - \hat{y}_b|$  (6 pairwise combinations)
+
+```{r}
+# ============================================================
+# 1. LOAD DATA FOR A REPRESENTATIVE MONTH (e.g., monsoon)
+# ============================================================
+# Replace with your GEE-exported GeoTIFFs. Stack order must match.
+landsat <- rast("./data/diag/landsat_2020_08.tif") # B2,B3,B4,B5,B6,B7
+# names(landsat) <- c("SR_B2","SR_B3","SR_B4","SR_B5","SR_B6","SR_B7")
+
+# Binary classifier rasters: 1 = water, 0 = non-water
+cart <- rast("./data/diag/CART_2020_08.tif")
+md <- rast("./data/diag/MD_2020_08.tif")
+nb <- rast("./data/diag/NB_2020_08.tif")
+rf <- rast("./data/diag/RF_2020_08.tif")
+shp <- vect("./data/Study_Area_Shp/Ward_Ahm.shp")
+# Ensure identical extent and resolution
+class_stack <- c(cart, md, nb, rf)
+names(class_stack) <- c("CART", "MD", "NB", "RF")
+class_stack <- clamp(class_stack, 0, 1)
+
+# ============================================================
+# 2. COMPUTE P(x,t) AND D(x)
+# ============================================================
+# Ensemble persistence score
+P <- mean(class_stack)
+names(P) <- "Persistence"
+
+# Pairwise disagreement index (6 pairs for 4 classifiers)
+d12 <- abs(class_stack[[1]] - class_stack[[2]])
+d13 <- abs(class_stack[[1]] - class_stack[[3]])
+d14 <- abs(class_stack[[1]] - class_stack[[4]])
+d23 <- abs(class_stack[[2]] - class_stack[[3]])
+d24 <- abs(class_stack[[2]] - class_stack[[4]])
+d34 <- abs(class_stack[[3]] - class_stack[[4]])
+
+D <- (d12 + d13 + d14 + d23 + d24 + d34) / 6
+names(D) <- "Disagreement"
+
+# ============================================================
+# 3. PREPARE DATA FRAMES FOR GGPLOT
+# ============================================================
+# Panel A: False-color composite (R=SWIR1/B6, G=NIR/B5, B=Red/B4)
+rgb_stack <- c(landsat[["SR_B6"]], landsat[["SR_B5"]], landsat[["SR_B4"]])
+rgb_stack <- stretch(rgb_stack, minq = 0.02, maxq = 0.98)
+
+# Panel B: RF reference map
+rf_df <- as.data.frame(class_stack[[4]], xy = TRUE) %>%
+  rename(water = RF) %>%
+  mutate(water = factor(water, levels = c(0, 1), labels = c("Non-water", "Water")))
+
+# Panel C: Disagreement heatmap
+D_df <- as.data.frame(D, xy = TRUE)
+
+# Panel D: Persistence / consensus map
+P_df <- as.data.frame(P, xy = TRUE) %>%
+  mutate(
+    zone = case_when(
+      Persistence == 0 ~ "Dry consensus",
+      Persistence == 0.25 ~ "Rare water (1/4)",
+      Persistence == 0.5 ~ "Maximum disagreement (2/4)",
+      Persistence == 0.75 ~ "Likely water (3/4)",
+      Persistence == 1 ~ "Stable water (4/4)"
+    ),
+    zone = factor(zone, levels = c(
+      "Dry consensus", "Rare water (1/4)",
+      "Maximum disagreement (2/4)",
+      "Likely water (3/4)", "Stable water (4/4)"
+    ))
+  )
+
+# ============================================================
+# 4. BUILD PANELS
+# ============================================================
+# Panel A: RGB composite via base R plotRGB, converted to ggplot
+library(tidyterra) # add this to your library list
+
+# Panel A: RGB composite using tidyterra
+pA <- ggplot() +
+  geom_spatraster_rgb(
+    data = rgb_stack, r = 1, g = 2, b = 3,
+    max_col_value = 1
+  ) +
+  coord_sf() +
+  geom_spatvector(data = shp, fill = NA, color = "#9797979d", linewidth = 0.6) +
+  theme_void() +
+  labs(title = "A | Landsat-8 False Color (R=SWIR1, G=NIR, B=Red)")
+
+# Panel B: RF classification
+pB <- ggplot(rf_df, aes(x = x, y = y, fill = water)) +
+  geom_raster() +
+  scale_fill_manual(values = c("Non-water" = "grey90", "Water" = "steelblue3")) +
+  # coord_equal() +
+  geom_spatvector(data = shp, fill = NA, color = "#0f0f0f9d", linewidth = 0.6, inherit.aes = FALSE) +
+  theme_void() +
+  theme(legend.position = "bottom", plot.title = element_text(size = 11, face = "bold")) +
+  labs(title = "B | Random Forest Water Map", fill = "RF Class")
+
+# Panel C: Disagreement Index D(x)
+pC <- ggplot(D_df, aes(x = x, y = y, fill = Disagreement)) +
+  geom_raster() +
+  scale_fill_continuous_sequential(
+    palette = "YlOrRd", rev = FALSE,
+    limits = c(0, 0.7),
+    labels = scales::percent_format(accuracy = 1),
+    name = "D(x)"
+  ) +
+  # coord_equal()  # <-- remove this line
+  geom_spatvector(
+    data = shp,
+    fill = NA,
+    color = "#fdfdfd",
+    linewidth = 0.6,
+    inherit.aes = FALSE # <-- prevents inheritance of x/y
+  ) +
+  theme_void() +
+  theme(legend.position = "bottom", plot.title = element_text(size = 11, face = "bold")) +
+  labs(
+    title = "C | Classifier Disagreement Index",
+    subtitle = "0 = unanimous, 0.67 = 2-vs-2 split"
+  )
+
+# Panel D: Persistence Score P(x,t)
+pD <- ggplot(P_df, aes(x = x, y = y, fill = zone)) +
+  geom_raster() +
+  scale_fill_manual(
+    values = c(
+      "Dry consensus" = "grey90",
+      "Rare water (1/4)" = "#FEE090",
+      "Maximum disagreement (2/4)" = "#D73027",
+      "Likely water (3/4)" = "#74ADD1",
+      "Stable water (4/4)" = "#053061"
+    ),
+    name = "P(x,t)"
+  ) +
+  coord_equal() +
+  geom_spatvector(
+    data = shp,
+    fill = NA,
+    color = "#030303",
+    linewidth = 0.3,
+    inherit.aes = FALSE # <-- prevents inheritance of x/y
+  ) +
+  theme(legend.position = "bottom", plot.title = element_text(size = 11, face = "bold")) +
+  theme_void() +
+  theme(legend.position = "bottom", plot.title = element_text(size = 11, face = "bold")) +
+  labs(
+    title = "D | Ensemble Persistence Score",
+    subtitle = "Unanimous water = physically persistent; 0.5 = spectrally ambiguous"
+  )
+
+# ============================================================
+# 5. EXPORT
+# ============================================================
+ggsave("Figure_A_Spatial_Disagreement-1.svg", pA, width = 8, height = 8, dpi = 150, bg = "white")
+ggsave("Figure_A_Spatial_Disagreement-2.svg", pB, width = 8, height = 8, dpi = 150, bg = "white")
+ggsave("Figure_A_Spatial_Disagreement-3.svg", pC, width = 8, height = 8, dpi = 150, bg = "white")
+ggsave("Figure_A_Spatial_Disagreement-4.svg", pD, width = 8, height = 8, dpi = 150, bg = "white")
+```
+
+**Pro tip:** Choose a **monsoon or post-monsoon month** for this figure. Dry-season maps show near-unanimous non-water and make the disagreement visually invisible. August 2020 is ideal for Ahmedabad.
+
+
+
+
+---
+
+## B. Decision Boundary Geometry in Feature Space
+
+Since your models were likely trained in GEE, the most practical R approach is to **sample pixels from your rasters** and visualize where each classifier partitions the $(\text{NDWI}, \text{MNDWI})$ plane. If you exported NDWI/MNDWI rasters, this requires no model objects in R.
+
+```{r}
+# ============================================================
+# FULL WORKING CODE FOR FIGURE B – ENHANCED AESTHETICS
+# ============================================================
+
+# 1. Libraries (ensure these are installed)
+library(terra)
+library(tidyverse)
+library(mgcv)
+library(viridis)
+library(patchwork) # optional, but included if used elsewhere
+
+# 2. Load feature rasters and classifications (same as in your original)
+ndwi <- landsat$NDWI
+mndwi <- landsat$MNDWI
+otsu <- rast("./data/diag/Otsu_2020_08.tif") # training-free reference
+
+# class_stack is already defined from CART, MD, NB, RF
+feat_stack <- c(ndwi, mndwi, class_stack, otsu)
+names(feat_stack) <- c("NDWI", "MNDWI", "CART", "MD", "NB", "RF", "Otsu")
+
+# 3. Regular sample (8000 points) – same as before
+set.seed(42)
+samp <- spatSample(feat_stack, size = 8000, method = "regular", as.df = TRUE, xy = FALSE) %>%
+  drop_na() %>%
+  mutate(Otsu_label = factor(Otsu, levels = c(0, 1), labels = c("Land", "Water")))
+
+# 4. Long format for faceting
+samp_long <- samp %>%
+  pivot_longer(cols = c(CART, MD, NB, RF), names_to = "Classifier", values_to = "Pred") %>%
+  mutate(
+    Classifier = factor(Classifier, levels = c("CART", "MD", "NB", "RF")),
+    Pred_label = factor(Pred, levels = c(0, 1), labels = c("Non-water", "Water"))
+  )
+
+# 5. Define prediction grid (fine resolution for smooth contours)
+grid_ndwi <- seq(-0.5, 0.5, length.out = 200)
+grid_mndwi <- seq(-0.6, 0.6, length.out = 200)
+pred_grid <- expand.grid(NDWI = grid_ndwi, MNDWI = grid_mndwi)
+
+# 6. Fit GAM for each classifier and predict on the grid
+prob_list <- list()
+for (cl in c("CART", "MD", "NB", "RF")) {
+  df <- samp_long %>% filter(Classifier == cl)
+  # Skip if only one class (should not happen with 8000 points)
+  if (length(unique(df$Pred)) < 2) {
+    message(paste("Skipping", cl, "- only one class present"))
+    next
+  }
+  # Fit GAM with thin-plate spline; adjust k to control smoothness
+  gam_fit <- gam(Pred ~ s(NDWI, MNDWI, bs = "tp", k = 40),
+    data = df, family = binomial(), method = "REML"
+  )
+  # Predict probabilities
+  pred_grid$prob <- predict(gam_fit, newdata = pred_grid, type = "response")
+  pred_grid$Classifier <- cl
+  prob_list[[cl]] <- pred_grid
+}
+prob_df <- bind_rows(prob_list)
+
+# 7. Set Otsu threshold (adjust if needed)
+otsu_threshold <- -0.0918099825
+
+# 8. Create the enhanced plot
+pB <- ggplot() +
+
+  # Background probability raster (viridis colour scale)
+  geom_raster(
+    data = prob_df,
+    aes(x = NDWI, y = MNDWI, fill = prob)
+  ) +
+  scale_fill_viridis_c(
+    option = "magma", # try "plasma", "inferno", or "viridis"
+    direction = -1, # dark (0) → light (1)
+    limits = c(0, 1),
+    name = "P(Water)",
+    guide = guide_colorbar(
+      barwidth = unit(8, "cm"),
+      barheight = unit(0.4, "cm"),
+      title.position = "top"
+    )
+  ) +
+
+  # Water points (observed) – more visible with border and semi‑transparency
+  geom_point(
+    data = subset(samp_long, Pred == 1),
+    aes(x = NDWI, y = MNDWI),
+    color = "white", # outline
+    fill = "dodgerblue3",
+    shape = 21, # filled circle with border
+    alpha = 0.6,
+    size = 1.2,
+    stroke = 0.2
+  ) +
+
+  # Decision boundary at P = 0.5 – bold black line
+  geom_contour(
+    data = prob_df,
+    aes(x = NDWI, y = MNDWI, z = prob),
+    breaks = 0.5,
+    color = "#6fff0f",
+    linewidth = 1.2
+  ) +
+
+  # Otsu threshold line – dashed red
+  geom_hline(
+    yintercept = otsu_threshold,
+    linetype = "dashed",
+    color = "firebrick",
+    linewidth = 1.0
+  ) +
+
+  # Facet with custom labels that describe the geometry
+  facet_wrap(
+    ~Classifier,
+    nrow = 2,
+    labeller = labeller(
+      Classifier = c(
+        "CART" = "CART (Staircase)",
+        "MD"   = "MD (Linear)",
+        "NB"   = "NB (Conic)",
+        "RF"   = "RF (Flexible)"
+      )
+    )
+  ) +
+
+  # Axes limits and expansion
+  coord_cartesian(xlim = c(-0.5, 0.5), ylim = c(-0.6, 0.6), expand = FALSE) +
+
+  # Enhanced theme: larger axis ticks, readable text, clean grid
+  theme_minimal(base_size = 14) +
+  theme(
+    strip.text = element_text(face = "bold", size = 14),
+    panel.border = element_rect(fill = NA, color = "black", linewidth = 0.8),
+    panel.grid.minor = element_blank(),
+    panel.grid.major = element_line(color = "grey90", linewidth = 0.2),
+    axis.ticks = element_line(color = "black", linewidth = 0.5),
+    axis.ticks.length = unit(0.2, "cm"),
+    axis.text = element_text(size = 12, color = "black"),
+    axis.title = element_text(size = 14, face = "bold"),
+    legend.position = "bottom",
+    legend.title = element_text(size = 12, face = "bold"),
+    legend.text = element_text(size = 10),
+    plot.title = element_text(size = 16, face = "bold", hjust = 0.5),
+    plot.subtitle = element_text(size = 13, hjust = 0.5),
+    plot.caption = element_text(size = 10, hjust = 0)
+  ) +
+
+  # Labels
+  labs(
+    title = "Classifier Decision Geometry in NDWI–MNDWI Feature Space",
+    subtitle = "Colour = predicted probability of water; Green contour = P(Water) = 0.5 boundary; red dashed = Otsu MNDWI threshold",
+    x = "NDWI",
+    y = "MNDWI",
+    caption = "Each panel reveals the distinct geometric signature of the classifier: CART – staircase, MD – linear, NB – conic/elliptical, RF – flexible non‑linear."
+  )
+
+# 9. Save the figure
+ggsave("Figure_B_Enhanced.svg", pB, width = 12, height = 10, dpi = 350, bg = "white")
+
+# 10. Display the plot (optional)
+print(pB)
+```
+
+
+
+**If you want true decision surfaces** (not sampled points): Export a regular grid of NDWI/MNDWI values from GEE with classifier predictions as a CSV, then use `geom_raster(aes(fill=Pred))` instead of `geom_point`.
+
+---
+
+## C. Trend Vulnerability & Climate Sensitivity Dashboard
+
+This is a 4-panel summary that operationalizes Equations 5–8 from your theory section. Assumes a tidy CSV with monthly data.
+
+```{r}
+# ============================================================
+# 1. LOAD MONTHLY TIME SERIES FROM EXCEL
+# ============================================================
+library(readxl) # make sure this is installed
+
+# Read the "Area_Monthly" sheet
+ts_data_raw <- read_excel("./WA_Class_300.xlsx", sheet = "Monthly_Avg", na = c("", "NA", "NULL", "N/A"))
+
+# Create a proper date column from year/month
+ts_data_raw <- ts_data_raw %>%
+  mutate(date = as.Date(paste(year, month, "01", sep = "-")))
+
+# Pivot to long format: one row per classifier per month
+ts_data <- ts_data_raw %>%
+  select(
+    date, seasons, precipitation_mm_mon, Temperature,
+    wa_cart_ha, wa_md_ha, wa_nb_ha, wa_rf_ha, wa_otsu_ha
+  ) %>%
+  pivot_longer(
+    cols = starts_with("wa_"),
+    names_to = "classifier",
+    values_to = "water_area"
+  ) %>%
+  mutate(
+    classifier = recode(classifier,
+      wa_cart_ha = "CART",
+      wa_md_ha   = "MD",
+      wa_nb_ha   = "NB",
+      wa_rf_ha   = "RF",
+      wa_otsu_ha = "Otsu"
+    )
+  ) %>%
+  rename(
+    precipitation = precipitation_mm_mon,
+    temperature = Temperature
+  ) %>%
+  # Keep only complete cases for the variables needed in regressions
+  # (Otsu will have NAs, but we keep them for now)
+  filter(!is.na(water_area)) # water_area is always present for CART/MD/NB/RF
+
+# Separate Otsu from classifier data for reference
+otsu_data <- ts_data %>% filter(classifier == "Otsu")
+classifier_data <- ts_data %>% filter(classifier != "Otsu")
+
+# ============================================================
+# 2. PANEL 1: Inter-classifier standard deviation over time
+# ============================================================
+sigma_df <- classifier_data %>%
+  group_by(date) %>%
+  summarise(
+    sigma_delta_A = sd(water_area, na.rm = TRUE),
+    mean_area = mean(water_area, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+pC1 <- ggplot(sigma_df, aes(x = date, y = sigma_delta_A)) +
+  geom_ribbon(aes(ymin = 0, ymax = sigma_delta_A), fill = "coral", alpha = 0.3) +
+  geom_line(color = "firebrick", linewidth = 0.8) +
+  geom_hline(aes(yintercept = mean(sigma_delta_A, na.rm = TRUE)), linetype = "dotted") +
+  theme_minimal() +
+  labs(
+    title = "A | Temporal Dynamics of Classifier Disagreement",
+    subtitle = expression(paste("Inter-classifier std. dev. ", sigma[Delta * A], "(t)")),
+    y = expression(sigma[Delta * A] ~ "(ha)"), x = ""
+  )
+
+# ============================================================
+# 3. PANEL 2: Trend Vulnerability V_trend
+# ============================================================
+# Compute slope for each classifier (linear) – using all available months
+trend_slopes <- classifier_data %>%
+  group_by(classifier) %>%
+  summarise(
+    slope = coef(lm(water_area ~ as.numeric(date)))[2],
+    .groups = "drop"
+  )
+
+# True slope: use Otsu if available (and has at least 2 non‑NA points)
+if (nrow(otsu_data) >= 2 && sum(!is.na(otsu_data$water_area)) >= 2) {
+  true_slope <- coef(lm(water_area ~ as.numeric(date), data = otsu_data))[2]
+} else {
+  # Fallback: ensemble mean slope (average of classifier slopes)
+  true_slope <- mean(trend_slopes$slope)
+}
+
+sigma_slopes <- sd(trend_slopes$slope)
+
+V_trend_df <- trend_slopes %>%
+  mutate(
+    V_trend = abs(slope - true_slope) / abs(true_slope),
+    threshold = 1.0
+  )
+
+pC2 <- ggplot(V_trend_df, aes(x = classifier, y = V_trend, fill = V_trend > 1)) +
+  geom_col(color = "black", linewidth = 0.3) +
+  geom_hline(yintercept = 1, linetype = "dashed", color = "red", linewidth = 0.8) +
+  scale_fill_manual(
+    values = c("TRUE" = "coral", "FALSE" = "steelblue"),
+    labels = c("V < 1", "V > 1"), name = "Dominance"
+  ) +
+  theme_minimal() +
+  labs(
+    title = "B | Trend Vulnerability",
+    subtitle = "V_trend > 1: classifier spread dominates true signal",
+    y = expression(V[trend]), x = ""
+  )
+
+# ============================================================
+# 4. PANEL 3: Climate Sensitivity Coefficients
+# ============================================================
+# Use classifier data (Otsu excluded, but you could include if desired)
+clim_reg <- classifier_data %>%
+  group_by(classifier) %>%
+  summarise(
+    beta_temp = coef(lm(water_area ~ temperature))[2],
+    beta_precip = coef(lm(water_area ~ precipitation))[2],
+    .groups = "drop"
+  ) %>%
+  pivot_longer(
+    cols = c(beta_temp, beta_precip),
+    names_to = "driver",
+    values_to = "beta"
+  ) %>%
+  mutate(driver = recode(driver, beta_temp = "Temperature", beta_precip = "Precipitation"))
+
+pC3 <- ggplot(clim_reg, aes(x = classifier, y = beta, fill = classifier)) +
+  geom_col(color = "black", linewidth = 0.3, show.legend = FALSE) +
+  geom_hline(yintercept = 0, linetype = "solid", color = "grey40") +
+  facet_wrap(~driver, scales = "free_y") +
+  scale_fill_brewer(palette = "Set2") +
+  theme_minimal() +
+  theme(strip.text = element_text(face = "bold", size = 11)) +
+  labs(
+    title = "C | Classifier-Specific Climate Sensitivity",
+    subtitle = expression(paste("Regression coefficients ", beta[clim])),
+    y = expression(beta ~ "(ha / unit climate)"), x = ""
+  )
+
+# ============================================================
+# 5. PANEL 4: Sensitivity Robustness Ratio ρ^clim
+# ============================================================
+rho_df <- clim_reg %>%
+  group_by(driver) %>%
+  summarise(
+    beta_bar = mean(beta, na.rm = TRUE),
+    beta_min = min(beta, na.rm = TRUE),
+    beta_max = max(beta, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  mutate(
+    Delta_beta = beta_max - beta_min,
+    rho = abs(beta_bar) / (Delta_beta / 2),
+    robust = ifelse(rho > 1, "Robust (ρ > 1)", "Unstable (ρ < 1)")
+  )
+
+pC4 <- ggplot(rho_df, aes(x = driver, y = rho, fill = robust)) +
+  geom_col(color = "black", linewidth = 0.3, width = 0.6) +
+  geom_hline(yintercept = 1, linetype = "dashed", color = "red", linewidth = 0.8) +
+  scale_fill_manual(values = c(
+    "Robust (ρ > 1)" = "darkgreen",
+    "Unstable (ρ < 1)" = "darkorange"
+  )) +
+  coord_cartesian(ylim = c(0, max(rho_df$rho, na.rm = TRUE) * 1.2)) +
+  theme_minimal() +
+  labs(
+    title = "D | Climate Sensitivity Robustness",
+    subtitle = expression(paste("Signal-to-noise ratio ", rho[clim], " = |", bar(beta), "| / (", Delta * beta / 2, ")")),
+    y = expression(rho[clim]), x = "Climate Driver"
+  ) +
+  theme(legend.position = "bottom")
+
+# ============================================================
+# 6. COMBINE DASHBOARD
+# ============================================================
+combined_C <- (pC1 + pC2) / (pC3 + pC4) +
+  plot_annotation(
+    title = "Classifier-Induced Uncertainty in Hydrological Interpretation",
+    subtitle = "Ahmedabad Water Area | 2013–2024",
+    theme = theme(plot.title = element_text(face = "bold", size = 14))
+  )
+
+ggsave("Figure_C_Dashboard.svg", combined_C, width = 12, height = 10, dpi = 300)
+```
+---
+
+## GEE → R Export Checklist
+
+To make the above code run without friction, ensure your GEE exports follow this naming:
+
+| Export | File name example | Bands / Columns |
+|--------|-------------------|-----------------|
+| Landsat SR | `landsat_YYYY_MM.tif` | B2,B3,B4,B5,B6,B7 |
+| Classifier binary | `{CLASS}_YYYY_MM.tif` | Single band: 0 or 1 |
+| NDWI / MNDWI | `NDWI_YYYY_MM.tif`, `MNDWI_YYYY_MM.tif` | Single band |
+| Otsu reference | `Otsu_YYYY_MM.tif` | Single band: 0 or 1 |
+| Time series CSV | `monthly_summary.csv` | `date, classifier, water_area, temperature, precipitation, [otsu]` |
+
+**Critical:** All rasters for the same month must have **identical CRS, extent, and resolution** before stacking. Use `terra::project()` and `terra::resample()` if needed.
+
+---
+
+## What These Figures Prove in Your Narrative
+
+| Figure | Theoretical Link | Narrative Function |
+|--------|------------------|-------------------|
+| **A** | Eqs. 3–4 (Areal uncertainty from boundary geometry) | *Shows* that disagreement is not random noise but topologically structured at land-water transitions. The red "Maximum disagreement" pixels in Panel D are your empirical proof of Eq. 4. |
+| **B** | Eq. 2 (Unified discriminant geometry) | Makes the "algorithmic signature" concept visible. The reader sees CART's staircase, RF's smooth curve, and Otsu's rigid horizontal line in the same plane. |
+| **C** | Eqs. 5–8 (Vulnerability & robustness metrics) | Operationalizes your entire theoretical framework. Instead of asking readers to trust equations, you render them as a single-page diagnostic dashboard. |
+
+Remove the descriptive hydrographs (Figures 5–10 from your original draft) and replace them with these three. Your manuscript will argue, not merely describe.

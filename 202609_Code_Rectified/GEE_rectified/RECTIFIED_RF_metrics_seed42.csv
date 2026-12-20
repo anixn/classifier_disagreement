@@ -1,0 +1,2 @@
+system:index,Kappa,OA,classifier,seed,test_points,test_samples,train_points,train_samples,.geo
+0,0.8864583477594901,0.9433135425501837,RF,42,60,7074,240,28376,"{""type"":""MultiPoint"",""coordinates"":[]}"

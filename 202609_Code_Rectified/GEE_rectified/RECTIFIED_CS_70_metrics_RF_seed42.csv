@@ -1,0 +1,2 @@
+system:index,Kappa,OA,classifier,seed,test_samples,threshold,.geo
+0,0.8864583477594901,0.9433135425501837,RF,42,7074,70,"{""type"":""MultiPoint"",""coordinates"":[]}"

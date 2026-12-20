@@ -1,0 +1,57 @@
+{
+  "valid_pixels_aoi": 350481,
+  "outside_or_cloud_masked_pixels_aoi": 193537,
+  "aoi_pixels": 544018,
+  "water_pixels": {
+    "CART": 28059,
+    "MD": 18434,
+    "NB": 20205,
+    "RF": 18594
+  },
+  "P_counts": {
+    "0.0": 308887,
+    "0.25": 21328,
+    "0.5": 4453,
+    "0.75": 8194,
+    "1.0": 7619
+  },
+  "D_counts": {
+    "0.0": 316506,
+    "0.5": 29522,
+    "0.6667": 4453
+  },
+  "regions": {
+    "region1": {
+      "lon": 72.6094,
+      "lat": 22.983,
+      "half": 0.025,
+      "title": "Region 1 (eastern urban area)"
+    },
+    "region2": {
+      "lon": 72.5494,
+      "lat": 23.063,
+      "half": 0.025,
+      "title": "Region 2 (central riverfront area)"
+    }
+  },
+  "colours": {
+    "RF_nonwater": "#E6E6E6",
+    "RF_water": "#2B8CBE",
+    "P_dry": "#D9D9D9",
+    "P_ambiguous": "#D73027",
+    "P_unanimous": "#08306B",
+    "D_ramp": [
+      "#FFFFCC",
+      "#FED976",
+      "#FD8D3C",
+      "#E31A1C",
+      "#7F0000"
+    ]
+  },
+  "raster_extent": {
+    "lon_min": 72.449037832711,
+    "lon_max": 72.701554259077,
+    "lat_max": 23.140691550447286,
+    "lat_min": 22.913777109678694
+  }
+}

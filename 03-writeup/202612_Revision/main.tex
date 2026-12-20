@@ -1,0 +1,620 @@
+%% Manuscript converted from Manuscript_R0.docx to the Springer Nature sn-jnl LaTeX template.
+\documentclass[pdflatex,sn-nature]{sn-jnl}
+
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{xcolor}
+\usepackage{textcomp}
+\usepackage{booktabs}
+\usepackage{array}
+
+\renewcommand{\figurename}{Figure}
+
+\raggedbottom
+\setcounter{secnumdepth}{0}
+
+\begin{document}
+
+\title[Classifier-dependent uncertainty in urban surface water monitoring]{Machine Learning Classifier-Dependent Uncertainty in Satellite-Based Urban Surface Water Monitoring and Hydrological Interpretation}
+
+\author*[1]{\fnm{Ankit} \sur{Deshmukh}}\email{Deshmukh.acad@gmail.com}
+
+\author*[2]{\fnm{Shreekant} \sur{Varshney}}\email{skvarshney91@gmail.com}
+
+\author[3]{\fnm{Anoop M} \sur{Abraham}}
+
+\author*[4]{\fnm{Mykhailo} \sur{Panchyk}}\email{PanchikMV@i.ua}
+
+\affil*[1]{\orgdiv{Department of Civil Engineering}, \orgname{School of Technology, Pandit Deendayal Energy University}, \orgaddress{\city{Gandhinagar}, \postcode{382426}, \country{India}}}
+
+\affil[2]{\orgdiv{Department of Mathematics}, \orgname{School of Technology, Pandit Deendayal Energy University}, \orgaddress{\city{Gandhinagar}, \postcode{382426}, \country{India}}}
+
+\affil[3]{\orgdiv{Hourani Center for Applied Scientific Research}, \orgname{Al-Ahliyya Amman University}, \orgaddress{\city{Amman}, \country{Jordan}}}
+
+\affil[4]{\orgdiv{Department of Theoretical Electrical Engineering and Diagnostics of Electrical Equipment}, \orgname{Institute of Electrodynamics, National Academy of Sciences of Ukraine}, \orgaddress{\street{Beresteyskiy, 56}, \city{Kyiv}, \postcode{03057}, \country{Ukraine}}}
+
+\abstract{\textcolor{blue}{Machine learning classifiers are widely used to map urban surface water, but studies rarely ask how classifier choice alters hydrological interpretation. Using a 12-year (2013--2024) Landsat record of surface reflectance (B2--B7), NDWI and MNDWI over Ahmedabad, India, we compare four classifiers with distinct decision boundaries: CART, Minimum Distance, Na\"{\i}ve Bayes and Random Forest. All four achieved 92.7--94.3\% overall accuracy on common point-month test observations, yet produced divergent water-area series. All showed significant increasing trends in the monthly-average series after cloud-cover checks (annual median composites retained significant trends for CART and MD, with positive but non-significant trends for NB and RF), and temperature showed a robust negative association with water area. The apparent negative precipitation sensitivity was largely a cloud-masking artifact: the mean valid-area fraction fell from 0.97 in summer to 0.70 in monsoon, and precipitation slopes became positive after coverage correction. Disagreement was concentrated along land--water transitions rather than distributed randomly. These results show that classifier selection is not a neutral technical choice and that classifier disagreement should be quantified explicitly in satellite-based surface-water monitoring.}}
+\keywords{Surface water mapping; Machine learning classifiers; Spatiotemporal dynamics; Uncertainty quantification; Classifier consensus; Climate variability in semi-arid regions}
+
+\maketitle
+
+\section{Introduction}\label{introduction}
+
+Global semi-arid urban water monitoring faces complex challenges driven by rapid urbanization, intermittent water bodies, and climate variability, which collectively act as primary drivers of hydrological stress \citep{acuna2014should,fletcherUnderstandingManagementModelling2013,seto2012global,walsh2005urban}. Existing urban water studies primarily focus on classification accuracy but rarely investigate how classifier selection alters hydrological interpretation. This oversight is critical, as climate change poses a greater threat primarily in arid and semi-arid regions, characterized by an increased frequency of drought and dry spells \citep{abatzoglou2011Climate,saharwardi2022Understanding,ullah2022Projected}. According to the Intergovernmental Panel on Climate Change (IPCC), arid and semi-arid regions, which constitute 40\% of the world's land surface, are particularly sensitive to climate change consequences \citep{mirzabaev2022deserts,portner2022climate}. Global climate change, along with land use modifications and land cover changes, is projected to accelerate the decrease in water availability and biological productivity in drylands \citep{huang2016accelerated,mirzabaev2022deserts}. Ramachandran et al.~\cite{ramachandranProjectedObservedAridity2015} conducted a study on the east coast of South India using the De Martonne Aridity Index, revealing an increase in aridity toward the end of the 21st century, with this growth related primarily to increased mean annual temperatures. The research found that locations previously identified as having a semidry climate (with index values ranging from 13.7 to 16.4 mm/\textdegree{}C) can anticipate substantial drying trends under climate change scenarios \citep{ramachandranProjectedObservedAridity2015,spinoni2018will}.
+
+To monitor these vulnerable systems, remote sensing techniques have been found invaluable in detecting and mapping water bodies by utilizing satellite imagery to identify water based on its spectral signatures \citep{deus2013Remote,gxokwe2020Multispectral,medjani2017Identifying,pekel2016high,sall2021Estimating}. The remote sensing-based approach has enabled researchers to map surface water bodies in regions like western India and detect changes over time \citep{donchyts2016earth,goyal2013Watershed}. Within this domain, water indices, particularly the Normalized Difference Water Index (NDWI) \citep{mcfeeters1996Use} and the Modified NDWI (MNDWI) \citep{xu2006Modification}, are foundational for surface water mapping. By exploiting the absorption and reflectance characteristics of water in the green and near-infrared or shortwave-infrared bands, these indices effectively enhance open water features. However, their application in complex urban environments faces severe limitations. First, the 30 m spatial resolution of Landsat produces mixed pixels along narrow shorelines, blending water with adjacent terrestrial features \citep{fisher2018Impact,shi2025Effects}. Second, spectral confusion is rampant; building shadows and dark impervious surfaces like concrete often mimic the spectral signature of water, leading to persistent overestimation \citep{feyisa2014automated,miaoAutomaticWaterBodySegmentation2018}. Conversely, turbidity in shallow urban water bodies alters reflectance, causing absorption features to shift and leading to underestimation\citep{doxaran2002reflectance,feyisa2014automated}. Furthermore, semi-arid cities are characterized by highly ephemeral water bodies-such as monsoon-fed pools and intermittent streams-that appear and disappear between satellite acquisitions, making consistent detection via static spectral indices highly unreliable. Consequently, while water indices effectively highlight pure water pixels, their reliance on rigid spectral thresholds fails to capture the spatial and temporal heterogeneity of urban hydrology, necessitating the adoption of more advanced machine learning classification methodologies.
+
+To overcome the spectral confusion and mixed-pixel issues inherent in simple thresholding, remote sensing studies have increasingly turned to supervised machine learning algorithms. Traditional parametric and distance-based classifiers, such as Minimum Distance (MD) and Na\"{\i}ve Bayes (NB), have been widely applied due to their computational efficiency, though they rely on strict assumptions regarding Gaussian data distributions and feature independence \citep{breiman2017classification}. To better capture non-linear urban landscapes, non-parametric models like Support Vector Machines (SVM) and Classification and Regression Trees (CART) became prevalent. SVM maps features into higher-dimensional spaces to find optimal hyperplanes, demonstrating high robustness in semi-arid environments with limited training data \citep{mountrakis2011support,pal2005support,petropoulos2012support}. CART recursively partitions spectral feature spaces using simple threshold rules (e.g., Gini impurity), producing interpretable, though often rigid, decision boundaries \citep{breiman2017classification,scornet2023Trees}. In recent years, ensemble methods, particularly Random Forest (RF), have become the benchmark for land cover and water body classification. By aggregating multiple decision trees via bagging, RF significantly reduces prediction variance and is highly tolerant to noise in high-dimensional remote sensing datasets \citep{belgiu2016random,breiman2001random,phiri2020sentinel,talukdar2020land}.
+
+Beyond pixel-based algorithms, Geographic Object-Based Image Analysis (GEOBIA) segments imagery into homogeneous spatial objects prior to classification, effectively reducing salt-and-pepper noise and handling the scaling issues associated with 30m Landsat pixels in heterogeneous urban areas \citep{blaschke2010object,blaschke2014geographic,ma2017review}. Concurrently, deep learning architectures, particularly Convolutional Neural Networks (CNNs) and U-Net, have revolutionized surface water mapping by automatically learning complex spatial-spectral hierarchies, outperforming traditional ML in shadow removal and sub-pixel water extraction \citep{liAccurateWaterExtraction2022,ma2019deep,mohammadImpactLandCover2019,ronneberger2015u}. Despite these advances, operational water mapping frequently relies on training-free thresholding techniques, such as Otsu's method applied to the MNDWI. Otsu dynamically maximizes between-class variance to separate water from land, serving as a computationally lightweight, unsupervised benchmark \citep{otsu1979threshold,xu2006Modification}.
+
+While the remote sensing literature extensively evaluates and compares the pixel-level accuracy (Overall Accuracy, Kappa, F1-score) of these diverse methods-from simple thresholding to deep learning-there remains a critical conceptual gap \citep{congalton2008assessing,foodyUncertaintyRemoteSensing2002}. Nearly all RS and ML water mapping studies treat algorithm selection as a neutral technical detail aimed at maximizing static accuracy metrics. Consequently, they rarely quantify how disagreement across algorithms propagates to downstream hydrological indicators. \textcolor{blue}{Recent work shows that classification accuracy depends strongly on model choice and spatial resolution \citep{shi2025Effects,gainesImpactSpatialScale2026}, that product-derived trends can differ among equally plausible methods even when each product is internally consistent \citep{quaysonEvapotranspiration2026}, and that spatial validation against parsimonious baselines and cautious use of spectral-threshold proxies are essential \citep{quaysonFloodSusceptibility2026,quaysonWetlandConnectivity2026}. Yet these studies rarely connect algorithm choice to the hydrological indicators used for interpretation.} If different classifiers yield highly accurate but systematically divergent maps, it is unknown how these spatial discrepancies compound into hydrological interpretations such as classifier consensus, long-term trend direction and magnitude, and climate sensitivity.
+
+Currently, there is an absence of formal frameworks that treat inter-classifier disagreement as a structured source of uncertainty rather than as minor technical noise. In heterogeneous semi-arid urban environments, where water bodies are highly ephemeral and spectral signatures overlap with urban shadows, algorithmic assumptions (e.g., CART\textquotesingle s rigid axis-parallel splits versus RF\textquotesingle s smooth ensemble boundaries) force systematic deviations along land-water transitions. When these deviations are spatially aggregated into water area time series, the inter-classifier variance may exceed the true hydro-climatic signal. Despite this, hydrological remote sensing lacks a standardized methodology to diagnose how algorithmic bias alters trend detection, seasonal amplitude, and climate-sensitivity attribution. Addressing this gap requires shifting the operational paradigm from identifying the single ``best'' classifier to achieving ``classifier-robust'' inference, explicitly quantifying and stabilizing the epistemic uncertainty introduced by model choice.
+
+\textcolor{blue}{To address these overarching gaps, this study is guided by a central research question: How does the choice of machine learning classifier alter the hydrological interpretation of surface water dynamics in semi-arid urban regions? This question is addressed through one hypothesis: classifier choice imprints systematic, algorithm-specific biases on hydrological interpretation.}
+
+\textcolor{blue}{This hypothesis is operationalized through three objectives. First, we quantify the uncertainty induced by classifier selection in urban water body monitoring, moving beyond static pixel-level accuracy metrics to measure systematic areal discrepancies. Second, we characterize the spatial and temporal patterns of this disagreement, mapping where algorithmic consensus breaks down (e.g., at land-water transitions) and how it fluctuates across seasonal and inter-annual timescales. Third, we investigate the climatic sensitivity of classifier disagreement, evaluating whether varying temperature and precipitation regimes systematically alter algorithmic outputs and trend detection.}
+
+\textcolor{blue}{The four classifiers were selected to represent distinct decision-boundary geometries rather than to maximise benchmark accuracy: Minimum Distance defines a linear boundary from class centroids; Gaussian Na\"{\i}ve Bayes uses class-specific means, variances and priors to form a quadratic (conic) boundary in the index plane; CART produces an axis-parallel, piecewise-constant staircase; and Random Forest averages many trees to form a flexible, piecewise-constant probability surface. Comparing these four families isolates how boundary geometry shapes disagreement when the same eight spectral features, training samples and validation data are used.}
+
+\section{Methodology and Data}\label{methodology-and-data}
+
+\subsection{Theoretical Framework for Decision Boundary Geometry and Hydrological Metric Propagation}\label{theoretical-framework-for-decision-boundary-geometry-and-hydrological-metric-propagation}
+
+\textcolor{blue}{The framework proceeds in two stages. Section 2.1.1 reformulates the four classifiers as linear discriminants in algorithm-specific feature spaces and derives the areal discrepancy induced by their divergent decision boundaries. Section 2.1.2 then traces how this spatially structured disagreement propagates into the \textcolor{blue}{hydrological metrics of interest---trend vulnerability, classifier consensus, and climate-sensitivity attribution}. This progression formalizes the diagnostic framing of the hypothesis.}
+
+\subsubsection{Decision Boundary Geometry and Areal Discrepancy}\label{decision-boundary-geometry-and-areal-discrepancy}
+
+To systematically diagnose the origins of the spatially structured disagreements among the four classifiers, we analyze their decision boundaries by reformulating each algorithm as a linear discriminant applied to a unique, algorithm-specific basis of the full spectral feature space. Let \(\mathbf{z} = (B2,\ B3,\ B4,\ B5,\ B6,\ B7,\ \text{NDWI},\ \text{MNDWI})^{T} \in \mathbb{R}^{8}\) denote the feature vector of a pixel and let \(x \in \Omega \subset \mathbb{R}^{2}\) denote its spatial location. Every classifier \(c\  \in \ \{ MD,\ NB,\ CART,\ RF\}\) computes a real-valued score \(f_{c}\left( \mathbf{z} \right)\) and predicts surface water when \(f_{c}\left( \mathbf{z} \right) > 0\), with Eq. (1). Because the validation reference (the Otsu MNDWI threshold) and the wider water-mapping literature are defined in the index plane, we analyze the geometry induced when each decision surface is intersected with the (NDWI, MNDWI) subspace (Figure 3).
+
+\begin{equation}
+{\hat{y}}_{c}\left( \mathbf{x},t \right) = \mathbb{I}\left\lbrack f_{c}\left( \mathbf{z}\left( \mathbf{x},t \right) \right) > 0 \right\rbrack.
+\label{eq:1}
+\end{equation}
+
+Although the selected four algorithms differ structurally, each can be expressed as a linear discriminant in an algorithm-specific basis of the full feature space as expressed in Eq. (2).
+
+\begin{equation}
+f_{c}\left( \mathbf{z} \right) = \boldsymbol{\beta}_{c}^{T}\boldsymbol{\phi}_{c}\left( \mathbf{z} \right) + \beta_{c,0}.
+\label{eq:2}
+\end{equation}
+
+Minimum Distance (MD) employs the identity mapping \(\phi_{\text{MD}}(z) = z\); its decision surface is the hyperplane perpendicular to the segment joining the water and non-water class centroids in \(\mathbb{R}^{8}\), which intersects the index plane as a straight line. Na\"{\i}ve Bayes (NB) augments the basis with quadratic terms, \(\phi_{\text{NB}}(z) = (1,z^{T},z_{1}^{2},\ldots,z_{8}^{2})^{T}\), producing a quadratic decision surface whose intersection with the index plane is a conic curve that reduces to the MD line only when class-conditional variances are equal. CART recursively partitions \(\mathbb{R}^{8}\) into M axis-parallel hyper-rectangles \(\left\{ R_{m} \right\}\) with indicator bases \(\phi_{\text{CART}}(z) = (\mathbb{I}\left[z \in R_{1}\right], \ldots, \mathbb{I}\left[z \in R_{M}\right])^{T}\); in the index plane this induces a staircase boundary generated by the splits on NDWI and MNDWI, while splits on the reflectance bands shift its effective position (see Figure 3). Random Forest (RF) averages \(M\) such trees, concatenating their indicator bases into a high-dimensional space. \textcolor{blue}{Because each tree is piecewise constant, the averaged probability surface is also piecewise constant, and its induced boundary in the index plane is a many-step, piecewise-constant curve (not a smoothed surface) capable of approximating oblique, non-linear separations. The essential difference between MD and Gaussian NB is that MD uses only the class centroids and a single similarity metric, whereas NB also uses class-specific variances and prior probabilities; its log posterior therefore contains quadratic terms and yields a conic boundary, which reduces to a linear MD-type boundary only when class-conditional variances are equal.} Because the joint distribution of the spectral features is skewed, correlated, and multi-modal, the four decision surfaces intersect the (NDWI, MNDWI) plane in qualitatively different curves. This geometric divergence is the root cause of systematic, spatially structured classifier disagreement. We note that the two-dimensional view captures the geometry governing index-based disagreement; disagreement arising purely along the reflectance-band dimensions is not visible in this projection, yet it is fully reflected in the areal discrepancies quantified below.
+
+Having established that geometric divergence drives classifier disagreement, we next translate this insight into spatially explicit area metrics. Let $\Omega \subset \mathbb{R}^{2}$ denote the spatial domain of the study area (Ahmedabad City, India; Section 2.2). The water area \(A_{c}(t)\) estimated by classifier c at time t is obtained by integrating the pixel-level decision of Eq. (1) over the study area, as expressed in Eq. (3).
+
+\begin{equation}
+A_{c}(t) = \int_{\Omega} \mathbb{I}\left\lbrack f_{c}\left( \mathbf{z}\left( \mathbf{x},t \right) \right) > 0 \right\rbrack\, d\mathbf{x}.
+\label{eq:3}
+\end{equation}
+
+\textcolor{blue}{When two classifiers \(a\) and \(b\) disagree at time \(t\), let \(\Omega_{ab}(t)=\{x\in\Omega:{\hat{y}}_{a}(x,t)\neq{\hat{y}}_{b}(x,t)\}\) be their symmetric-difference region in the geographic domain \(\Omega\). The pairwise areal discrepancy \(\Delta A_{ab}(t)\) is the geographic area of this region, expressed in m\textsuperscript{2} (or km\textsuperscript{2}), Eq. (4). It is computed directly by summing the pixel areas of the pixels where the two classifiers differ. The two-dimensional index-plane picture in Figure 3 is only a visual explanation of why disagreement concentrates near class boundaries; distances measured in NDWI/MNDWI units are not converted into geographical area. The boundary-integral view is qualitative: any boundary length refers to the geographic boundary of \(\Omega_{ab}(t)\) in metres, not to distance in index units. The \((\text{NDWI}, \text{MNDWI})\) slice used to visualise these boundaries is a geometric device: the six reflectance bands (B2--B7) are held fixed at a representative August 2020 reflectance spectrum on the segment between the consensus water and non-water class-conditional band means (B2 = 9308.8, B3 = 10941.2, B4 = 10672.3, B5 = 14420.6, B6 = 11753.2, B7 = 10232.1 in the scaled reflectance storage units of the GEE exports; chosen where the seed-42 MD discriminant changes sign), and only the two indices are varied. It is therefore a visualisation of each learned decision surface rather than a sample of observed spectra, and it does not imply that NDWI and MNDWI vary independently of their source bands in real imagery; all classifications and areal estimates use the full eight-dimensional feature space.}
+
+\begin{equation}
+\textcolor{blue}{\Delta A^{\mathrm{sym}}_{ab}(t) = \int_{\Omega} \left| {\hat{y}}_{a}\left( \mathbf{x},t \right) - {\hat{y}}_{b}\left( \mathbf{x},t \right) \right|\, d\mathbf{x}},
+\label{eq:4}
+\end{equation}
+
+\textcolor{blue}{Eq. (4) defines the pairwise areal disagreement directly in geographic space, with units of area. It shows that classifier disagreement is not merely a function of overall accuracy, but depends on where the two decision boundaries fall on the landscape. In semi-arid urban environments, this implies that narrow water bodies, wetland fringes, turbid ponds and shadow-affected pixels---characterized by high boundary-to-area ratios---contribute disproportionately to \(\Delta A_{ab}\). Classifier choice therefore introduces a spatially structured bias that concentrates on land--water transitions rather than a homogeneous random error across the scene.} \textcolor{blue}{We distinguish this symmetric-difference area from the net area difference, \(\Delta A^{\mathrm{net}}_{ab}(t)=A_{a}(t)-A_{b}(t)\), which is the signed difference between two classifier totals. Opposite errors can cancel in \(\Delta A^{\mathrm{net}}_{ab}\), so its absolute value can be much smaller than \(\Delta A^{\mathrm{sym}}_{ab}\). The pixel disagreement maps and Eq. (4) use \(\Delta A^{\mathrm{sym}}\), whereas the monthly area comparisons and Bland--Altman analysis use \(\Delta A^{\mathrm{net}}\).}
+
+\subsubsection{Propagation into Hydrological Metrics}\label{propagation-into-hydrological-metrics}
+
+\textcolor{blue}{This spatially structured bias directly propagates into temporal trend detection, classifier-consensus estimates, and climate sensitivity analyses. Let \(A_{\text{true}}(t)\) denote the true (unobserved) water area and \(\epsilon_{c}(t)=A_{c}(t)-A_{\text{true}}(t)\) the classifier-specific error. The Mann--Kendall statistic for monotonic trends is \(S_{c}\) in Eq. (5). Because \(A_{c}(t)=A_{\text{true}}(t)+\epsilon_{c}(t)\), the sign of a pairwise difference can flip when the classifier error difference is larger than the true change. We therefore quantify trend vulnerability using only observed classifier trends: \(s_{c}\) is the Sen slope of classifier \(c\) (ha yr\(^{-1}\)), \(\bar{s}\) is the mean of the four classifier slopes, and \(\sigma_{s}\) is their standard deviation. Equation (6) gives the dimensionless ratio \(V_{\text{trend}}=\sigma_{s}/|\bar{s}|\). Values above 1 mean that differences among classifier trends are larger than the central observed trend; values below 1 mean that the central trend dominates, although trend magnitudes still differ among classifiers.}
+
+\begin{equation}
+S_{c} = \sum_{i < j} \text{sgn}\left( A_{c}(j) - A_{c}(i) \right).
+\label{eq:5}
+\end{equation}
+
+\begin{equation}
+\textcolor{blue}{V_{\text{trend}} = \frac{\sigma_{s}}{\left| \bar{s} \right|}},
+\label{eq:6}
+\end{equation}
+
+\textcolor{blue}{To quantify agreement among classifiers at a given time, we define a disagreement index. With four classifiers there are six pairwise comparisons, and the disagreement index is \(D\left( \mathbf{x,t} \right) = \frac{1}{6}\sum_{a < b}^{} \mid {\hat{y}}_{a}\left( \mathbf{x,t} \right) - {\hat{y}}_{b}\left( \mathbf{x,t} \right) \mid\), where each term equals 1 when classifiers a and b assign different labels at pixel x and time t, and 0 when they agree, so \(D(x,t) \in [0,1]\). Because the four votes are binary, D takes only three values: 0 (unanimous), 1/2 (3-vs-1) and 2/3 (2-vs-2). We then define the classifier consensus score \(P(\mathbf{x},t)\) in Eq. (7) as the fraction of classifiers that label the pixel as water. Pixels with \(P=1\) are those where all four classifiers agree on water (unanimous water); pixels with \(0<P<1\) are classifier-dependent or uncertain; pixels with \(P=0\) are where all four agree on non-water. This score measures agreement among classifiers at one date; it does not measure how long water persists over time, and unanimous agreement does not prove correctness because all classifiers use the same imagery. We therefore call the resulting areas the unanimous-water area and the uncertain area, Eq. (8), and do not interpret consensus as calibrated reliability.}
+
+\begin{equation}
+P\left( \mathbf{x},t \right) = \frac{1}{4}\sum_{c} {\hat{y}}_{c}\left( \mathbf{x},t \right) \in \left\{ 0, 0.25, 0.5, 0.75, 1 \right\}.
+\label{eq:7}
+\end{equation}
+\begin{equation}
+\textcolor{blue}{A_{\text{unanimous}}(t) = \int_{\Omega} \mathbb{I}\left\lbrack P(\mathbf{x},t) = 1 \right\rbrack\, d\mathbf{x}, \quad A_{\text{uncertain}}(t) = \int_{\Omega} \mathbb{I}\left\lbrack 0 < P(\mathbf{x},t) < 1 \right\rbrack\, d\mathbf{x}}.
+\label{eq:8}
+\end{equation}
+
+To quantify climate-sensitivity robustness, let \(\beta_{c}^{\text{temp}}\) and \(\beta_{c}^{\text{precip}}\) denote the regression coefficients relating water area to temperature and precipitation, respectively, for classifier \(c\). The climate sensitivity disagreement is defined in Eq. (9) as \(\Delta\beta^{\text{clim}}\), if it is large relative to the mean across classifiers \({\bar{\beta}}^{\text{clim}} = \frac{1}{4}\sum_{c}^{}\beta_{c}^{\text{clim}}\), \textcolor{blue}{the inferred climatic association is classifier-dependent rather than robust}. We further define the sensitivity signal-to-noise ratio, \(\rho^{\text{clim}}\) as the absolute value of the estimated climate sensitivity coefficient, \(\left| {\bar{\beta}}^{\text{clim}} \right|\), divided by half the sensitivity disagreement, \(\frac{\Delta\beta^{\text{clim}}}{2}\), when \(\rho^{\text{clim}} < 1\), the spread across classifiers exceeds the central estimate, indicating that the climatic conclusion is unstable. This metric allows us to distinguish between robust hydro-climatic relationships (e.g., \textcolor{blue}{temperature-related evaporation}) and spurious correlations arising from spectral misclassification.
+
+\begin{equation}
+\Delta\beta^{\text{clim}} = \max_{c}\beta_{c}^{\text{clim}} - \min_{c}\beta_{c}^{\text{clim}}, \quad \text{clim} \in \left\{ \text{temp}, \text{precip} \right\}.
+\label{eq:9}
+\end{equation}
+
+\subsection{Study Area and Data Pre-processing}\label{study-area-and-data-pre-processing}
+
+To understand how classifier selection affects the interpretation of water dynamics and hydrological behavior, we select Ahmedabad city as the study area (Figure 1). The study falls within the BSh (hot semi-arid) K\"{o}ppen--Geiger class \citep{peelUpdatedWorldMap2007}. It experiences hot summers, warm to cool winters, and receives uncertain precipitation. The average elevation is \(\approx 53\)~m and the area of the city is 450 km\textsuperscript{2}.
+
+The precipitation data is obtained from CHIRPS Daily (Climate Hazards Center InfraRed Precipitation with Station Data, Version 2.0 Final) \citep{funk2015climate}, available on Google Earth Engine \citep{gorelick2017google} Data Catalog. This dataset provides global coverage from 50\textdegree{}S to 50\textdegree{}N latitude, including regions with insufficient ground data, at a 0.05\textdegree{} ($\sim$5.5 km) resolution for thorough regional study. The primary band measures precipitation (mm/day), with values ranging from 0 to 1,444.34 mm/day. The temperature data are collected from the ERA5-Land Monthly Aggregated dataset \citep{munoz-sabater2021ERA5Land}, which~provides high-quality, global climate reanalysis data at a monthly temporal resolution. Derived from the ECMWF\textquotesingle s ERA5 reanalysis, this dataset contains major meteorological variables such as temperature, precipitation, evaporation, soil moisture, and surface runoff at a $0.1^{\circ} \times 0.1^{\circ}$ spatial resolution.
+
+Beyond these climatic covariates, the water-area classifications are derived from the Landsat 8 OLI/TIRS archive, Level 2, Collection 2, Tier 1 \citep{usgs2023landsat89} processed within Google Earth Engine for the period 2013--2024. Images are filtered to the Ahmedabad city boundary, masked for clouds and shadows using the QA\_PIXEL band, and atmospherically corrected to surface reflectance at 30 m (optical bands) and 100 m (thermal bands) resolutions. \textcolor{blue}{Scenes were retained when scene-level cloud cover was below 70\%, and cloud and cloud-shadow pixels were masked using QA\_PIXEL bits 3 and 4, respectively. Surface-reflectance bands are stored in Collection 2 Level 2 with a multiplicative scale factor of 0.0000275 and an additive offset of $-0.2$; the normalized-difference indices were computed from the green band (B3) with the near-infrared band (B5) and the first shortwave-infrared band (B6) as $\mathrm{NDWI} = (B3 - B5)/(B3 + B5)$ and $\mathrm{MNDWI} = (B3 - B6)/(B3 + B6)$, respectively.} To suppress short-term noise while preserving seasonal dynamics, we generate monthly and annual median composites. From each composite, we stack the six optical bands (B2--B7) together with the two water indices, NDWI \citep{mcfeeters1996Use} and MNDWI \citep{xu2006Modification}, yielding the eight-dimensional feature vector \(\mathbf{z} = \left( \text{B2}, \cdots, \text{B7}, \text{NDWI}, \text{MNDWI} \right)^{\top}\) that serves as input to the discriminant functions \(f_{c}\left( \mathbf{z} \right)\) formalized in Section 2.1.1.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{figures/fig1.png}
+\caption{The Study area is Ahmedabad City, India. It has a semi-arid climate, and Sabarmati is a seasonal river flowing through the center of the city. The color gradient from blue to dark red shows the variation in elevation. \textcolor{blue}{The map was created by the authors using QGIS 3.40.1-Bratislava (\url{https://qgis.org}).}}\label{fig:1}
+\end{figure}
+
+\subsection{Classifier Implementation and Areal Extraction}\label{classifier-implementation-and-areal-extraction}
+
+\textcolor{blue}{Reference points were generated from a cloud-free Sentinel-2 median composite (1 January 2021--31 December 2023; scenes with cloud cover below 20\%; SCL classes 4--7 retained). We computed MNDWI as (B3 $-$ B11)/(B3 $+$ B11) and used stratified random sampling at 10 m (seed 123) to draw 250 water candidates (MNDWI $>$ 0.0) and 250 non-water candidates (MNDWI $< -0.1$). After plotting, spatially overcrowded candidates were removed and the remaining points were checked visually. Local knowledge of Ahmedabad\textquotesingle s water bodies was also used to confirm permanent water locations; in particular, the Sabarmati Riverfront (built from 2005 and opened in phases from August 2012) holds water throughout the year even when the river itself is dry, supporting the water label there across the study period. The final balanced set contains 150 water and 150 non-water points (300 of the 500 candidates).} Each sample is assigned to one of two mutually exclusive classes: water (\(y = 1\)) or non-water (\(y = 0\)). The dataset is partitioned into 80 \% training and 20 \% testing via stratified random sampling to preserve class prevalence. \textcolor{blue}{The split was performed at the reference-point level using a common fixed seed (42), yielding 240 training points (120 water and 120 non-water) and 60 test points (30 water and 30 non-water); all four classifiers were trained and evaluated on these identical sets. Each reference point was sampled from the 135 monthly median composites, giving 28,376 training and 7,074 test point-month observations after cloud masking. The random forest internal seed was also fixed to 42. Performance is reported through confusion matrices, overall accuracy (OA), Kappa, producer accuracy (PA; recall), user accuracy (UA; precision) and F1 score; main-text Table 1 reports confusion-matrix counts (TP, FN, FP, TN), OA, Kappa and water-class PA, UA and F1, whereas full metrics for both classes are given in Supplementary Table S1. For the point-month OA, the 95\% confidence interval was obtained by repeatedly selecting the 60 withheld points at random, allowing points to be selected more than once (2,000 times); the point-level majority-vote OA uses the standard 95\% confidence interval for a percentage based on 60 points.} \textcolor{blue}{No distance buffer was applied to the random split because the split was made at the reference-point level. To test whether accuracy depended on training and test points being close together, we also ran a geographically withheld test. The 300 reference points were grouped into five contiguous geographic blocks by k-means clustering of their coordinates (seed 42; 34--94 points per block). Each block was withheld in turn, the four classifiers were refitted on the monthly observations of the remaining points using the same settings, and the withheld block was predicted. The predictions were pooled so that every point and all 35,450 point-month observations were tested exactly once. We repeated the test with 4, 6, 8 and 10 blocks, and with 0.5 km and 1 km buffers that removed training points close to the withheld block (Supplementary Table S9 and Supplementary Figure S6).} The four classifiers---MD, NB, CART, and RF---are trained on the eight-dimensional feature vector z comprising spectral bands B2--B7 together with NDWI and MNDWI, instantiating the distinct $\varphi$-space mappings described in Section 2.1.1. Their zero-level sets partition the eight-dimensional feature space; the boundaries induced in the (NDWI, MNDWI) plane (Figure 3) summarize the geometry governing index-based disagreement, while the areal estimates integrate decisions over the full feature space (Eq. 3). For each time step \(t\), the binary classification output \({\hat{y}}_{c}\left( \mathbf{x},t \right)\) is multiplied by the per-pixel area obtained from Google Earth Engine's \texttt{ee.Image.pixelArea()} function and spatially aggregated over the Ahmedabad AOI. \textcolor{blue}{Cloud-masked pixels are excluded from the sum rather than counted as water or non-water; because the observed (cloud-free) share of the AOI varies between months, raw monthly water areas cover different spatial support. We therefore computed the monthly valid-area fraction as the cloud-free area divided by the total AOI area (44,851 ha), together with the number of Landsat scenes used for each monthly composite. Water areas were rescaled to the full AOI as raw water area divided by the valid-area fraction (assuming the unobserved part has the same water share as the observed part), and the seasonal, trend and climate analyses were repeated using only months with at least 70\% valid area, with 50\% and 80\% thresholds as sensitivity checks. All four classifiers were evaluated on the same monthly composites and masks; the climate sensitivity results for the coverage checks are given in Supplementary Table S2.} This operation implements the area integral \(A_{c}(t)\)(Eq. (3) in Section 2.1.1), yielding a 12-year time series of water area for each classifier \(c\). The procedure is repeated at both annual and monthly resolutions to support multi-scale trend analysis (Supplementary Figure S1). \textcolor{blue}{In the main analysis, annual water area is the mean of the available monthly water areas for each year. To test sensitivity to this choice, annual median composites were also classified with the same trained models (Supplementary Table S7). The 70\% scene cloud-cover threshold was selected as a practical balance between retaining enough scenes and excluding heavily clouded scenes; thresholds from 50\% to 90\% were tested as sensitivity checks (Supplementary Table S8).}
+
+\textcolor{blue}{All classifiers were implemented in the Google Earth Engine JavaScript API: \texttt{ee.Classifier.smileCart} (minLeafPopulation = 15), \texttt{ee.Classifier.minimumDistance} (cosine metric, kNearest = 1) and \texttt{ee.Classifier.smileRandomForest} (numberOfTrees = 100, minLeafPopulation = 15, seed = 42). Na\"{\i}ve Bayes was implemented as a Gaussian Naive Bayes model on the signed continuous features using per-class means, variances and class priors estimated from the training samples; its log-likelihood was applied to each monthly composite in Google Earth Engine. The common point-level split used seed 42. No additional feature scaling was applied: the eight inputs (B2--B7, NDWI, MNDWI) were used as supplied by Google Earth Engine. Figures and statistical analyses were produced in R version 4.4.1. XGBoost is no longer used.}
+
+To operationalize the disagreement index \(D\left( \mathbf{x,t} \right)\) and classifier consensus score \(P\left( \mathbf{x},t \right)\) defined in Section 2.1.2, the four binary classifications are stacked per pixel. The symmetric difference regions \(\Omega_{ab}\) are identified by Boolean overlay, and \(D\left( \mathbf{x,t} \right)\) is computed as the fraction of pairwise classifier conflicts. Pixels with \(P = 1\) constitute the unanimous-water area \(A_{\text{unanimous}}(t)\), while \(0 < P < 1\) defines the uncertain zone \(A_{\text{uncertain}}(t)\). These maps are superimposed on false-color Landsat composites to verify that high disagreement concentrates at shorelines, wetland fringes, turbid ponds, and shadow-affected transitions-precisely the high boundary-to-area ratio zones predicted by the boundary-integral formulation in Section 2.1.1.
+
+Furthermore, water areas were estimated using four classification algorithms-CART, MD, NB, and RF-applied to the preprocessed satellite imagery. All algorithms rely on spectral signatures (particularly in the visible and near-infrared bands) to discriminate water from other land cover types. During cloudy conditions, even when below the 70\% threshold, atmospheric scattering and residual cloud shadows can reduce the spectral separability of water bodies, leading to commission and omission errors. \textcolor{blue}{Scene screening was kept reproducible: scenes with cloud cover of 70\% or more were excluded, cloud and cloud-shadow pixels were removed using QA\_PIXEL bits 3 and 4, and months with no passing scenes were omitted. No additional subjective scene exclusion was applied; the reference points were quality-checked visually as described above.} However, complete removal of cloud-induced biases remains challenging, especially during the monsoon season.
+
+\subsection{\texorpdfstring{\textcolor{blue}{Validation and Trend Analysis}}{Validation and Trend Analysis}}\label{validation-trend-analysis}
+
+Conventional validation begins with the withheld 20\% test set, computing Overall Accuracy (OA) and the Kappa coefficient ($\kappa$). While OA measures the proportion of correctly classified samples, $\kappa$ is prioritized for its robustness under class imbalance. However, because both OA and $\kappa$ are aggregated scalars, they inherently mask the spatial structure of classification errors. To address this, we evaluate performance through the geometric lens developed in Section 2.1.1; the pairwise areal discrepancy~\(\Delta A_{ab}(t)\)~between classifier boundaries is tabulated, and the spatial distribution of the disagreement index~\(D\left( \mathbf{x,t} \right)\)~is analyzed to confirm that divergence is topologically structured at land-water transitions rather than homogeneously distributed across the scene. To assess temporal dynamics, the annual and monthly water area time series~\(A_{c}(t)\)~from each classifier are subjected to the Mann-Kendall test for monotonic trend detection. Trend vulnerability~\(V_{\text{trend}}\)~(Section 2.1.2) is computed \textcolor{blue}{as the standard deviation of classifier Sen slopes divided by the absolute mean Sen slope}. \textcolor{blue}{Annual trends were tested with the Mann--Kendall test and Sen's slope with 95\% confidence intervals. Monthly trends used the seasonal Mann--Kendall test (each calendar month compared across years) and a lag-1 prewhitened test; pairwise differences in trends were tested on annual difference series. Classifier agreement was summarised by the mean difference, its 95\% confidence interval, 95\% limits of agreement and the relationship between difference and pair mean.} Separately, climate sensitivity is quantified by regressing~\(A_{c}(t)\)~against gridded temperature and precipitation data, yielding classifier-specific coefficients~\(\beta_{c}^{\text{temp}}\)~and~\(\beta_{c}^{\text{precip}}\). The sensitivity disagreement~\(\Delta\beta^{\text{clim}}\)~and robustness ratio~\(\rho^{\text{clim}}\)~(Section 2.1.2) are then derived to determine whether inferred hydro-climatic drivers remain robust to classifier choice or emerge as algorithmic artifacts.
+
+
+\section{Results}\label{results}
+
+\subsection{Algorithmic Divergence in Water Area Estimation}\label{algorithmic-divergence-in-water-area-estimation}
+
+We classified the Landsat reflectance record (2013--2024) into water/non-water using four classifiers, generating four water-area time series. The analysis is performed on monthly and yearly scales. Jan--Mar 2013 are unavailable because they mark the start of the Landsat-8 data record. Including cloud-cover gaps, 9 months are missing in total, leaving 135 of 144 months (12 years) of usable data. \textcolor{blue}{The nine missing months are January--March 2013 (before Landsat-8 data were available), July 2013, July--August 2016, July--August 2018 and July 2023 (months with no Landsat-8 scenes passing the 70\% cloud-cover filter); all analyses use the remaining 135 months.} \textcolor{blue}{Restricting the record to Landsat-8 ensures sensor homogeneity}; Landsat-9 (from Feb 2022) was excluded for the same reason. A total of 300 reference samples were used for the classification assessment, comprising an equal representation of 150 water and 150 non-water samples. This balanced class composition provided a consistent basis for evaluating the ability of the machine-learning algorithms to distinguish water bodies from surrounding non-water areas. \textcolor{blue}{All four classifiers were trained and evaluated on the same point-level stratified split (seed 42; 240 training points and 60 test points; 120/120 and 30/30 water/non-water points, respectively). Across the 135 monthly composites, the test set comprised 7,074 point-month observations (3,454 actual water and 3,620 actual non-water). The classification results for CART, Minimum Distance (MD), Na\"{\i}ve Bayes (NB), and Random Forest (RF) are summarized in Table 1. Overall accuracy ranged from 92.68\% (NB) to 94.33\% (RF), with Kappa coefficients between 0.853 and 0.887; RF (OA = 94.33\%, Kappa = 0.886) and MD (94.18\%, Kappa = 0.883) performed similarly with overlapping confidence intervals, whereas CART (92.93\%, Kappa = 0.859) and NB (92.68\%, Kappa = 0.853) had lower accuracy. Water-class user accuracy ranged from 93.34\% (CART) to 96.54\% (MD), and water-class F1 scores from 92.24\% (NB) to 94.07\% (RF). At the point level ($n=60$ withheld points; majority vote across monthly observations), confusion matrices were CART [[28, 2], [1, 29]], MD [[29, 1], [0, 30]], NB [[28, 2], [1, 29]] and RF [[29, 1], [1, 29]], giving overall accuracies of 95.00\% (95\% confidence interval 86.30--98.29), 98.33\% (91.14--99.71), 95.00\% (86.30--98.29) and 96.67\% (88.64--99.08), respectively. Each withheld point contributed between 110 and 123 usable monthly observations, so the 60 withheld points together give 7,074 point-month test observations; these are repeated monthly measurements of the same points rather than 7,074 separate points. Panel B of Table 1 therefore also summarises each withheld point by a majority vote across its monthly classifications (water if at least half of its monthly predictions are water), giving one result per withheld point ($n=60$; 30 water, 30 non-water). At this point level, CART and NB give identical results because they disagree on 322 of the 7,074 monthly predictions (52 points), which is too few to change the majority label of any withheld point.} \textcolor{blue}{In the geographically withheld test, five contiguous blocks of 34--94 reference points were withheld in turn and the four classifiers were refitted on the remaining points; pooling the five runs tested all 300 points (35,450 point-month observations). Overall accuracy was 94.16\% (CART), 93.98\% (MD), 93.49\% (NB) and 95.02\% (RF), with Kappa between 0.870 and 0.900. Point-level majority-vote accuracy was 97.67\% for CART, NB and RF and 96.00\% for MD. These values are close to those from the random split, and accuracy changed by less than 0.7 percentage points when 4--10 blocks or a 0.5--1 km exclusion buffer were used (Supplementary Table S9; Supplementary Figure S6).} Despite the relatively small differences in conventional accuracy metrics, the observed differences in classification errors provide a basis for examining whether the choice of classifier can influence subsequent spatial and hydrological interpretation.
+
+\begin{table}[!htbp]
+\centering
+\caption{\textcolor{blue}{Accuracy assessment of water body classification algorithms on the common seed-42 point-level stratified split. Confusion-matrix entries are counts: TP = water correctly classified as water; FN = water misclassified as non-water; FP = non-water misclassified as water; TN = non-water correctly classified as non-water. Panel A uses all 7,074 point-month test observations from the 60 withheld reference points (each point contributed 110--123 usable monthly observations after cloud masking); Panel B gives one result per withheld point ($n=60$ points; 30 water, 30 non-water) using a majority vote across its monthly observations. OA = overall accuracy; PA = producer accuracy; UA = user accuracy. Full metrics for both classes, including the OA 95\% confidence interval, are given in Supplementary Table S1.}}\label{tab:1}
+{\color{blue}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+\textbf{Algorithm} & \textbf{TP} & \textbf{FN} & \textbf{FP} & \textbf{TN} & \shortstack{\textbf{OA}\\\textbf{(\%)}} & \textbf{Kappa} & \shortstack{\textbf{PA water}\\\textbf{(\%)}} & \shortstack{\textbf{UA water}\\\textbf{(\%)}} & \shortstack{\textbf{F1 water}\\\textbf{(\%)}} \\
+\midrule
+\multicolumn{10}{@{}l}{\textit{Panel A: point-month test observations ($n=7{,}074$; 60 withheld points)}} \\
+CART & 3181 & 273 & 227 & 3393 & 92.93 & 0.859 & 92.10 & 93.34 & 92.71 \\
+MD & 3155 & 299 & 113 & 3507 & 94.18 & 0.883 & 91.34 & 96.54 & 93.87 \\
+NB & 3077 & 377 & 141 & 3479 & 92.68 & 0.853 & 89.09 & 95.62 & 92.24 \\
+RF & 3183 & 271 & 130 & 3490 & 94.33 & 0.886 & 92.15 & 96.08 & 94.07 \\
+\addlinespace
+\multicolumn{10}{@{}l}{\textit{Panel B: point-level majority vote ($n=60$ withheld points)}} \\
+CART & 28 & 2 & 1 & 29 & 95.00 & 0.900 & 93.33 & 96.55 & 94.92 \\
+MD & 29 & 1 & 0 & 30 & 98.33 & 0.967 & 96.67 & 100.00 & 98.31 \\
+NB & 28 & 2 & 1 & 29 & 95.00 & 0.900 & 93.33 & 96.55 & 94.92 \\
+RF & 29 & 1 & 1 & 29 & 96.67 & 0.933 & 96.67 & 96.67 & 96.67 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textcolor{blue}{To quantify pairwise agreement in estimated water area and expose magnitude-dependent bias, Bland--Altman statistics were calculated for all six classifier pairs (Supplementary Figure S2; Supplementary Table S6). For each pair, the mean bias, its 95\% confidence interval, 95\% limits of agreement (mean bias \(\pm\) 1.96 standard deviations of the differences), percentage bias and the relation between difference and pair mean were computed. CART exceeded MD by 874.2 ha (95\% CI 745.4--1003.1; limits of agreement \(-\)609.6 to 2358.1; 44.1\% of the pair mean) and RF by 803.6 ha (735.1--872.1; 14.7 to 1592.5; 39.8\%), and CART exceeded NB by 247.7 ha (30.0--465.3; \(-\)2258.2 to 2754.0; 10.8\%). MD was 626.5 ha lower than NB (\(-\)775.0 to \(-\)478.0; \(-\)2336.9 to 1084.0; \(-\)33.7\%) and 70.6 ha lower than RF (\(-\)175.8 to 34.6; \(-\)1281.6 to 1140.4; \(-\)4.5\%); NB was 555.9 ha higher than RF (359.0--753.2; \(-\)1715.4 to 2827.0; 29.3\%). Differences changed with water-area magnitude: correlation between difference and pair mean was 0.49 (CART--MD), \(-\)0.11 (CART--NB, p = 0.202), 0.27 (CART--RF), \(-\)0.58 (MD--NB), \(-\)0.42 (MD--RF) and 0.22 (NB--RF, p = 0.010).}
+
+The annual water area trend is presented in Figure 2. Yearly data from 2013--2024 show a \textcolor{blue}{clear} increase in water area across the study period. The estimates from the four classifiers do not completely overlap, although they exhibit broadly similar temporal patterns. A summary of the monthly time-series data generated from each algorithm, along with precipitation and temperature, is presented seasonally in Table 2. \textcolor{blue}{The mean water area was lowest during summer (847--1,711 ha), increased during monsoon (1,060--2,271 ha), and was highest during winter (2,551--3,855 ha).} Despite the substantially higher precipitation during the monsoon season (mean: 211.15 mm/month), the mapped water area remained lower than winter, when mean precipitation was only 1.66 mm/month. This seasonal difference may partly reflect reduced satellite-observed water extent during cloudy monsoon conditions. \textcolor{blue}{Cloud masking reduced the observed area most strongly in the monsoon: the mean valid-area fraction was 0.97 in summer, 0.70 in monsoon and 1.00 in winter, and the number of scenes per month averaged 3.5, 2.3 and 3.6, respectively (Table 2). Seventeen months had less than 50\% valid area (15 of them in monsoon) and 21 had less than 80\% (19 in monsoon); the monthly valid fraction was negatively correlated with precipitation (r = -0.67). Excluding months with less than 70\% valid area (115 months retained) raised mean monsoon water area to 1,314--2,742 ha and left winter highest (2,551--3,855 ha). Scaling water area to full AOI coverage raised mean monsoon area further to 1,589--4,156 ha, exceeding winter for CART and RF but remaining below winter for MD and NB. The winter peak is therefore partly real, consistent with post-monsoon storage, whereas the raw monsoon deficit is partly a cloud-masking effect. Among the classifiers, CART produced the highest mean water area in summer and monsoon, NB produced the highest in winter, and RF was lowest in summer and winter (MD was lowest in monsoon).} Temperature also showed a clear seasonal decline from summer (30.96\textdegree{}C) to monsoon (27.89\textdegree{}C) and winter (22.13\textdegree{}C).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{figures/fig4_rectified_seed42.pdf}
+\caption{Variation of water area across 12 years starting from 2013 to 2024. The yearly time series shows an increase in the water area across classifiers.}\label{fig:4}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Summary of the data extracted with Classifier and Seasons. \textcolor{blue}{The valid-area fraction and scene-count rows describe the cloud-free coverage of the monthly composites.}}\label{tab:2}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Summer (Mar-Jun)} & \multicolumn{3}{c}{Monsoon (July-Oct)} & \multicolumn{3}{c}{Winter (Nov-Feb)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+ & Mean & Min & Max & Mean & Min & Max & Mean & Min & Max \\
+\midrule
+\textcolor{blue}{WA CART (ha)} & \textcolor{blue}{1711.32} & \textcolor{blue}{99} & \textcolor{blue}{3192} & \textcolor{blue}{2271.24} & \textcolor{blue}{8} & \textcolor{blue}{6209} & \textcolor{blue}{3280.65} & \textcolor{blue}{1784} & \textcolor{blue}{9083} \\
+\textcolor{blue}{WA MD (ha)} & \textcolor{blue}{942.87} & \textcolor{blue}{52} & \textcolor{blue}{1721} & \textcolor{blue}{1059.55} & \textcolor{blue}{0} & \textcolor{blue}{3423} & \textcolor{blue}{2606.48} & \textcolor{blue}{1439} & \textcolor{blue}{6155} \\
+\textcolor{blue}{WA NB (ha)} & \textcolor{blue}{954.64} & \textcolor{blue}{63} & \textcolor{blue}{2027} & \textcolor{blue}{1692.69} & \textcolor{blue}{0} & \textcolor{blue}{3742} & \textcolor{blue}{3855.13} & \textcolor{blue}{2010} & \textcolor{blue}{6290} \\
+\textcolor{blue}{WA RF (ha)} & \textcolor{blue}{847.11} & \textcolor{blue}{59} & \textcolor{blue}{1339} & \textcolor{blue}{1454.10} & \textcolor{blue}{5} & \textcolor{blue}{4314} & \textcolor{blue}{2551.26} & \textcolor{blue}{1177} & \textcolor{blue}{9069} \\
+Precipitation (mm/mon) & 23.30 & 0 & 136.324 & 211.15 & 0 & 677.166 & 1.66 & 0 & 19.287 \\
+Temperature (C) & 30.96 & 25.52 & 34.60 & 27.89 & 25.99 & 30.14 & 22.13 & 18.66 & 26.58 \\
+\textcolor{blue}{Valid-area fraction} & \textcolor{blue}{0.97} & \textcolor{blue}{0.15} & \textcolor{blue}{1.00} & \textcolor{blue}{0.70} & \textcolor{blue}{0.004} & \textcolor{blue}{1.00} & \textcolor{blue}{0.99} & \textcolor{blue}{0.96} & \textcolor{blue}{1.00} \\
+\textcolor{blue}{Scenes per month} & \textcolor{blue}{3.5} & \textcolor{blue}{2} & \textcolor{blue}{4} & \textcolor{blue}{2.3} & \textcolor{blue}{1} & \textcolor{blue}{4} & \textcolor{blue}{3.6} & \textcolor{blue}{2} & \textcolor{blue}{4} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textcolor{blue}{To test whether the apparent increases are statistically significant rather than artifacts of inter-annual variability, the Mann--Kendall test \citep{mann1945nonparametric} was applied to each classifier\textquotesingle s annual and monthly water-area series (Table 3). All four classifiers showed significant increasing annual trends; conventional monthly trends were significant for CART, MD and RF, whereas NB had a positive but non-significant monthly trend (p = 0.171). Excluding months with less than 70\% valid area or scaling water area to full AOI coverage did not change the annual conclusions: annual trends remained significant for all classifiers (p $\le$ 0.034), while the monthly trend for NB became significant only under coverage scaling (p = 0.037). Detailed Sen slopes, seasonal and prewhitened results, and direct pairwise comparison tests are given in Supplementary Tables S3--S4.}
+
+\begin{table}[!htbp]
+\centering
+\caption{Mann-Kendall test statistics for annual and monthly water area estimates derived from four classifiers. ($^{*}p < 0.05$; $^{**}p < 0.01$; ns = not significant). Positive tau and z-score values indicate an upward trend across the study period.}\label{tab:3}
+{\color{blue}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+Algorithm & Time Scale & N & tau & z-score & p-value & Trend \\
+\midrule
+\multirow{2}{*}{CART} & Annual & 12 & 0.848 & 3.772 & 0.0002 & Increasing$^{**}$ \\
+ & Monthly & 135 & 0.290 & 4.988 & $<$ 0.0001 & Increasing$^{**}$ \\
+\multirow{2}{*}{MD} & Annual & 12 & 0.758 & 3.360 & 0.0008 & Increasing$^{**}$ \\
+ & Monthly & 135 & 0.150 & 2.572 & 0.0101 & Increasing$^{*}$ \\
+\multirow{2}{*}{NB} & Annual & 12 & 0.485 & 2.126 & 0.0335 & Increasing$^{*}$ \\
+ & Monthly & 135 & 0.080 & 1.370 & 0.1708 & Increasing (ns) \\
+\multirow{2}{*}{RF} & Annual & 12 & 0.788 & 3.497 & 0.0005 & Increasing$^{**}$ \\
+ & Monthly & 135 & 0.178 & 3.064 & 0.0022 & Increasing$^{**}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Decision Boundaries and Spatial Disagreement in Feature Space}\label{decision-boundaries-and-spatial-disagreement-in-feature-space}
+
+\textcolor{blue}{To diagnose the structural origins of classifier disagreement, we visualize each trained algorithm\textquotesingle s decision function in the (NDWI, MNDWI) plane by intersecting its eight-dimensional decision surface with the index subspace. The slice holds B2--B7 fixed at a representative reflectance spectrum of the August 2020 Landsat-8 composite over Ahmedabad, taken on the segment between the consensus water and non-water class-conditional band means where the seed-42 MD discriminant changes sign (Section 2.3); it is a diagnostic visualisation, not an observation of physically realised spectral combinations. Figure 3 shows the resulting boundaries and the distinct geometric signatures that drive systematic classification divergence. The background colour is the classifier\textquotesingle s water score on the slice (0--1; 0.5 = decision boundary; pale yellow = water, dark = non-water): predicted probability of water for CART, Gaussian NB and RF, and the normalised cosine-similarity margin for MD. Grey/white contours represent the density of all 350,481 valid cloud-free August 2020 pixels; blue points show a random sample of 1,500 pixels classified as water by each algorithm; bright red lines trace the decision boundary without any smoothing; and the black dashed line marks the training-free Otsu MNDWI threshold (\(Otsu_{\text{thres}} = -0.091\)), shown for visual comparison only. Each classifier exhibits a distinct signature: MD is exactly linear in the index plane because it depends on class centroids and a single cosine-similarity metric; Gaussian NB is quadratic because it also uses class-specific variances and priors, producing a conic boundary that reduces to a linear MD-type boundary only when class variances are equal. Over this slice the NDWI/MNDWI class variances are similar, so the NB boundary is only mildly curved and nearly linear, but it is offset from the MD boundary (maximum separation about 0.44 MNDWI units at the same NDWI). CART generates an axis-parallel staircase, and RF forms a piecewise-constant ensemble boundary rather than a smooth curve. These distinct boundaries intersect the index plane at different positions and angles.}
+
+\textcolor{blue}{As established in Section 2.1.1, MD and Gaussian NB are discriminant models with linear and quadratic boundaries respectively, CART partitions the feature space with axis-parallel splits, and RF averages many such partitions. Figure 3 empirically validates these distinct geometries on the index-plane slice. While all four algorithms readily agree on ``pure'' water pixels located at the dense core of the data cloud, their distinct boundaries inevitably cut through spectrally ambiguous transition pixels---such as mixed pixels, shallow water, and urban shadows---at different angles and locations. The physical separation between these overlapping decision boundaries generates the symmetric difference region formalized in Eq. (4), which corresponds precisely to the spatial zones where pairwise classifier conflicts occur. Critically, this figure demonstrates that classifier disagreement is not random noise but a systematic and structurally inevitable consequence of applying different mathematical geometries to the heterogeneous, overlapping spectral data characteristic of semi-arid urban environments.}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{figures/fig5_decision_geometry.pdf}
+\caption{\textcolor{blue}{Decision-boundary geometry in the \(\left( \text{NDWI},\text{MNDWI} \right)\) feature space for the four trained classifiers. Each panel shows the actual decision surface of the seed-42 classifier evaluated on a diagnostic index-plane slice with B2--B7 fixed at a representative August 2020 reflectance spectrum (Section 2.3). Background colour is the classifier\textquotesingle s water score on the slice (0--1; 0.5 = decision boundary; pale yellow = water, dark = non-water): predicted probability for CART, Gaussian NB and RF, and the normalised cosine margin for MD. Grey/white contours show the density of all 350,481 valid cloud-free pixels in the August 2020 composite; blue points show a random sample of 1,500 pixels classified as water by that classifier. Bright red lines trace the decision boundary and the black dashed line marks the training-free Otsu MNDWI threshold (\(t_{\text{Otsu}} = -0.091\)), shown for visual comparison only. No smoothing is applied: MD is exactly linear in the index plane, Gaussian NB is quadratic (conic; nearly linear over this slice because class variances are similar), CART is an axis-parallel piecewise-constant staircase, and RF is a piecewise-constant ensemble boundary. The slice is a diagnostic visualisation of the learned decision surfaces, not an observation of physically realised spectral combinations.}}\label{fig:5}
+\end{figure}
+
+To observe how these theoretical geometric divergences in feature space manifest as actual physical mapping differences on the landscape, we project the classifier outputs back onto the spatial domain of Ahmedabad. Figure 4 spatially decomposes this classifier disagreement and classifier consensus for the same August 2020 timeframe. Panel (a) shows the Landsat-8 false-color composite, providing environmental context, while Panel (b) displays a representative binary water classification (Random Forest) for reference. The critical transition from spectral geometry to physical geography is revealed in Panel (c), which maps the pixel-wise disagreement index \(D(x,t)\). As predicted by the symmetric difference formulation in Eq. (4), the warm tones---indicating high classifier divergence---are not randomly distributed across the scene. Instead, they are topologically structured, concentrating heavily at wetland fringes, turbid ponds, and shadow-affected urban transitions. Panel (d) further quantifies this pattern via the classifier consensus score \(P(x,t)\), which partitions the scene into dry consensus (grey), unanimous water (dark blue), and spectrally ambiguous zones (red). These red ambiguous zones represent the exact physical locations where the divergent decision boundaries of Figure 3 overlap, confirming that algorithmic disagreement is systematically localized in high boundary-to-area ratio zones where areal uncertainty is maximized.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{figures/fig6.png}
+\caption{Spatial decomposition of classifier disagreement and classifier consensus for Ahmedabad, August 2020. (a) Landsat-8 false-color composite (R = SWIR1, G = NIR, B = Red). (b) Random Forest binary water classification (1 = water, 0 = non-water), shown as a representative single-classifier map. (c) Pixel-wise disagreement index \(D\left( \mathbf{x,t} \right) = \frac{1}{6}\sum_{a < b}^{} \mid {\hat{y}}_{a}\left( \mathbf{x},t \right) - {\hat{y}}_{b}\left( \mathbf{x},t \right) \mid\) for August 2020, where each term equals 1 when classifiers a and b disagree and 0; otherwise, warm tones indicate locations where classifiers diverge. The index takes only three values: D = 0 (unanimous), D = 1/2 (3-vs-1), D = 2/3 (2-vs-2). (d) Classifier classifier consensus score \(P\left( \mathbf{x},t \right) = \frac{1}{4}\sum_{c}^{}{\hat{y}}_{c}\left( \mathbf{x},t \right)\), partitioning the scene into dry consensus (grey), unanimous water (dark blue), and spectrally ambiguous zones (red). High disagreement concentrates at wetland fringes, turbid ponds, and shadow-affected transitions - precisely the high boundary-to-area ratio zones where Eq. (4) predicts areal uncertainty to be maximized. \textcolor{blue}{The map panels were created by the authors using QGIS 3.40.4-Bratislava (\url{https://qgis.org}).}}\label{fig:6}
+\end{figure}
+
+Having established the geometric and spatial origins of classifier disagreement, it is critical to understand how these topologically structured discrepancies propagate into temporal hydrological signals. When the distinct decision boundaries observed in the feature space are aggregated over time, they do not merely alter the total estimated water area; they fundamentally \textcolor{blue}{distort the inferred relationships between climatic covariates and surface water dynamics}. Transitioning from the spatial domain to the hydro-climatic domain, the following section examines how these structural biases manifest as classifier-specific climate fingerprints, ultimately altering conclusions about trend vulnerability and climate sensitivity.
+
+\subsection{Classifier-Specific Climate Fingerprints}\label{classifier-specific-climate-fingerprints}
+
+\textcolor{blue}{To understand how the spatial disagreements documented in Section 3.2 propagate into temporal hydrological signals, we modeled each classifier\textquotesingle s monthly water-area output as a function of smooth splines for precipitation, temperature and temporal trend (Eq. 10). Models were fitted in R 4.4.1 with mgcv 1.9-1 using Gaussian errors, REML smoothing selection, thin-plate regression splines and basis size \(k=10\) for each smooth. We checked basis adequacy with k.check, concurvity among smooth terms, residual autocorrelation with ACF and the Ljung--Box test (12 lags), and repeated the precipitation analysis with 1--3 month rainfall lags. Seasonal anomalies (monthly values minus the calendar-month mean) were also correlated with precipitation and temperature anomalies.} \textcolor{blue}{Effective degrees of freedom (EDF) distinguish linear (EDF $\approx$ 1) from non-linear (EDF \textgreater{} 1) responses.} This approach reveals whether each classifier encodes a distinct climate--water response function-effectively, an algorithmic ``fingerprint''.
+
+\begin{equation}
+\text{Classifier Output} \sim s\left( \text{precipitation} \right) + s\left( \text{temperature} \right) + s\left( \text{date} \right)
+\label{eq:10}
+\end{equation}
+
+The classifier-specific GAMs are summarized in Table 4. \textcolor{blue}{Temperature showed the strongest and most consistent statistical association with water-area dynamics across all classifiers (p \textless{} 0.001; F = 20.58--103.47; EDF = 1.95--3.24). Precipitation effects in the raw series were weak and non-significant for CART, MD and RF (p = 0.230--0.541), but significant for Gaussian NB (EDF = 1.00, F = 11.20, p = 0.0011; linear slope -1.99 ha mm\(^{-1}\), p \textless{} 0.0001). After excluding months with less than 70\% valid area the NB precipitation slope became non-significant (+1.15, p = 0.352), and after scaling to full coverage all classifiers had positive slopes (NB +6.64, p \textless{} 0.0001; Supplementary Table S2), so the raw negative precipitation signal is largely a cloud-masking artifact.}
+
+\textcolor{blue}{Model diagnostics (k = 10) gave acceptable basis-check p-values for precipitation and temperature (p \textgreater{} 0.49). The time smooth was flagged by k.check for CART and RF despite an EDF near 1. Concurvity was modest (worst smooth-pair value 0.42). Residual lag-1 autocorrelation was 0.24 for CART, 0.11 for MD, 0.21 for NB and 0.32 for RF; the Ljung--Box test (12 lags) was non-significant for CART (p = 0.120), MD (p = 0.489) and NB (p = 0.065), but indicated remaining residual dependence for RF (p = 0.005). Rainfall-lag models showed the strongest precipitation signal at a 2-month lag (CART p = 0.0015, MD p = 0.016, NB p \textless{} 0.001, RF p = 0.039); lag 0 was non-significant for CART/MD/RF but significant for NB (p = 0.0011). Seasonal-anomaly correlations with precipitation were small (r = 0.16--0.20) and near zero for temperature for CART/MD/RF (r = -0.03 to -0.01), but NB had r = -0.13 (p = 0.124). Model diagnostics are listed in Supplementary Table S5.}
+
+\textcolor{blue}{The temporal trend component was significant for all classifiers: CART (EDF = 1.00, F = 34.72, p \textless{} 0.001), MD (EDF = 1.60, F = 13.39, p \textless{} 0.001), NB (EDF = 1.41, F = 4.21, p = 0.015) and RF (EDF = 1.00, F = 20.57, p \textless{} 0.001). These results align with the Mann--Kendall results in Table 3.}
+
+\begin{table}[!htbp]
+\centering
+\caption{Classifier-Specific Climate Sensitivity Results (raw 135-month series; Gaussian GAM, REML, k = 10).}\label{tab:4}
+\small
+\setlength{\tabcolsep}{4pt}
+{\color{blue}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Classifier & \multicolumn{3}{c}{Precipitation} & \multicolumn{3}{c}{Temperature} & \multicolumn{3}{c}{Temporal Trend} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+ & EDF & F & p-val & EDF & F & p-val & EDF & F & p-val \\
+\midrule
+CART & 2.11 & 1.44 & 0.239 & 2.02 & 20.58 & $<$ 0.001 & 1.00 & 34.72 & $<$ 0.001 \\
+MD & 1.00 & 1.46 & 0.230 & 3.24 & 62.12 & $<$ 0.001 & 1.60 & 13.39 & $<$ 0.001 \\
+NB & 1.00 & 11.20 & 0.0011 & 2.99 & 103.47 & $<$ 0.001 & 1.41 & 4.21 & 0.015 \\
+RF & 1.66 & 0.59 & 0.541 & 1.95 & 30.90 & $<$ 0.001 & 1.00 & 20.57 & $<$ 0.001 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+These statistical signatures visually confirm distinct climate sensitivities across the classifiers, particularly regarding temperature in Supplementary Figure S3, which displays the fitted GAM smooth functions. All algorithms exhibit a strong negative temperature response, but their structural shapes differ notably. RF enforces the smoothest, most conservative downward slope due to its ensemble averaging. In contrast, MD and NB display concave, non-linear curves suggesting evaporative threshold effects at higher temperatures, while CART exhibits the widest, most erratic confidence bands at extremely high temperatures, reflecting heightened uncertainty under heat stress.
+
+\textcolor{blue}{Visual assessment of the precipitation smooths also reflects the cloud-masking effect. In the raw series, the precipitation terms are weak and non-significant for all four classifiers (Table 4). After coverage correction, linear precipitation slopes become positive for all classifiers and GAM precipitation terms become significant in the coverage-scaled data (Section 3.1; Supplementary Table S2); the precipitation smooths in Supplementary Figure S3 therefore need to be regenerated from the corrected series.}
+
+The temporal trend panels visually separate the classifiers based on their structural complexity. CART displays a strict, near-straight, upward trend with the significant increasing Mann--Kendall trends, representing a purely linear temporal shift. MD and NB show gentle, sweeping curves that capture relatively simple directional changes over time. RF, however, displays the most complex temporal curve, characterized by noticeable peaks and valleys that visually confirm its greater sensitivity to interannual variability.
+
+To further visualize these divergent climate--water relationships, Supplementary Figure S4 partitions the classified water area across the hydro-climatic domain. The phase-space diagrams reveal distinct algorithmic fingerprints in how shifting precipitation and temperature regimes affect water distribution. By plotting the largest absolute difference involving Random Forest (RF minus CART, MD, or NB) against the log-transformed precipitation and linear temperature axes, the figure reveals that algorithmic disagreement is not randomly distributed, but rather clustered in specific climatic regimes.
+
+The background density contours establish the ``normal'' climate space, showing that most months are concentrated in cooler, moderately wet conditions. However, the largest disagreements (represented by larger circle sizes) tend to occur at the fringes of this climate space-particularly under higher temperature regimes combined with low-to-moderate precipitation. The color-coding indicates which algorithm RF disagrees with most under these specific conditions. For example, the visual clustering of specific colors (such as the purple RF--NB or orange RF--MD points) in distinct temperature-precipitation zones demonstrates that each classifier has a unique structural vulnerability to climate extremes, formalizing the ``algorithmic fingerprints'' introduced in the GAM analysis.
+
+Ultimately, these algorithmic fingerprints propagate into divergent hydrological conclusions. Because the theoretical metrics of Section 2.1.2 ($\Delta\beta^{\text{clim}}$ and $\rho^{\text{clim}}$)are defined on linear coefficients, we additionally regressed each classifier\textquotesingle s monthly water area on temperature and precipitation. Supplementary Figure S5 synthesizes how the disagreement documented in Sections 3.1--3.2 propagates into these hydrological metrics.
+
+Panel (a) shows that inter-classifier areal disagreement \(\sigma_{\Delta A}(t)\) is not stationary noise: over the 135-month record it oscillates around a dry-season baseline of roughly 50--150 ha, yet swells during every monsoon (July--October) to recurrent peaks of 400--900 ha, culminating in an extreme spike of $\approx$1,500 ha near the end of the record. This seasonal structure mirrors the monsoon cloud contamination noted in Section 2.3 and concentrates where boundary-to-area ratios are highest (Figure 4c). Panel (b) converts this spread into trend vulnerability: all classifiers remain below the unity threshold, so the 12-year upward trend survives classifier choice, consistent with the Mann--Kendall results (Table 3), where all four classifiers show significant increasing trends. Panels (c) and (d) expose the climatic dimension. \textcolor{blue}{In the raw series, linear regression gave negative temperature coefficients for all classifiers ($-154.7$ to $-291.4$ ha $^\circ$C$^{-1}$, p \textless{} 0.001). Raw precipitation coefficients were near zero or negative (CART $-0.02$, MD $-1.06$, NB $-1.99$, RF $-0.02$ ha per mm month$^{-1}$), and they became positive for all classifiers after excluding months with less than 70\% valid area ($+1.13$ to $+7.43$) or scaling water area to full AOI coverage ($+2.00$ to $+10.92$; Supplementary Table S2). Temperature coefficients remained negative in all coverage checks ($-154.7$ to $-324.3$ ha $^\circ$C$^{-1}$, p \textless{} 0.001). Thus the negative precipitation signal in the raw series is largely a cloud-masking artifact (Table 2), whereas the temperature association is robust across all checks.} Together, these results support the central hypothesis: algorithm selection is not a neutral technical detail but an epistemic choice that shapes the inferred hydro-climatic reality, most consequential for precipitation attribution and for trend magnitudes under CART and RF.
+
+\section{Discussion}\label{discussion}
+
+\subsection{Geometric Origins of Classifier Disagreement and Spatial Localization in Hydrological Transitions}\label{geometric-origins-of-classifier-disagreement-and-spatial-localization-in-hydrological-transitions}
+
+The decision boundary analysis (Figure 3) reveals that classifier disagreement is not stochastic noise but a direct mathematical consequence of projecting different algorithmic geometries onto the same spectral feature space. The axis-parallel staircase of CART, conic curve of Na\"{\i}ve Bayes (NB), linear boundary of Minimum Distance (MD), and \textcolor{blue}{piecewise-constant ensemble boundary} of Random Forest (RF) partition the eight-dimensional feature space in incompatible ways, and their induced boundaries intersect the NDWI--MNDWI plane (Figure 3) at different angles and locations. This geometric divergence is most severe in spectrally ambiguous zones---precisely the areas that dominate semi-arid urban hydrology: wetland fringes, turbid ponds, and shadow-affected transitions (Figure 4c-d). As formalized in Eq. (4), the areal discrepancy ($\Delta A$) scales with the boundary length where decisions diverge, implying that high perimeter-to-area ratio features disproportionately amplify classifier uncertainty. This explains why all four algorithms achieved \textcolor{blue}{92.7--94.3\% accuracy} (Table 1) yet generated systematically divergent water area time series (Supplementary Figure S2 and Figure 2): their disagreements are concentrated along hydrological ecotones rather than distributed randomly across the landscape.
+
+This spatial structure has critical hydrological implications. In semi-arid cities like Ahmedabad, where water bodies are often small, ephemeral, and adjacent to urban structures \citep{mohammadImpactLandCover2019}, classifier choice can alter the inferred classifier consensus (Eqs. 7-8) and trend vulnerability (Eq. (6)). The classifier consensus score ($P(\mathbf{x},t)$) in Figure 4d vividly partitions the city into three zones: unanimous water (all four classifiers agree), dry consensus, and spectrally ambiguous (classifier-dependent). The ambiguous zone, which represents a substantial fraction of the total mapped area across seasons---consists of pixels where classification is arbitrary. This directly challenges the common practice of treating classifier outputs as ground truth, particularly in mixed pixel environments where Landsat\textquotesingle s 30m resolution blends water with adjacent impervious surfaces \citep{gainesImpactSpatialScale2026}.
+
+\subsection{Propagation of Algorithmic Uncertainty into Hydrological Indicators}\label{propagation-of-algorithmic-uncertainty-into-hydrological-indicators}
+
+\subsubsection{Trend Detection and Vulnerability}\label{trend-detection-and-vulnerability}
+
+\textcolor{blue}{The Mann--Kendall analysis (Table 3) shows significant increasing annual trends for all four classifiers, and significant conventional monthly trends for CART, MD and RF; the conventional monthly trend for NB is positive but non-significant (p = 0.171). Annual Sen slopes were 156.2 ha yr\(^{-1}\) (95\% CI 112.0--209.3) for CART, 69.2 (48.9--108.7) for MD, 51.8 (4.1--123.1) for NB and 107.4 (73.2--150.1) for RF (Supplementary Table S3). Seasonal Mann--Kendall tests were significant for all four classifiers (CART p = 3.1e-14, MD p = 8.5e-10, NB p = 6.9e-3, RF p = 1.7e-8); after accounting for the lag-1 autocorrelation of seasonal anomalies, the prewhitened tests remained significant for CART (p = 0.00074), MD (p = 8.9e-5) and RF (p = 0.0035), but not for NB (p = 0.142). Direct tests on annual difference series showed that CART had a significantly steeper trend than MD (+83.5 ha yr\(^{-1}\), 95\% CI 49.0--109.6), NB (+122.3, 44.5--166.3) and RF (+50.9, 25.8--77.8); MD, NB and RF did not differ significantly from each other (MD--NB +28.8, -21.5 to 68.5; MD--RF -31.4, -74.1 to 0.7; NB--RF -71.6, -117.1 to 10.6; Supplementary Table S4). Using the annual Sen slopes, the observed trend-vulnerability ratio was \(V_{\text{trend}}=0.481\).} \textcolor{blue}{Classifying annual median composites with the same trained models gave lower absolute water areas than the annual mean of monthly values (mean ratio 0.70--0.82), and trends remained positive for all four classifiers but were significant only for CART (p = 0.003) and MD (p = 0.020); NB (p = 0.373) and RF (p = 0.115) had positive but non-significant trends (Supplementary Table S7). Varying the cloud-cover threshold from 50\% to 90\% changed mean water areas by less than about 4\% relative to 70\% and all four annual trends remained significant at every threshold (annual p $\le$ 0.034), while the Gaussian NB monthly trend stayed positive but non-significant (p = 0.153--0.185; Supplementary Table S8), supporting the 70\% choice.}
+
+\textcolor{blue}{The Bland--Altman analysis (Section 3.1; Supplementary Table S6) showed complex pairwise biases. CART was much higher than MD (874.2 ha) and RF (803.6 ha) and higher than NB by 247.7 ha; MD was lower than NB by 626.5 ha and lower than RF by 70.6 ha; NB was higher than RF by 555.9 ha. Limits of agreement were wide for all pairs (for example \(-\)2258 to 2754 ha for CART--NB and \(-\)2337 to 1084 ha for MD--NB). Differences depended on water-area magnitude: correlations with pair mean were 0.49 (CART--MD), 0.27 (CART--RF), \(-\)0.58 (MD--NB), \(-\)0.42 (MD--RF) and 0.22 (NB--RF), while CART--NB was weak (\(-\)0.11, p = 0.202). These magnitude-dependent biases are consistent with the different decision boundaries of the classifiers along expanding shorelines and in spectrally mixed transition zones, and show that disagreement is not uniform across the hydrograph.}
+
+\subsubsection{\texorpdfstring{\textcolor{blue}{Climate Sensitivity and Covariate Attribution}}{Climate Sensitivity and Covariate Attribution}}\label{climate-sensitivity-and-driver-attribution}
+
+\textcolor{blue}{The classifier-specific GAMs (Table 4, Supplementary Figure S3) show that temperature remained the strongest and most consistent statistical association with water area across classifiers, with highly significant effects in the raw series (F = 20.58--103.47, p $\le$ 0.001; EDF = 1.95--3.24) and after all coverage checks. Precipitation effects in the raw series were weak and non-significant for CART, MD and RF (p = 0.230--0.541) but significant for Gaussian NB (p = 0.0011); after coverage correction all linear precipitation slopes became positive in the coverage-scaled data (Supplementary Table S2). Together with the seasonal coverage results, this indicates that the apparent negative precipitation response in the raw series was largely a cloud-masking artifact rather than a classifier-specific climate signal.} \textcolor{blue}{These are observational associations and cannot establish causality. Seasonal effects, antecedent rainfall, barrage and reservoir regulation, upstream inflows and urban water management are plausible alternative explanations that cannot be separated with the available data; the temperature signal is therefore interpreted as a robust statistical association rather than a demonstrated hydrological driver.}
+
+\subsubsection{Comparative Context with Existing Literature}\label{comparative-context-with-existing-literature}
+
+These findings align with recent studies highlighting algorithm-dependent uncertainty in remote sensing applications. Our results corroborate observations that classification accuracy metrics often mask systematic disagreements in spatially heterogeneous environments \citep{qiu2015importance}. The divergent climate sensitivities echo concerns in hydrological modeling where structural uncertainty (choice of model algorithm) can dominate over parametric uncertainty \citep{her2019uncertainty}. Unlike previous studies that focused on pixel-level accuracy, we demonstrate that hydrological indicators (trends, classifier consensus, climate sensitivity) can be strongly algorithm-dependent. \textcolor{blue}{Recent multi-source assessments further emphasise the distinction between internal consistency and accuracy: product-dependent trends can differ among equally plausible evapotranspiration products \citep{quaysonEvapotranspiration2026}, spatial validation against parsimonious baselines is needed before operational use of machine-learning susceptibility maps \citep{quaysonFloodSusceptibility2026}, and hydrological proxies based on spectral thresholds require cautious interpretation under environmental stress \citep{quaysonWetlandConnectivity2026}. Our comparison of classifiers that share the same inputs and validation data follows the same logic: agreement between models is not proof of accuracy, and classifier-dependent differences must be evaluated explicitly.}
+
+\subsection{\texorpdfstring{\textcolor{blue}{Future Research Directions}}{Future Research Directions}}\label{future-research-directions}
+
+The classifier consensus score (\emph{P}(\textbf{x},\emph{t})) in Figure 4d illustrates the practical benefit: it explicitly maps uncertain zones where hydrological inference is unreliable, allowing researchers to focus on unanimous water areas for robust conclusions. This approach represents a shift from classifier selection to classifier-robust inference, where uncertainty is quantified and propagated rather than ignored.
+
+\subsubsection{Uncertainty, Limitations, and Future Research}\label{uncertainty-limitations-and-future-research}
+
+\textcolor{blue}{This study deliberately compared four classical, pixel-level classifiers that span distinct decision-boundary geometries and can be trained and applied under identical features, training samples and 30-m support within Google Earth Engine. Deep-learning segmentation architectures such as U-Net and CNNs, and object-based GEOBIA workflows, were not included because they change the representation and spatial support of the classification problem and require larger training sets or segmentation tuning; differences from them would therefore conflate boundary geometry with representation, contextual information and training-data effects. Such methods would plausibly improve shadow rejection and mixed-pixel handling and would change absolute accuracies, but they would not eliminate classifier-dependent uncertainty among individually plausible models. Evaluating deep-learning and object-based classifiers within the same uncertainty-quantification framework is an important direction for future work.}
+
+Despite its strengths, this study has several limitations that future research should address. First, the reliance on optical imagery introduces a cloud cover bias; the 70\% cloud threshold applied during monsoon months likely underestimated water extent, particularly in ephemeral streams. Second, the supervised classification depends on a labeled dataset of 300 samples, which may not fully capture the region\textquotesingle s complete spectral diversity. Third, while Ahmedabad serves as a representative semi-arid testbed, the framework\textquotesingle s generalizability remains untested in other climates, such as humid tropical or coastal regions, where differing boundary conditions could significantly affect model performance. Finally, the decision-boundary analysis (Figure 3) visualizes the intersection of each eight-dimensional decision surface with the (NDWI, MNDWI) plane; disagreement arising solely along the reflectance-band dimensions is therefore underrepresented in the geometric analysis, although it is included in all areal, trend, and climate-sensitivity metrics.
+
+To overcome these limitations and advance surface water mapping, future research should prioritize methodological enhancements and robust uncertainty quantification. Specifically, integrating Landsat with synthetic aperture radar (SAR), such as Sentinel-1, or passive microwave data would create hybrid optical-radar frameworks capable of bypassing optical cloud limitations and improving monsoon-season monitoring. To address training data constraints, future studies could also employ active learning or semi-supervised approaches to reduce labeling requirements while maintaining classification accuracy. Furthermore, researchers should develop multi-algorithm uncertainty quantification metrics, such as classifier agreement indices, to be reported alongside standard accuracy measures. \textcolor{blue}{Ultimately, incorporating classifier disagreement and consensus uncertainty into hydrological model predictions---such as water balance and evapotranspiration estimates---will provide a more robust and reliable foundation for water resource management.}
+
+\section{Conclusion}\label{conclusion}
+
+\textcolor{blue}{This study tested its hypothesis over a 12-year Landsat record for Ahmedabad, India. The results support the hypothesis: classifier choice is not a neutral technical detail but an epistemic choice that imprints systematic, spatially structured differences on hydrological interpretation---four algorithms achieving 92.7--94.3\% accuracy produced divergent water-area magnitudes, climate sensitivities and consensus estimates, with disagreement geometrically rooted in incompatible decision boundaries and concentrated at hydrologically critical ecotones; all four showed significant increasing trends in the monthly-average series after cloud-cover checks (annual median composites kept significant trends for CART and MD, with positive but non-significant trends for NB and RF), and the apparent negative precipitation response was largely a cloud-masking artifact. The classifier consensus score explicitly maps pixels where the four classifiers agree versus disagree, providing a practical diagnostic of where hydrological inference is classifier-dependent.}
+
+\textcolor{blue}{These results have practical implications for water resource management in semi-arid cities, but they should be interpreted cautiously. Classified water area showed the strongest and most consistent negative association with temperature across classifiers; this observational association does not establish temperature as a causal driver.} \textcolor{blue}{The apparent negative precipitation sensitivity was largely a cloud-masking artifact: valid-area fractions were much lower in the monsoon, and precipitation slopes became positive or non-significant after coverage correction (Section 3.1; Supplementary Table S2). We therefore caution against \textcolor{blue}{covariate attribution} from raw classifier-specific precipitation responses and advise against using those raw signals to inform climate adaptation strategies. The negative temperature association is the most consistent hydro-climatic signal in these optical records, but attributing it specifically to evaporative loss requires independent in-situ or energy-balance evidence; precipitation attribution remains limited by observational coverage. Reservoir and barrage operations, upstream inflows, urban water management and seasonal effects are plausible additional influences that the present analysis cannot separate.} \textcolor{blue}{The classifier consensus score \((P\left( \mathbf{x},t \right))\) provides a practical diagnostic of where base-classifier consensus is high versus where disagreement is concentrated, supporting more informed decision-making for urban water planning, drought monitoring and climate resilience.}
+
+We recommend future research prioritize three directions: (1) multi-algorithm uncertainty frameworks that standardize how classifier disagreement is reported in hydrological studies; (2) hybrid optical-radar approaches to overcome monsoon-season cloud limitations; and (3) \textcolor{blue}{incorporation of classifier disagreement and consensus uncertainty into predictive hydrological models}. By shifting from ``best classifier'' identification to classifier-robust inference, \textcolor{blue}{remote sensing-based water monitoring may support more cautious and transparent climate adaptation and water management in an uncertain future}.
+
+\section*{Supplementary Material}
+\setcounter{table}{0}
+\renewcommand{\thetable}{S\arabic{table}}
+
+\begin{sidewaystable}[!htbp]
+\centering
+\caption{\textcolor{blue}{Full accuracy metrics for the four classifiers on the common seed-42 point-level stratified split. Confusion-matrix counts are TP (water classified as water), FN (water classified as non-water), FP (non-water classified as water) and TN (non-water classified as non-water). Panel A uses all 7,074 point-month test observations from the 60 withheld reference points; each point contributed 110--123 usable monthly observations after cloud masking. Its OA 95\% confidence interval (CI) was obtained by repeatedly selecting the 60 withheld points at random, allowing points to be selected more than once (2,000 times). Panel B gives one result per withheld point ($n=60$ points; 30 water, 30 non-water) using a majority vote across its monthly observations; its OA 95\% CI is the standard confidence interval for a percentage based on 60 points. Other metrics are single values; metrics are given for water (w) and non-water (nw). OA = overall accuracy; $\kappa$ = Kappa; PA = producer accuracy (recall); UA = user accuracy (precision).}}\label{tab:S1}
+{\color{blue}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llcccccccccccc@{}}
+\toprule
+\textbf{Panel} & \textbf{Algorithm} & \textbf{TP} & \textbf{FN} & \textbf{FP} & \textbf{TN} & \shortstack{\textbf{OA, \%}\\\textbf{(95\% CI)}} & \textbf{$\kappa$} & \shortstack{\textbf{PA$_\mathrm{w}$}\\\textbf{(\%)}} & \shortstack{\textbf{UA$_\mathrm{w}$}\\\textbf{(\%)}} & \shortstack{\textbf{F1$_\mathrm{w}$}\\\textbf{(\%)}} & \shortstack{\textbf{PA$_\mathrm{nw}$}\\\textbf{(\%)}} & \shortstack{\textbf{UA$_\mathrm{nw}$}\\\textbf{(\%)}} & \shortstack{\textbf{F1$_\mathrm{nw}$}\\\textbf{(\%)}} \\
+\midrule
+\multirow{4}{*}{A: point-month} & CART & 3181 & 273 & 227 & 3393 & \shortstack{92.93\\(88.68--96.42)} & 0.859 & 92.10 & 93.34 & 92.71 & 93.73 & 92.55 & 93.14 \\
+ & MD & 3155 & 299 & 113 & 3507 & \shortstack{94.18\\(90.83--96.92)} & 0.883 & 91.34 & 96.54 & 93.87 & 96.88 & 92.14 & 94.45 \\
+ & NB & 3077 & 377 & 141 & 3479 & \shortstack{92.68\\(87.38--96.62)} & 0.853 & 89.09 & 95.62 & 92.24 & 96.10 & 90.22 & 93.07 \\
+ & RF & 3183 & 271 & 130 & 3490 & \shortstack{94.33\\(89.87--97.61)} & 0.886 & 92.15 & 96.08 & 94.07 & 96.41 & 92.79 & 94.57 \\
+\addlinespace
+\multirow{4}{*}{B: point majority} & CART & 28 & 2 & 1 & 29 & \shortstack{95.00\\(86.30--98.29)} & 0.900 & 93.33 & 96.55 & 94.92 & 96.67 & 93.55 & 95.08 \\
+ & MD & 29 & 1 & 0 & 30 & \shortstack{98.33\\(91.14--99.71)} & 0.967 & 96.67 & 100.00 & 98.31 & 100.00 & 96.77 & 98.36 \\
+ & NB & 28 & 2 & 1 & 29 & \shortstack{95.00\\(86.30--98.29)} & 0.900 & 93.33 & 96.55 & 94.92 & 96.67 & 93.55 & 95.08 \\
+ & RF & 29 & 1 & 1 & 29 & \shortstack{96.67\\(88.64--99.08)} & 0.933 & 96.67 & 96.67 & 96.67 & 96.67 & 96.67 & 96.67 \\
+\bottomrule
+\end{tabular}}
+\end{sidewaystable}
+\clearpage
+
+\begin{table}[!htbp]
+\centering
+\caption{\textcolor{blue}{Linear climate sensitivity of monthly water area under cloud-cover checks. Values are slopes (p-values) in ha per mm month$^{-1}$ for precipitation and ha $^\circ$C$^{-1}$ for temperature. Raw: all 135 months; $\ge$70\%: 115 months with at least 70\% valid area; scaled: all 135 months rescaled to full AOI coverage by dividing by valid-area fraction. P = precipitation; T = temperature.}}\label{tab:S2}
+{\color{blue}
+\scriptsize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Classifier} & \shortstack{\textbf{P raw}\\\textbf{slope (p)}} & \shortstack{\textbf{P $\ge$70\%}\\\textbf{slope (p)}} & \shortstack{\textbf{P scaled}\\\textbf{slope (p)}} & \shortstack{\textbf{T raw}\\\textbf{slope (p)}} & \shortstack{\textbf{T $\ge$70\%}\\\textbf{slope (p)}} & \shortstack{\textbf{T scaled}\\\textbf{slope (p)}} \\
+\midrule
+CART & \shortstack{$-0.02$\\{\tiny(0.98)}} & \shortstack{$+7.43$\\{\tiny(0.0005)}} & \shortstack{$+10.92$\\{\tiny($<$0.001)}} & \shortstack{$-154.7$\\{\tiny($<$0.001)}} & \shortstack{$-165.0$\\{\tiny($<$0.001)}} & \shortstack{$-184.7$\\{\tiny($<$0.001)}} \\
+MD & \shortstack{$-1.06$\\{\tiny(0.015)}} & \shortstack{$+1.13$\\{\tiny(0.318)}} & \shortstack{$+2.00$\\{\tiny(0.0001)}} & \shortstack{$-176.1$\\{\tiny($<$0.001)}} & \shortstack{$-176.9$\\{\tiny($<$0.001)}} & \shortstack{$-184.6$\\{\tiny($<$0.001)}} \\
+NB & \shortstack{$-1.99$\\{\tiny($<$0.001)}} & \shortstack{$+1.15$\\{\tiny(0.352)}} & \shortstack{$+6.64$\\{\tiny($<$0.001)}} & \shortstack{$-291.4$\\{\tiny($<$0.001)}} & \shortstack{$-291.8$\\{\tiny($<$0.001)}} & \shortstack{$-324.3$\\{\tiny($<$0.001)}} \\
+RF & \shortstack{$-0.02$\\{\tiny(0.97)}} & \shortstack{$+4.40$\\{\tiny(0.025)}} & \shortstack{$+9.13$\\{\tiny($<$0.001)}} & \shortstack{$-172.8$\\{\tiny($<$0.001)}} & \shortstack{$-178.2$\\{\tiny($<$0.001)}} & \shortstack{$-204.0$\\{\tiny($<$0.001)}} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+\clearpage
+
+\begin{table}[!htbp]
+\centering
+\caption{\textcolor{blue}{Trend-robustness results for the four classifiers. Annual Sen slopes are in ha yr$^{-1}$ with 95\% confidence intervals; seasonal Mann-Kendall and prewhitened tests use the monthly series.}}\label{tab:S3}
+{\color{blue}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Classifier} & \shortstack{\textbf{Annual Sen}\\\textbf{slope (95\% CI)}} & \shortstack{\textbf{Annual}\\\textbf{MK p}} & \shortstack{\textbf{Seasonal}\\\textbf{MK p}} & \shortstack{\textbf{Prewhitened}\\\textbf{MK p}} & \shortstack{\textbf{Seasonal Sen}\\\textbf{slope}} \\
+\midrule
+CART & 156.2 (112.0--209.3) & 0.0002 & $<$0.0001 & 0.0007 & 113.4 \\
+MD & 69.2 (48.9--108.7) & 0.0008 & $<$0.0001 & $<$0.0001 & 48.6 \\
+NB & 51.8 (4.1--123.1) & 0.0335 & 0.0069 & 0.142 & 31.7 \\
+RF & 107.4 (73.2--150.1) & 0.0005 & $<$0.0001 & 0.0035 & 43.4 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+\clearpage
+
+\begin{table}[!htbp]
+\centering
+\caption{\textcolor{blue}{Direct pairwise differences in annual trends. Values are Sen slopes of the annual difference series (ha yr$^{-1}$) with 95\% confidence intervals and Mann-Kendall p-values.}}\label{tab:S4}
+{\color{blue}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Pair} & \textbf{Difference slope (ha yr$^{-1}$)} & \textbf{95\% CI} & \textbf{MK p} \\
+\midrule
+CART$-$MD & 83.5 & 49.0--109.6 & 0.0002 \\
+CART$-$NB & 122.3 & 44.5--166.3 & 0.0032 \\
+CART$-$RF & 50.9 & 25.8--77.8 & 0.0020 \\
+MD$-$NB & 28.8 & $-21.5$--68.5 & 0.193 \\
+MD$-$RF & $-31.4$ & $-74.1$--0.7 & 0.064 \\
+NB$-$RF & $-71.6$ & $-117.1$--10.6 & 0.150 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+\clearpage
+
+\begin{table}[!htbp]
+\centering
+\caption{\textcolor{blue}{GAM diagnostics and rainfall-lag results. k.check p-values are shown for precipitation, temperature and time; concurvity is the maximum smooth-pair value; residual ACF is lag 1; Ljung--Box uses 12 lags; best lag is the rainfall lag with the lowest AIC.}}\label{tab:S5}
+{\color{blue}
+\tiny
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Classifier} & \shortstack{\textbf{k.check p}\\\textbf{(P/T/time)}} & \shortstack{\textbf{Concurvity}\\\textbf{max}} & \shortstack{\textbf{Residual}\\\textbf{ACF1}} & \shortstack{\textbf{Ljung--Box}\\\textbf{p}} & \shortstack{\textbf{Best}\\\textbf{lag}} & \shortstack{\textbf{Lag-model}\\\textbf{p}} \\
+\midrule
+CART & 0.90/0.72/0.003 & 0.42 & 0.24 & 0.120 & 2 & 0.0015 \\
+MD & 0.72/0.82/0.115 & 0.42 & 0.11 & 0.489 & 2 & 0.016 \\
+NB & 1.00/0.63/0.000 & 0.42 & 0.21 & 0.065 & 2 & $<$0.001 \\
+RF & 0.71/0.49/0.000 & 0.42 & 0.32 & 0.005 & 2 & 0.039 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+\clearpage
+
+\begin{table}[!htbp]
+\centering
+\caption{\textcolor{blue}{Bland--Altman statistics for all six classifier pairs ($n=135$ months). Bias is the mean difference (first minus second classifier) with 95\% CI; LoA are 95\% limits of agreement; \% bias is relative to the pair mean; $r$ is the correlation between difference and pair mean.}}\label{tab:S6}
+{\color{blue}
+\tiny
+\setlength{\tabcolsep}{0.8pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Pair} & \shortstack{\textbf{Bias (ha)}\\\textbf{(95\% CI)}} & \shortstack{\textbf{LoA low}\\\textbf{(ha)}} & \shortstack{\textbf{LoA high}\\\textbf{(ha)}} & \shortstack{\textbf{\%}\\\textbf{bias}} & \shortstack{\textbf{$r$}\\\textbf{(p)}} & \shortstack{\textbf{Slope}\\\textbf{(p)}} \\
+\midrule
+CART$-$MD & 874.2 (745.4--1003.1) & $-609.6$ & 2358.1 & 44.1 & 0.49 ($<$0.001) & 0.32 ($<$0.001) \\
+CART$-$NB & 247.7 (30.0--465.3) & $-2258.2$ & 2753.6 & 10.79 & $-0.11$ (0.202) & $-0.11$ (0.202) \\
+CART$-$RF & 803.6 (735.1--872.1) & 14.7 & 1592.5 & 39.8 & 0.27 (0.002) & 0.08 (0.002) \\
+MD$-$NB & $-626.5$ ($-775.1$--$-478.0$) & $-2336.9$ & 1083.8 & $-33.70$ & $-0.58$ ($<$0.001) & $-0.42$ ($<$0.001) \\
+MD$-$RF & $-70.6$ ($-175.8$--34.6) & $-1281.6$ & 1140.4 & $-4.46$ & $-0.42$ ($<$0.001) & $-0.23$ ($<$0.001) \\
+NB$-$RF & 555.9 (358.7--753.2) & $-1715.4$ & 2827.3 & 29.34 & 0.22 (0.010) & 0.20 (0.010) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+\clearpage
+
+\begin{sidewaystable}[!htbp]
+\centering
+\caption{\textcolor{blue}{Annual-composite versus monthly-average water areas and trends. Mean ratio is the mean of annual-composite area divided by the annual mean of monthly areas. MK = Mann-Kendall test on the 12 annual values.}}\label{tab:S7}
+{\color{blue}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Classifier} & \shortstack{\textbf{Annual-comp}\\\textbf{mean (ha)}} & \shortstack{\textbf{Monthly-avg}\\\textbf{mean (ha)}} & \shortstack{\textbf{Mean}\\\textbf{ratio}} & \shortstack{\textbf{Annual-comp}\\\textbf{MK tau}} & \shortstack{\textbf{Annual-comp}\\\textbf{MK p}} & \shortstack{\textbf{Monthly-avg}\\\textbf{MK tau}} & \shortstack{\textbf{Monthly-avg}\\\textbf{MK p}} \\
+\midrule
+CART & 1910.8 & 2380.8 & 0.817 & 0.667 & 0.0032 & 0.848 & 0.0002 \\
+MD & 1122.8 & 1524.3 & 0.759 & 0.530 & 0.0197 & 0.758 & 0.0008 \\
+NB & 1492.5 & 2157.3 & 0.705 & 0.212 & 0.3727 & 0.485 & 0.0335 \\
+RF & 1048.5 & 1587.9 & 0.697 & 0.364 & 0.1148 & 0.788 & 0.0005 \\
+\bottomrule
+\end{tabular}}
+\end{sidewaystable}
+\clearpage
+
+\begin{sidewaystable}[!htbp]
+\centering
+\caption{\textcolor{blue}{Sensitivity of mean water area to the scene cloud-cover threshold. OA is the overall accuracy range across CART, MD and RF; annual MK p is the range across all four classifiers.}}\label{tab:S8}
+{\color{blue}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Threshold} & \textbf{Months} & \shortstack{\textbf{Valid}\\\textbf{fraction}} & \textbf{CART (ha)} & \textbf{MD (ha)} & \textbf{NB (ha)} & \textbf{RF (ha)} & \shortstack{\textbf{OA range}\\\textbf{/ MK p range}} \\
+\midrule
+50\% & 128 & 0.920 & 2502.4 & 1523.2 & 2252.0 & 1673.4 & 0.929--0.943 / 0.0001--0.0049 \\
+60\% & 134 & 0.895 & 2422.7 & 1521.4 & 2166.0 & 1611.1 & 0.934--0.943 / 0.0005--0.0335 \\
+70\% & 135 & 0.892 & 2420.3 & 1546.0 & 2172.6 & 1616.6 & 0.929--0.943 / 0.0002--0.0335 \\
+80\% & 136 & 0.898 & 2392.1 & 1602.1 & 2175.0 & 1614.5 & 0.932--0.941 / 0.0005--0.0164 \\
+90\% & 139 & 0.880 & 2481.1 & 1573.3 & 2128.8 & 1572.2 & 0.931--0.942 / 0.0032--0.0164 \\
+\bottomrule
+\end{tabular}}
+\end{sidewaystable}
+\clearpage
+
+\begin{sidewaystable}[!htbp]
+\centering
+\caption{\textcolor{blue}{Accuracy of the four classifiers when reference points were withheld as contiguous geographic blocks. Panel A uses pooled out-of-fold predictions for all 35,450 point-month observations from the 300 reference points (five spatial blocks of 34--94 points were withheld in turn; the remaining points were used for training). Panel B gives one majority-vote result per reference point ($n=300$ points; 150 water, 150 non-water). The 95\% confidence interval (CI) for Panel A was obtained by repeatedly selecting the 300 reference points at random, allowing points to be selected more than once (2,000 times); the CI in Panel B is the standard 95\% confidence interval for a percentage based on 300 points. Other metrics are single values. Results were similar with 4, 6, 8 or 10 blocks (point-month OA range across classifiers 93.41--95.02\%) and when training points within 0.5 km or 1 km of the withheld block were also excluded (93.46--95.05\%). OA = overall accuracy; PA = producer accuracy (recall); UA = user accuracy (precision).}}\label{tab:S9}
+{\color{blue}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+\textbf{Panel} & \textbf{Algorithm} & \textbf{TP} & \textbf{FN} & \textbf{FP} & \textbf{TN} & \shortstack{\textbf{OA, \%}\\\textbf{(95\% CI)}} & \textbf{$\kappa$} & \shortstack{\textbf{PA$_\mathrm{w}$}\\\textbf{(\%)}} & \shortstack{\textbf{UA$_\mathrm{w}$}\\\textbf{(\%)}} & \shortstack{\textbf{F1$_\mathrm{w}$}\\\textbf{(\%)}} \\
+\midrule
+\multirow{4}{*}{A: point-month} & CART & 16018 & 1307 & 762 & 17363 & \shortstack{94.16\\(92.44--95.67)} & 0.883 & 92.46 & 95.46 & 93.93 \\
+ & MD & 15707 & 1618 & 515 & 17610 & \shortstack{93.98\\(92.28--95.71)} & 0.879 & 90.66 & 96.83 & 93.64 \\
+ & NB & 15767 & 1558 & 750 & 17375 & \shortstack{93.49\\(91.79--95.12)} & 0.870 & 91.01 & 95.46 & 93.18 \\
+ & RF & 16008 & 1317 & 448 & 17677 & \shortstack{95.02\\(93.38--96.46)} & 0.900 & 92.40 & 97.28 & 94.78 \\
+\addlinespace
+\multirow{4}{*}{B: point majority} & CART & 144 & 6 & 1 & 149 & \shortstack{97.67\\(95.26--98.87)} & 0.953 & 96.00 & 99.31 & 97.63 \\
+ & MD & 140 & 10 & 2 & 148 & \shortstack{96.00\\(93.14--97.70)} & 0.920 & 93.33 & 98.59 & 95.89 \\
+ & NB & 145 & 5 & 2 & 148 & \shortstack{97.67\\(95.26--98.87)} & 0.953 & 96.67 & 98.64 & 97.64 \\
+ & RF & 144 & 6 & 1 & 149 & \shortstack{97.67\\(95.26--98.87)} & 0.953 & 96.00 & 99.31 & 97.63 \\
+\bottomrule
+\end{tabular}}
+\end{sidewaystable}
+\clearpage
+
+\section*{Supplementary Figures}
+
+\setcounter{figure}{0}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\figurename}{Supplementary Figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.6\textwidth,height=0.7\textheight,keepaspectratio]{figures/figS1_workflow.pdf}
+\caption{Methodology to extract the water area, precipitation, and temperature using remote sensing data. \textcolor{blue}{The diagram shows the four machine-learning classifiers used.}}\label{fig:2}
+\end{figure}
+\clearpage
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{figures/figS2_bland_altman.pdf}
+\caption{\textcolor{blue}{Bland--Altman plots of monthly water-area estimates for all six classifier pairs (2013--2024, $n=135$ months). The horizontal axis is the mean of the two classifiers and the vertical axis is their difference (first minus second classifier). Points are monthly estimates; the solid red line is the mean bias and the dashed line marks zero difference. Bias and limits of agreement for each pair are listed in Supplementary Table S6.}}\label{fig:3}
+\end{figure}
+\clearpage
+
+\begin{figure}[!htbp]
+\centering
+% AUTHOR FIGURE EDIT NEEDED (Issue 02): regenerate GAM smooths from the seed-42 coverage-checked data; the current image uses the earlier series.
+\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{figures/fig7.png}
+\caption{\textcolor{blue}{Fitted GAM smooth functions showing partial effects of precipitation, temperature, and temporal trend on classified surface-water extent for (a) CART, (b) Minimum Distance, (c) Na\"{\i}ve Bayes, and (d) Random Forest. Solid lines represent fitted thin-plate regression splines; shaded bands indicate 95\% confidence intervals. EDF values (Table 4) quantify non-linearity. All classifiers exhibit a strong negative temperature response; precipitation smooths are weak in the raw series but become positive and significant after coverage correction (Section 3.1; Supplementary Table S2).}}\label{fig:7}
+\end{figure}
+\clearpage
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{figures/fig8.png}
+\caption{Hydro-climatic phase-space diagram illustrating algorithmic disagreement in classified surface-water area. The background contours represent the bivariate density of monthly precipitation (log(1+P) scale) and temperature. Overlaid points indicate the largest absolute pairwise difference in water area between Random Forest (RF) and the other classifiers (CART, MD, or NB) for any given month. Point size is scaled to the magnitude of the disagreement (hectares), while point color identifies the specific pair of classifiers exhibiting the maximum divergence under those hydro-climatic conditions.}\label{fig:8}
+\end{figure}
+\clearpage
+
+\begin{figure}[!htbp]
+\centering
+% AUTHOR FIGURE EDIT NEEDED (Issue 02): regenerate Supplementary Figure S5 from the seed-42 coverage-checked water-area and climate series; the current image uses the earlier series.
+\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{figures/fig9.png}
+\caption{Classifier-induced uncertainty in hydrological interpretation, operationalized through the theoretical metrics defined in Section 2.1.2. (a) Temporal dynamics of inter-classifier areal disagreement, \(\sigma_{\Delta A}(t)\), showing that the spread among classifiers is seasonally structured and peaks during monsoon months. (b) Trend vulnerability \(V_{\text{trend}} = \frac{\sigma_s}{\left| \bar{s} \right|}\); all classifiers remain below the unity threshold (red dashed line), indicating that the 12-year upward trend survives classifier choice though CART and RF approach the threshold, showing that nearly half of their trend signal is algorithm-dependent. (c) Classifier-specific climate-sensitivity coefficients \(\beta_{c}^{\text{temp}}\) and \(\beta_{c}^{\text{precip}}\) from linear regression of water area against temperature and precipitation. (d) Robustness ratio \(\rho^{\text{clim}} = \frac{\left| {\bar{\beta}}^{\text{clim}} \right|}{\frac{\Delta\beta^{\text{clim}}}{2}}\) (Eq. 9) evaluated against the unity threshold (red dashed line): $\rho < 1$ would signify a classifier-dependent, physically unstable climatic \textcolor{blue}{association}, whereas $\rho > 1$ indicates the central estimate exceeds cross-classifier spread.}\label{fig:9}
+\end{figure}
+\clearpage
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{figures/figS6_spatial_blocks.pdf}
+\caption{\textcolor{blue}{Geographically withheld validation of the four classifiers. (a) The 300 reference points grouped into five contiguous spatial blocks from their coordinates (k-means clustering, seed 42). Circles are water points and triangles are non-water points; shaded hulls outline each block. The dark grey outline is the single outer boundary of the merged Ahmedabad Municipal Corporation wards (DataMeet Municipal Spatial Data, CC BY 4.0; \url{https://github.com/datameet/Municipal_Spatial_Data}); no internal ward boundaries are drawn. (b) Point-month overall accuracy from the common random split (light grey) and from the pooled out-of-fold predictions of the spatially withheld test (dark grey; 35,450 point-month observations from all 300 reference points).}}\label{fig:10}
+\end{figure}
+\clearpage
+
+\section*{Declarations}
+
+\textbf{Funding:} The authors did not receive support from any organization for the submitted work.
+
+\textbf{Conflicts of interest:} The authors have no relevant financial or non-financial interests to disclose.
+
+\textbf{Ethics approval and consent to participate:} Not applicable as this study did not involve human participants or animals.
+
+\textbf{Data availability:} The datasets analyzed in this study are publicly available. Landsat-8 OLI/TIRS Collection 2 Level 2 imagery was obtained from the U.S. Geological Survey, CHIRPS precipitation and ERA5-Land temperature data are provided in the Google Earth Engine Data Catalog, and all processing was performed in Google Earth Engine. Classification outputs, derived time series, and analysis code are available from the corresponding author upon reasonable request.
+
+\textbf{Author contributions:} \emph{\textbf{AD}}: Conceptualization, Methodology, Software, Data curation, Formal analysis, Visualization, Writing -- original draft. \emph{\textbf{SV}}: Supervision, Validation, Writing -- review \& editing. \emph{\textbf{AMA, MP}}: Supervision, Software, Methodology. All authors read and approved of the final manuscript.
+
+\backmatter
+
+\bibliography{references}
+
+\end{document}
