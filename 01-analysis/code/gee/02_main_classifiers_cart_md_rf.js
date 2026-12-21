@@ -2,6 +2,13 @@
 // Rectified common-seed / common-split classifier assessment
 // + monthly water-area export (Google Earth Engine JS)
 //
+// Classifiers: CART, MD, RF only. The final Naive Bayes model is
+// Gaussian NB, implemented separately in:
+//   03_gaussian_nb_monthly.js
+//   04_gaussian_nb_sample_export.js
+//   05_gaussian_nb_extra.js
+// Outputs are copied locally to 01-analysis/data/.
+//
 // Protocol:
 //   - 300 reference points (150 water, 150 non-water)
 //   - class remapped so water = 0, non-water = 1 (as in original scripts)
@@ -23,7 +30,7 @@
 // ============================================================
 
 var SEED = 42;  // <-- one common seed; record this in Methods/Issue 12
-var CLASSIFIERS = ['CART', 'MD', 'NB', 'RF'];
+var CLASSIFIERS = ['CART', 'MD', 'RF'];
 var EXPORT_WATER_AREA = true;  // set false if only accuracy exports are needed
 var DRIVE_FOLDER = 'GEE_rectified';
 
@@ -156,11 +163,6 @@ function makeClassifier(name) {
   }
   if (name === 'MD') {
     return ee.Classifier.minimumDistance({metric: 'cosine', kNearest: 1});
-  }
-  if (name === 'NB') {
-    // NOTE: smileNaiveBayes has a positive-integer feature assumption.
-    // See Issue 13 for the separate methodological caveat.
-    return ee.Classifier.smileNaiveBayes({lambda: 0.000001});
   }
   if (name === 'RF') {
     return ee.Classifier.smileRandomForest({

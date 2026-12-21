@@ -10,7 +10,7 @@ cloud-masked August 2020 Landsat-8 monthly composite.
 Inputs (all relative to the project root):
   02-outputs/figures/Figure03_decision_geometry/fig3_data/aug2020_cloud_masked_composite.tif
   02-outputs/figures/Figure03_decision_geometry/fig3_data/Ward_Ahm.shp
-  202609_Code_Rectified/GEE_rectified/RECTIFIED_NB_point_month_samples_seed42.csv
+  01-analysis/data/RECTIFIED_NB_point_month_samples_seed42.csv
 
 Outputs (02-outputs/figures/Figure03_decision_geometry/fig3_data/):
   observed_density_contours.csv
@@ -47,7 +47,7 @@ from sklearn.tree import DecisionTreeClassifier
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 DATA = HERE / "fig3_data"
-SAMPLES = ROOT / "202609_Code_Rectified" / "GEE_rectified" / "RECTIFIED_NB_point_month_samples_seed42.csv"
+SAMPLES = ROOT / "01-analysis" / "data" / "RECTIFIED_NB_point_month_samples_seed42.csv"
 FEATURES = ["SR_B2", "SR_B3", "SR_B4", "SR_B5", "SR_B6", "SR_B7", "NDWI", "MNDWI"]
 CLASSIFIERS = ["CART", "MD", "NB", "RF"]
 XLIM = (-0.68, 0.16)

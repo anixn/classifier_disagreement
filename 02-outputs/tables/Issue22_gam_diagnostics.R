@@ -5,7 +5,7 @@
 #   Issue22_gam_model_stats.csv  (EDF, Ref.df, F, p, deviance explained)
 #   Issue22_gam_diagnostics.csv  (k.check, concurvity, ACF, Ljung-Box, anomalies)
 #   Issue22_gam_lag_models.csv   (rainfall lag 0-3 AIC and precipitation p)
-# Source: 202609_Code_Rectified/GEE_rectified/
+# Source: 01-analysis/data/
 library(readr)
 library(dplyr)
 library(mgcv)
@@ -13,7 +13,7 @@ library(mgcv)
 args <- commandArgs(trailingOnly = FALSE)
 file_arg <- sub("^--file=", "", args[grep("^--file=", args)])
 script_dir <- if (length(file_arg)) dirname(normalizePath(file_arg)) else getwd()
-gee_dir <- normalizePath(file.path(script_dir, "..", "..", "202609_Code_Rectified", "GEE_rectified"))
+gee_dir <- normalizePath(file.path(script_dir, "..", "..", "01-analysis", "data"))
 
 clim <- read_csv(file.path(gee_dir, "GEE_climate_monthly.csv"), show_col_types = FALSE) %>%
   mutate(year = as.integer(year), month = as.integer(month))

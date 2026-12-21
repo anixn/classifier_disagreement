@@ -1,12 +1,12 @@
 # Issue 25: Bland-Altman numerical bias and limits of agreement for all classifier pairs
-# Source: 202609_Code_Rectified/GEE_rectified/
+# Source: 01-analysis/data/
 library(readr)
 library(dplyr)
 
 args <- commandArgs(trailingOnly = FALSE)
 file_arg <- sub("^--file=", "", args[grep("^--file=", args)])
 script_dir <- if (length(file_arg)) dirname(normalizePath(file_arg)) else getwd()
-gee_dir <- normalizePath(file.path(script_dir, "..", "..", "202609_Code_Rectified", "GEE_rectified"))
+gee_dir <- normalizePath(file.path(script_dir, "..", "..", "01-analysis", "data"))
 
 dat <- read_csv(file.path(gee_dir, "GEE_climate_monthly.csv"), show_col_types = FALSE) %>%
   mutate(year = as.integer(year), month = as.integer(month)) %>% select(year, month)

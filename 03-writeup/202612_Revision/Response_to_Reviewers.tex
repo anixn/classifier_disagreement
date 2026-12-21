@@ -1,0 +1,3215 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\definecolor{responseblue}{RGB}{0,0,190}
+\definecolor{changegreen}{RGB}{0,115,0}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlist[itemize]{leftmargin=1.4em,itemsep=2pt,topsep=2pt}
+\setcounter{secnumdepth}{0}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Response to Reviewers}
+\fancyhead[R]{\small Scientific Reports --- 78735e03}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\AtBeginDocument{\hypersetup{colorlinks=true,linkcolor=black,urlcolor=responseblue}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={Response to Reviewers},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Response to Reviewers}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Manuscript: Machine Learning Classifier-Dependent Uncertainty
+in Satellite-Based Urban Surface Water Monitoring and Hydrological
+Interpretation}
+\author{}
+\date{Scientific Reports --- Submission 78735e03}
+
+\begin{document}
+\maketitle
+
+\section*{General response}
+
+\begingroup\color{responseblue}
+
+We thank the editor and reviewers for their constructive comments and for the careful evaluation of our manuscript. The revised manuscript has now been typeset in LaTeX to improve the formatting and meet the Scientific Reports (Springer Nature) author guidelines; the previous version was prepared in Microsoft Word. The color coding is stated here at the start only: reviewer comments are in black, responses are in blue, and changes made in the manuscript are in green. Page and line numbers refer to the revised manuscript, which no longer uses numbered section headings.
+
+\endgroup
+
+\section{Response to the Editor}\label{response-to-the-editor}
+
+\subsection{Decision letter}\label{decision-letter}
+
+\begin{quote}
+We invite you to revise your paper, carefully addressing the comments
+from the reviewers and the editor. Please ensure the results are
+accurately reported, any overstated conclusions are rewritten and the
+limitations of the work fully explained.
+\end{quote}
+
+\begingroup\color{responseblue}
+
+\textbf{Response.}
+
+The Conclusions have been rewritten to match the evidence now presented. The XGBoost ensemble, the second hypothesis and all claims about reduced hydrological uncertainty or improved hydrological reliability have been removed. The Conclusion now states that the results support the single
+classifier-disagreement hypothesis, reports all four significant
+increasing trends after cloud-cover checks, describes the negative
+precipitation response as a cloud-masking artifact, and presents the
+temperature association as statistical rather than causal, with the
+limitations retained.
+
+\endgroup
+
+\begingroup\color{changegreen}
+
+\textbf{Changes made in the revised manuscript.}
+
+\begin{itemize}
+\tightlist
+\item
+  Removed the second hypothesis, ensemble claims and 40.4\%/52.4\%
+  improvements from the Conclusion and Abstract.
+\item
+  Rewrote the Conclusion around classifier disagreement, coverage
+  correction and observational limitations.
+\item
+  Kept the caution that reservoir/barrage operations, upstream inflows,
+  urban water management and seasonal effects cannot be separated.
+\end{itemize}
+
+\textbf{Where.} Conclusion, pp.~26-27, lines 883-922; the Discussion,
+pp.~25-26, lines 838-882
+
+\endgroup
+
+\subsection{In-house Editor comment: map
+provenance}\label{in-house-editor-comment-map-provenance}
+
+\begin{quote}
+Please can you clarify how the maps in figure FIGURE NUMBER 1 and 6 were
+generated? Please cite the software used to create the maps in the
+figure legend (including version number and URL link) if you or one of
+your co-authors created them. Alternatively, please cite the sources the
+maps have been modified from in your figure legend and provide
+permissions, in English, from the copyright holders, to publish the maps
+under a CC BY open access license.
+\end{quote}
+
+\begingroup\color{responseblue}
+
+\textbf{Response.}
+
+Thank you for the clarification. The maps in Figures 1 and 4
+were created by the authors rather than reproduced or modified from
+external copyrighted sources. We have added the software, version and
+URL to each figure caption: Figure 1 was created with QGIS
+3.40.1-Bratislava (https://qgis.org) and Figure 4 with QGIS
+3.40.4-Bratislava (https://qgis.org).
+
+\endgroup
+
+\begingroup\color{changegreen}
+
+\textbf{Changes made in the revised manuscript.}
+
+\begin{itemize}
+\tightlist
+\item
+  Added QGIS 3.40.1-Bratislava (https://qgis.org) provenance to the
+  Figure 1 caption (highlighted in blue in the manuscript, p.~9).
+\item
+  Added QGIS 3.40.4-Bratislava (https://qgis.org) provenance to the
+  Figure 4 caption (highlighted in blue in the manuscript, p.~19).
+\end{itemize}
+
+\textbf{Where.} Figure 1 caption, p.~9; Figure 4 caption, p.~19
+
+\endgroup
+
+\section{Reviewer 1}\label{reviewer-1}
+
+\subsection{Comment 1}\label{comment-1}
+
+\begin{quote}
+Independent validation. Sections 2.4 and 3.4 train the ensemble on
+Otsu-derived water area and evaluate it against the same reference
+method at later dates. Temporal separation is useful, but Otsu uses
+MNDWI from the same imagery, and MNDWI is also a classifier input. A
+training-free algorithm is not independent observational truth. Replace
+the ``Otsu truth'' terminology in Figure 11 and validate both Otsu and
+the ensemble against independently interpreted, date-matched
+observations spanning seasons, shadows and shoreline transitions. Until
+then, describe the reported 40-52\% error reductions as improved
+agreement with Otsu, rather than demonstrated correction of hydrological
+bias.
+\end{quote}
+
+\begingroup\color{responseblue}
+
+\textbf{Response.}
+
+We agree with the reviewers that Otsu-MNDWI uses the same Landsat
+imagery and the same MNDWI input as the four classifiers, so it cannot
+be treated as independent observational truth. We also lack independent, date-matched field or high-resolution observations for validation.
+
+To keep the paper focused, we removed the XGBoost stacked ensemble and all Otsu-based validation claims from the manuscript. This includes Hypothesis 2, all 40.4\% and 52.4\%
+improvement statements, the removed ensemble subsection, the removed
+ensemble-validation subsection, the removed XGBoost discussion
+subsection, Figures 10-11, Table 5, and the related text in the
+Abstract, Introduction, Discussion and Conclusion. The paper now focuses on our first hypothesis: how classifier choice creates structured disagreement and how this affects hydrological interpretation.
+
+Otsu is no longer used as a reference or as truth. It now appears only as a visual threshold line in Figure 3, and the caption says it is shown for visual comparison only. The ``ensemble persistence score'' has also been renamed the ``classifier consensus persistence score'' to avoid confusion with the removed XGBoost ensemble.
+
+\endgroup
+
+\begingroup\color{changegreen}
+
+\textbf{Changes made in the revised manuscript.}
+
+\begin{itemize}
+\tightlist
+\item
+  Removed the XGBoost stacked ensemble, Hypothesis 2, the removed
+  ensemble subsection, the removed ensemble-validation subsection, the
+  XGBoost subsection in the Discussion, Figures 10-11, Table 5, and all
+  40.4\%/52.4\% improvement claims.
+\item
+  Removed ensemble/Otsu-benchmark text from the Abstract, Introduction,
+  Methods, Results, Discussion and Conclusion, and renumbered the GAM
+  equation.
+\item
+  Renamed ``ensemble persistence score'' to ``classifier consensus
+  persistence score'' throughout.
+\item
+  Changed Figure 3 caption and text to state that the Otsu threshold
+  line is shown for visual comparison only, not as an independent
+  reference.
+\item
+  The manuscript now closes on classifier disagreement (the first
+  hypothesis) rather than an ensemble solution.
+\end{itemize}
+
+\textbf{Where.} Abstract, pp.~1-2, lines 17-34; Introduction, pp.~2-4,
+lines 38-155; Methods, pp.~5-12, lines 156-438; Results, pp.~12-23,
+lines 439-733; Discussion, pp.~23-26, lines 734-882; Conclusion,
+pp.~26-27, lines 883-922; Figure 3, p.~18
+
+\endgroup
+
+\subsection{Comment 2}\label{comment-2}
+
+\begin{quote}
+Section 2.3 sets null pixels to zero before area aggregation. Retain a
+missing-data mask, report monthly valid-area fractions and observation
+counts, and compare classifiers and references on identical spatial
+support. Repeat the trend and climate analyses under defensible coverage
+thresholds.
+\end{quote}
+
+\begin{quote}
+Explain whether annual values come from annual composites or averages of
+monthly areas; these quantities are not equivalent.
+\end{quote}
+
+\begingroup\color{responseblue}
+
+\textbf{Response.}
+
+Thank you for raising this point. The Methods statement now makes clear that cloud-masked pixels are not counted as water or non-water; they are excluded from the sum. Because the cloud-free share of the study area changes from month to month, raw monthly water areas still cover different observed areas, so the concern is valid.
+
+Monthly valid-area fractions were computed as the cloud-free area divided by the total AOI area (44,851 ha), together with the number of Landsat scenes used for each monthly composite. The mean valid-area fraction was 0.97 in
+summer, 0.70 in monsoon and 0.99 in winter; mean scenes per month were
+3.5, 2.3 and 3.6. Seventeen months had less than 50\% valid area (15 in
+monsoon) and 21 had less than 80\% (19 in monsoon). The monthly valid
+fraction was negatively correlated with precipitation (r = -0.67).
+
+The seasonal, trend and climate analyses were repeated in two ways: (i)
+using only months with at least 70\% valid area (115 months; 50\% and
+80\% thresholds gave the same conclusions), and (ii) rescaling water
+area to full AOI coverage by dividing by the valid-area fraction.
+Excluding months with less than 70\% valid area raised mean monsoon
+water area from 1,060-2,271 ha to 1,314-2,742 ha, while winter remained
+highest (2,551-3,855 ha). Scaling to full coverage raised mean monsoon
+area to 1,589-4,156 ha, exceeding winter for CART and RF but remaining
+below winter for MD and NB. Thus the raw monsoon deficit is partly a
+cloud-masking effect, while the winter peak remains partly real and is
+consistent with post-monsoon storage. Annual trends remained significant
+for all four classifiers under coverage checks (p \textless= 0.034);
+monthly trends remained significant for CART, MD and RF, while the
+Gaussian NB monthly trend was non-significant in raw and
+\textgreater=70\% data (p = 0.171 and 0.299) and became significant
+under coverage scaling (p = 0.037).
+
+Climate results changed the most. In the raw series, precipitation
+effects were weak and non-significant in the GAMs for CART, MD and RF (p
+= 0.230-0.541), while Gaussian NB showed a significant negative raw
+precipitation term (p = 0.0011; linear slope -1.99 ha per mm). After
+excluding months with less than 70\% valid area, NB precipitation became
+non-significant (+1.15, p = 0.352); after scaling to full coverage, all
+linear slopes were positive and significant (+2.00 to +10.92 ha per mm,
+p \textless= 0.0001) and all GAM precipitation terms were significant (p
+\textless{} 0.001). Temperature remained negative and significant in
+every check. We therefore consider the apparent negative precipitation response to be largely a cloud-masking artifact, not a real climatic signal.
+The coverage-scaled GAM fits are now reported in Table 4, Supplementary Table S5 and Supplementary Figure S3. All four classifiers were compared on the same monthly composites and masks.
+
+Methods now states explicitly that each year's water area is the mean of the available monthly values. To test whether our trend conclusions depend on this choice, we classified annual median composites for 2013-2024 with the same seed-42 trained models (Supplementary Table S7).
+
+Annual median composites gave lower absolute water areas than the mean of monthly values (mean ratio 0.70-0.82), because annual median compositing suppresses ephemeral and short-lived water. Trends remained
+positive for all classifiers; CART (p = 0.003) and MD (p = 0.020)
+remained significant, whereas Gaussian NB (p = 0.373) and RF (p = 0.115)
+had positive but non-significant trends (Supplementary Table S7). The monthly-average series remains the main analysis because it uses all 135 available months. The trend statements in the Abstract, Results and Conclusion are now qualified for this annual-composite sensitivity.
+
+\endgroup
+
+\begingroup\color{changegreen}
+
+\textbf{Changes made in the revised manuscript.}
+
+\begin{itemize}
+\tightlist
+\item
+  Corrected the Methods description of masked-pixel handling and added
+  the coverage-fraction, rescaling and threshold procedure (the
+  Classifier Implementation and Areal Extraction subsection, pp.~10-11,
+  lines 360-381).
+\item
+  Added valid-area fraction and scenes-per-month rows to Table 2 and
+  added the coverage results to the Results subsection Algorithmic
+  Divergence in Water Area Estimation.
+\item
+  Updated Table 3 and the trend text with the seed-42 values; added the
+  Gaussian NB qualification under number of significant trends.
+\item
+  Updated Table 4, the GAM/climate text, Supplementary Table S5 and
+  Supplementary Figure S3 to the coverage-scaled fits; added
+  Supplementary Table S2 with climate slopes for raw, \textgreater=70\%
+  valid-area and coverage-scaled data.
+\item
+  Updated the Abstract, Discussion and Conclusion; regenerated
+  Supplementary Figures S3 (GAM smooths), S4 (hydro-climatic phase-space
+  diagram) and S5 (classifier-induced uncertainty dashboard) from the
+  seed-42 monthly series.
+\item
+  Added the annual-averaging statement and annual-composite sensitivity
+  design to Methods (p.~11, lines 376-378).
+\item
+  Added the annual-composite results and qualifications to Discussion
+  (p.~24, lines 781-790), Abstract (p.~1, lines 24-27) and Conclusion
+  (p.~27, lines 891-893).
+\item
+  Added Supplementary Table S7 with annual-composite versus
+  monthly-average means, ratios and Mann-Kendall results for all four
+  classifiers including Gaussian NB.
+\end{itemize}
+
+\textbf{Where.} The Classifier Implementation and Areal Extraction
+subsection, pp.~10-11, lines 360-381; the Algorithmic Divergence in
+Water Area Estimation subsection, pp.~14-15, lines 503-528; Table 2,
+p.~15; the Algorithmic Divergence in Water Area Estimation subsection,
+p.~16, lines 529-539; Table 3, p.~16; the Classifier-Specific Climate
+Fingerprints subsection, pp.~20-23, lines 611-733; Table 4, p.~21;
+Discussion, pp.~24-25, lines 767-820; Supplementary Table S2, p.~29;
+Supplementary Table S5, p.~30; Supplementary Figure S3, p.~34;
+Supplementary Figure S4, p.~34; Supplementary Figure S5, p.~35; Methods,
+p.~11, lines 376-378; Abstract, p.~1, lines 24-27; Discussion, p.~24,
+lines 781-790; Conclusion, p.~27, lines 891-893; Supplementary Table S7,
+p.~31
+
+\endgroup
+
+\subsection{Comment 3}\label{comment-3}
+
+\begin{quote}
+Reconcile the 135 usable months in Section 3.1 with the first 34
+calendar months used for training and the 82 valid holdout months in
+Section 3.4. January-March 2013 are unavailable, while November
+2015-December 2024 spans 110 calendar months. Provide a month-level
+inclusion table and reasons for every exclusion.
+\end{quote}
+
+\begin{quote}
+Document base-model training dates, stacking features, tuning and
+leakage controls. Use rolling-origin evaluation with training-only
+tuning and appropriate out-of-fold base predictions. Add a
+classifier-only stack and a simple calibrated baseline; estimate paired
+error differences using a temporal block bootstrap rather than relying
+on separate RMSE intervals.
+\end{quote}
+
+\begingroup\color{responseblue}
+
+\textbf{Response.}
+
+With the XGBoost stacked ensemble removed, the 34-month training period and 82-month holdout no longer exist; the mismatch between 135, 34 and 82 valid months is therefore resolved. All analyses now use the same 135
+usable monthly median composites from the 144-month record. The 9
+excluded months are January-March 2013 (no Landsat-8 data yet), July
+2013, July-August 2016, July-August 2018 and July 2023 (no Landsat-8
+scenes passed the 70\% cloud-cover filter). This list is now stated in
+the Results subsection Algorithmic Divergence in Water Area Estimation.
+The separate 60-point / 7,074 point-month accuracy assessment uses the
+same 135 months and does not depend on a 34/82-month split.
+
+The XGBoost stacked ensemble and the entire ensemble evaluation have been removed from the manuscript. Rolling-origin validation, stacking features, leakage controls and alternative temporal splits for an ensemble are therefore no longer part of the study. The four base classifiers
+are trained and tested on the same fixed seed-42 point-level split,
+described in the Methods subsection Classifier Implementation and Areal
+Extraction, and all water-area, trend and climate analyses use the same
+135 monthly composites.
+
+XGBoost and the stacked ensemble have been removed, so no justification for XGBoost over simpler meta-learners is needed and no ensemble baselines are presented. The paper now focuses on comparing four base classifiers
+under identical features, training points, masks and months, as
+described in the Theoretical Framework and Classifier Implementation
+subsections.
+
+\endgroup
+
+\begingroup\color{changegreen}
+
+\textbf{Changes made in the revised manuscript.}
+
+\begin{itemize}
+\tightlist
+\item
+  Removed the ensemble training/holdout split and all references to 34
+  and 82 months.
+\item
+  Added the explicit list of the nine missing months and their reasons
+  in the Results subsection Algorithmic Divergence in Water Area
+  Estimation.
+\item
+  Removed the removed ensemble subsection, the removed
+  ensemble-validation subsection, the ensemble discussion, Figures 10-11
+  and Table 5.
+\item
+  Documented the common seed-42 classifier split in the Methods
+  subsection Classifier Implementation and Areal Extraction.
+\item
+  Removed XGBoost, the ensemble comparison, Table 5 and all ensemble
+  baseline claims.
+\item
+  Kept the four-classifier comparison on common inputs and masks.
+\end{itemize}
+
+\textbf{Where.} The Algorithmic Divergence in Water Area Estimation
+subsection, p.~12, lines 443-448; N/A - ensemble removed; see the
+Classifier Implementation and Areal Extraction subsection, p.~10, lines
+327-353; N/A - ensemble removed; four-classifier comparison in the
+Theoretical Framework and Classifier Implementation subsections,
+pp.~5-11, lines 157-280 and 315-413
+
+\endgroup
+
+\subsection{Comment 4}\label{comment-4}
+
+\begin{quote}
+An exact 80/20 split of 300 samples leaves 60 test observations. Several
+Table 1 accuracies, including 96.0\%, cannot arise from a single
+unweighted test set of that size. Report actual denominators, confusion
+matrices, any repeated-split averaging, class-specific recall and
+precision, and uncertainty intervals.
+\end{quote}
+
+\begin{quote}
+Explain label dates, sampling units and spatial independence, and
+evaluate geographically withheld samples.
+\end{quote}
+
+\begin{quote}
+Specify software functions, distance metrics, feature scaling,
+hyperparameters and seeds.
+\end{quote}
+
+\begin{quote}
+If Earth Engine smileNaiveBayes was used, explain how signed, continuous
+indices were accommodated: its documented positive-integer assumption
+differs from the Gaussian formulation presented.
+\end{quote}
+
+\begingroup\color{responseblue}
+
+\textbf{Response.}
+
+Thank you for pointing this out. The original Table 1 values
+came from separate random 80/20 splits for each classifier (CART seed
+643, MD seed 12345, NB seed 777, and an unseeded split for RF), not from
+one common test set, and no repeated-split averaging was used. These numbers were therefore not comparable across classifiers and could not all come from a single 60-observation test set.
+
+We re-ran all four classifiers on one common point-level split with a
+fixed seed of 42: 240 training points (120 water, 120 non-water) and 60
+withheld test points (30 water, 30 non-water). Each withheld point was
+sampled from the 135 monthly median composites, giving 7,074 point-month
+test observations (3,454 water and 3,620 non-water). These 7,074 observations are repeated monthly measurements of the same 60 points, not 7,074 separate points.
+
+Table 1 now gives n = 7,074 point-month test observations (Panel A) and one majority-vote result per withheld point (n = 60; Panel B), with TP, FN, FP, TN, overall accuracy, Kappa, water-class producer accuracy, user accuracy and F1. Point-month overall accuracy ranges from 92.68\%
+(Gaussian NB) to 94.33\% (RF); RF (94.33\%) and MD (94.18\%) are
+similar, while CART (92.93\%) and Gaussian NB (92.68\%) are lower.
+Point-level majority-vote overall accuracy ranges from 95.00\% (CART and
+Gaussian NB) to 98.33\% (MD); CART and Gaussian NB give the same Panel B
+result because they differ on 322 of the 7,074 monthly predictions (52
+points), which is too few to change any point majority label.
+Supplementary Table S1 gives the full metrics for both classes. The old
+96.0\% value no longer appears. The OA 95\% confidence interval was
+obtained by repeatedly selecting the 60 withheld points at random,
+allowing points to be selected more than once (2,000 times); for the
+60-point majority vote it is the standard 95\% confidence interval for a
+percentage based on 60 points.
+
+Thank you for these comments. The reference points, sampling unit and split level are now described in the Classifier Implementation and Areal Extraction subsection. We drew the 300 points from a cloud-free Sentinel-2 median composite for January 2021 to December 2023 over Ahmedabad. Stratified random sampling at 10 m (seed 123) produced 250 water and 250 non-water candidates; we removed spatially overcrowded candidates and checked the remaining points visually and against local knowledge of permanent water bodies, leaving 150 water and 150 non-water points. The reference point is the sampling unit. Each point was then sampled from the 135 monthly Landsat composites (2013--2024), giving 35,450 point-month observations in total. Because monthly observations of the same point are not independent, we split the data at the point level (common seed 42: 240 training points and 60 test points), so monthly observations of a test point never entered training. Confidence intervals for point-month accuracy were obtained by resampling the withheld points (see the confidence-interval description above), and the point-level vote gives one result per point.
+
+Our common split was random in space, with no distance buffer. To check whether nearby training points made accuracy look too high, we added a geographically withheld test. The 300 reference points were grouped into five contiguous geographic blocks from their coordinates (k-means clustering, seed 42; 34--94 points per block). Each block was withheld in turn; all four classifiers were refitted on the monthly observations of the remaining points with the same settings, and the withheld block was then predicted. Pooling the five runs tested every
+point exactly once (35,450 point-month observations). Pooled point-month
+overall accuracy was 94.16\% (CART), 93.98\% (MD), 93.49\% (NB) and
+95.02\% (RF), with Kappa between 0.870 and 0.900; point-level
+majority-vote accuracy was 97.67\% for CART, NB and RF and 96.00\% for
+MD. These values are similar to the random-split results in Table 1
+(92.68--94.33\% point-month; 95.00--98.33\% point majority), so the
+accuracy conclusions do not depend on random splitting or on nearby
+training points. The results changed by less than 0.7 percentage points
+when 4, 6, 8 or 10 blocks were used, or when training points within 0.5
+km or 1 km of the withheld block were also excluded (Supplementary Table
+S9). Supplementary Figure S6 shows the spatial blocks, the merged city boundary and the comparison of random-split and spatially withheld accuracy.
+
+The software, function names, hyperparameters, feature scaling and random seeds have been added to the Methods subsection Classifier Implementation and Areal Extraction. CART used ee.Classifier.smileCart with
+minLeafPopulation = 15; MD used ee.Classifier.minimumDistance with
+cosine metric and kNearest = 1; RF used ee.Classifier.smileRandomForest
+with numberOfTrees = 100, minLeafPopulation = 15 and seed = 42. A Gaussian Naive Bayes model is now fitted on the signed continuous training features (per-class means, variances and priors), with its log-likelihood applied in Google Earth Engine. Seed 42 was used for the common point-level split, and no additional feature scaling was applied; the eight inputs (B2-B7, NDWI, MNDWI) were used as supplied by Google Earth Engine. Figures and statistical analyses were produced in R version 4.4.1. XGBoost is no longer used.
+
+We confirmed that the original analysis used Google Earth Engine
+smileNaiveBayes on signed continuous features (including NDWI/MNDWI),
+which was inconsistent with its documented positive-integer feature
+assumption. It was replaced with a Gaussian Naive Bayes classifier fitted on the same signed continuous features and the same seed-42 training split (28,376 training rows, 7,074 test rows).
+
+On the common test set, Gaussian NB gives confusion matrix {[}{[}3077,
+377{]}, {[}141, 3479{]}{]}, overall accuracy 92.68\%, Kappa 0.853,
+producer accuracy 89.09\% (water) and 96.10\% (non-water), user accuracy
+95.62\% (water) and 90.22\% (non-water), and F1 92.24\% (water) and
+93.07\% (non-water). At the point level (n = 60 majority-vote points),
+Gaussian NB gives OA 95.00\%, Kappa 0.900 and confusion matrix {[}{[}28,
+2{]}, {[}1, 29{]}{]}. All NB accuracy values in Table 1 and
+Supplementary Table S1, and the NB monthly water-area series and
+dependent analyses, have been updated to Gaussian NB.
+
+\endgroup
+
+\begingroup\color{changegreen}
+
+\textbf{Changes made in the revised manuscript.}
+
+\begin{itemize}
+\tightlist
+\item
+  Replaced Table 1 with the common seed-42 split results (TP, FN, FP,
+  TN, OA, Kappa, PA water, UA water, F1 water) for point-month
+  observations and point-level majority vote.
+\item
+  Added the split, seed, sampling and denominator details to the Methods
+  subsection Classifier Implementation and Areal Extraction and the
+  Results subsection Algorithmic Divergence in Water Area Estimation.
+\item
+  Added Supplementary Table S1 with full metrics for water and non-water
+  classes and the OA 95\% confidence interval.
+\item
+  Updated all accuracy values and statements in the Abstract, Results,
+  Discussion and Conclusion.
+\item
+  Added reference-point generation dates, sampling unit, split level and
+  the geographically withheld test to the Classifier Implementation and
+  Areal Extraction subsection (blue).
+\item
+  Added the geographically withheld test results to the Algorithmic
+  Divergence in Water Area Estimation subsection (blue).
+\item
+  Added Supplementary Table S9 with confusion matrices, OA (95\% CI),
+  Kappa and water-class metrics for the geographically withheld test
+  (blue).
+\item
+  Added Supplementary Figure S6 showing the five spatial blocks within
+  the merged Ahmedabad boundary, the named-ward shapefile used to build
+  the outer boundary, and the random-split versus spatially withheld
+  accuracy (blue).
+\item
+  Added the analysis script
+  \texttt{01-analysis/\allowbreak{}code/\allowbreak{}python/\allowbreak{}issue11\_\allowbreak{}spatial\_\allowbreak{}block\_\allowbreak{}cv.py}, the
+  plotting script
+  \texttt{02-outputs/\allowbreak{}figures/\allowbreak{}FigureS6\_\allowbreak{}spatial\_\allowbreak{}block\_\allowbreak{}validation/\allowbreak{}FigureS6\_\allowbreak{}spatial\_\allowbreak{}block\_\allowbreak{}validation.R},
+  the ward shapefile in
+  \texttt{02-outputs/\allowbreak{}figures/\allowbreak{}FigureS6\_\allowbreak{}spatial\_\allowbreak{}block\_\allowbreak{}validation/\allowbreak{}spatial\_\allowbreak{}data/\allowbreak{}ahmedabad\_\allowbreak{}wards/\allowbreak{}}
+  and their output tables for reproducibility (to be deposited with the
+  code).
+\item
+  Added a Methods paragraph giving the exact functions, hyperparameters,
+  seeds, Gaussian NB implementation and feature-scaling statement
+  (highlighted in blue in the manuscript).
+\item
+  Removed XGBoost because the ensemble was removed.
+\item
+  Replaced smileNaiveBayes with a Gaussian Naive Bayes implementation on
+  signed continuous features in the Methods subsection Classifier
+  Implementation and Areal Extraction.
+\item
+  Updated Table 1 and Supplementary Table S1 NB rows with Gaussian NB
+  metrics and confusion matrices.
+\item
+  Updated the NB monthly water-area series and all NB-dependent
+  tables/figures (Table 2, Tables 3-4, Supplementary Tables S2-S9);
+  dependent figures were regenerated from the Gaussian NB seed-42 series
+  (Main Figures 2-4; Supplementary Figures S2-S6).
+\end{itemize}
+
+\textbf{Where.} The Classifier Implementation and Areal Extraction
+subsection, p.~10, lines 327-352; the Algorithmic Divergence in Water
+Area Estimation subsection, pp.~12-13, lines 454-488; Table 1, p.~14;
+Supplementary Table S1, p.~28; The Classifier Implementation and Areal
+Extraction subsection, pp.~9-10, lines 315-353; the Algorithmic
+Divergence in Water Area Estimation subsection, p.~13, lines 478-488;
+Supplementary Table S9, p.~32; Supplementary Figure S6, p.~36; The
+Classifier Implementation and Areal Extraction subsection, p.~11, lines
+382-392; The Classifier Implementation and Areal Extraction subsection,
+p.~11, lines 386-389; Table 1, p.~14; Results, pp.~12-23, lines 439-733;
+Discussion and Conclusion, pp.~23-27, lines 734-922
+
+\endgroup
+
+\subsection{Comment 5}\label{comment-5}
+
+\begin{quote}
+Varying NDWI and MNDWI while fixing their source reflectance bands
+creates physically inconsistent feature combinations; explain the
+visualization and distinguish such a slice from observed spectral
+behavior.
+\end{quote}
+
+\begin{quote}
+Figure 5 also shows a curved MD boundary despite the claimed
+straight-line geometry. A finite standard random forest is piecewise
+constant; any smoothing must be disclosed.
+\end{quote}
+
+\begin{quote}
+Equation 4 cannot translate index-space distances into geographical area
+without a justified mapping or spatial measure.
+\end{quote}
+
+\begin{quote}
+Distinguish symmetric-difference area from net area difference.
+\end{quote}
+
+\begin{quote}
+Equation 11 describes equal-weight averaging and does not establish a
+variance guarantee for a nonlinear XGBoost stack.
+\end{quote}
+
+\begingroup\color{responseblue}
+
+\textbf{Response.}
+
+We agree that varying NDWI and MNDWI while holding B2--B7 fixed is a
+diagnostic device rather than a sample of physically realised spectra.
+Explicit statements have been added in the Decision Boundary Geometry and Areal Discrepancy subsection and the Figure 3 caption that the (NDWI,
+MNDWI) slice is a geometric visualisation of each learned decision
+surface obtained by fixing the six reflectance bands at their
+class-conditional means; it does not represent observed spectral
+populations, and all classifications and areal estimates use the full
+eight-dimensional feature space.
+
+Thank you for these comments. The curved MD boundary and the smooth RF boundary in the previous figure were artefacts of a 2-D GAM fitted to sampled pixels for display; that smoothing is no longer used.
+Figure 3 now shows the actual decision surface of each seed-42 trained
+eight-band classifier evaluated directly on a diagnostic (NDWI, MNDWI)
+slice with B2--B7 fixed at a representative August 2020 reflectance
+spectrum (the Decision Boundary Geometry and Areal Discrepancy
+subsection). Boundaries are computed from model predictions on a 401
+\ensuremath{\times} 401 grid without any smoothing: MD is linear;
+Gaussian NB is quadratic (conic), although it appears nearly linear over
+this slice because the class variances of NDWI and MNDWI are similar;
+CART is an axis-parallel staircase; and RF is piecewise constant because
+the average of a finite number of trees is piecewise constant. The
+background gradient shows the classifier water score on the slice,
+grey/white contours show the density of all valid pixels, blue points
+sample classified-water pixels, bright red lines trace the decision
+boundary, and the black dashed line marks the Otsu threshold. The caption has been rewritten to match the displayed colours, contours and symbols. The numerical bias and limits-of-agreement request in the
+second comment is addressed by Supplementary Table S6 and Supplementary
+Figure S2 .
+
+Eq. (4) and the surrounding text have been corrected. The pairwise areal discrepancy is now defined directly in geographic space as the area of the set of pixels where two classifiers disagree:
+
+Delta A\_ab(t) = integral over Omega of \textbar y\_a(x,t) -
+y\_b(x,t)\textbar{} dx
+
+with units of m2 (or km2). It is computed by summing the geographic
+pixel areas of disagreeing pixels. The previous boundary-integral approximation that appeared to convert index-space distance into area has been removed. The two-dimensional NDWI-MNDWI picture is now
+described only as a visual explanation; distances in index units are not
+converted into geographic area. Any boundary-length statement now refers
+only to the geographic boundary in metres, not to distance in index
+units.
+
+The two area quantities have been separated and Eq. (6) corrected. Eq. (4)
+defines the symmetric-difference area Delta A\^{}sym\_ab(t): the
+geographic area of pixels where two classifiers disagree, with units
+m2/km2. The net area difference Delta A\^{}net\_ab(t) = A\_a(t) - A\_b(t) (signed, ha) was added; opposite errors can cancel in the net
+difference, so \textbar Delta A\^{}net\textbar{} can be much smaller
+than Delta A\^{}sym. Eq. (4) and pixel disagreement maps use Delta
+A\^{}sym; monthly area comparisons and Bland-Altman analysis use Delta
+A\^{}net.
+
+The removed ensemble subsection, Equations 10-11 and the XGBoost stacked ensemble have been removed, so the variance guarantee issue no longer applies. No equation about equal-weight averaging or ensemble
+variance remains in the manuscript. The GAM equation is now Eq. (10).
+
+\endgroup
+
+\begingroup\color{changegreen}
+
+\textbf{Changes made in the revised manuscript.}
+
+\begin{itemize}
+\tightlist
+\item
+  Added a clarifying paragraph in the Decision Boundary Geometry and
+  Areal Discrepancy subsection stating that the (NDWI, MNDWI) slice is a
+  geometric visualisation of the learned decision surfaces, not observed
+  spectra (highlighted in blue in the manuscript).
+\item
+  Added a matching clarifying sentence to the Figure 3 caption
+  (highlighted in blue in the manuscript).
+\item
+  Replaced Figure 3 with a newly generated figure using the actual
+  seed-42 models and the cloud-masked August 2020 composite; no
+  smoothing is applied to the boundaries.
+\item
+  Rewrote the Figure 3 caption and the Results/Methods text to describe
+  the displayed water-score gradient, density contours, classified-water
+  sample, decision boundaries and threshold, and to state the slice
+  definition.
+\item
+  Added an explicit explanation of how MD differs from Gaussian NB
+  (centroids only vs class-specific variances and priors) and why the NB
+  boundary is quadratic but only mildly curved on this slice.
+\item
+  Removed the old ``Theoritical/Classifier Theoritical Geometry'' legend
+  error by regenerating the figure; source and plotted data are in
+  \texttt{02-outputs/\allowbreak{}figures/\allowbreak{}Figure03\_\allowbreak{}decision\_\allowbreak{}geometry/\allowbreak{}} (R script
+  and data).
+\item
+  Replaced Eq. (4) with the exact geographic-area integral and stated
+  its units.
+\item
+  Removed the unsupported index-space-to-area boundary-integral
+  approximation.
+\item
+  Rewrote the following paragraph to clarify that the index-plane view
+  is qualitative only.
+\item
+  Renamed Eq. (4) to symmetric-difference area and added the
+  net-area-difference definition and usage (the Decision Boundary
+  Geometry and Areal Discrepancy subsection, pp.~6-7).
+\item
+  Removed the removed ensemble subsection, Equations 10-11 and the
+  ensemble text.
+\item
+  Renumbered the GAM equation to Eq. (10).
+\end{itemize}
+
+\textbf{Where.} The Decision Boundary Geometry and Areal Discrepancy
+subsection, p.~6, lines 214-228; Figure 3 caption, p.~18; The Decision
+Boundary Geometry and Areal Discrepancy subsection, pp.~6-7, lines
+195-241; the Classifier Implementation and Areal Extraction subsection,
+p.~10, lines 353-358; the Decision Boundaries and Spatial Disagreement
+in Feature Space subsection, pp.~16-17, lines 541-567; Figure 3, p.~18;
+The Decision Boundary Geometry and Areal Discrepancy subsection,
+pp.~6-7, lines 205-241; Decision Boundary Geometry and Areal
+Discrepancy, pp.~6-7, lines 205-241; N/A - removed with the removed
+ensemble subsection
+
+\endgroup
+
+\subsection{Comment 6}\label{comment-6}
+
+\begin{quote}
+Define an observable, dimensionally consistent denominator for Equation
+6 and reconcile it with the different expression in Figure 9b.
+\end{quote}
+
+\begin{quote}
+Equation 7 averages four classifier votes at one date; it measures
+algorithmic agreement, not water persistence through time. Rename this
+score and the ``stable water'' class accordingly, or calculate
+persistence from water detections across valid dates. Unanimous
+classifiers can share an error, so agreement should not be interpreted
+as calibrated reliability.
+\end{quote}
+
+\begin{quote}
+Also distinguish the pixel-level diagnostic maps from the area-level
+ensemble, which does not itself generate a corrected spatial
+classification.
+\end{quote}
+
+\begingroup\color{responseblue}
+
+\textbf{Response.}
+
+Equation (6) now uses only observed quantities: V\_trend = sigma\_s /
+\textbar s\_bar\textbar, where s\_c is the Sen slope of classifier c
+(ha/yr), s\_bar is the mean of the four classifier slopes and sigma\_s
+is their standard deviation. Using the updated annual Sen slopes (CART
+156.2, MD 69.2, Gaussian NB 51.8, RF 107.4 ha/yr; mean 96.2, SD 46.3)
+gives V\_trend = 0.481. Supplementary Figure S5 was regenerated from the
+seed-42 series and now shows this single observed ratio (0.481) against
+the unity threshold, together with the updated classifier-specific
+climate coefficients and robustness ratios.
+
+The score and related classes have been renamed throughout the manuscript.
+The former ``ensemble/classifier persistence score'' is now the
+classifier consensus score P(x,t): it is the fraction of the four
+classifiers that label a pixel as water at a given time. Pixels with P =
+1 are called unanimous water, and pixels with 0 \textless{} P
+\textless{} 1 are called classifier-dependent or uncertain. The old
+``stable water'' label has been removed.
+
+The manuscript now states explicitly that this score measures agreement among classifiers at one date, not how long water persists over time, and that unanimous agreement does not prove correctness because all classifiers use the same imagery. The score is not presented as calibrated
+reliability.
+
+With the stacked ensemble removed, the distinction between an area-level ensemble and pixel-level maps no longer arises. Figure 4 now
+presents only pixel-level classifier disagreement and classifier
+consensus maps; there is no area-level ensemble.
+
+\endgroup
+
+\begingroup\color{changegreen}
+
+\textbf{Changes made in the revised manuscript.}
+
+\begin{itemize}
+\tightlist
+\item
+  Replaced Eq. (6) with the observed slope-spread ratio V\_trend =
+  sigma\_s/\textbar s\_bar\textbar{} (p.~7).
+\item
+  Added V\_trend = 0.481 in Results and regenerated Supplementary Figure
+  S5 from the seed-42 series.
+\item
+  Added Supplementary Table S3 with annual Sen slopes for all
+  classifiers.
+\item
+  Renamed the score to classifier consensus score and the stable-water
+  class to unanimous water in the text, equations and Figure 4 caption.
+\item
+  Added an explicit statement that the score is one-date classifier
+  agreement, not temporal persistence or proven accuracy.
+\item
+  Removed the ensemble sections and claims.
+\item
+  Renamed the persistence score to classifier consensus score and
+  updated the Figure 4 caption.
+\end{itemize}
+
+\textbf{Where.} Propagation into Hydrological Metrics, p.~7, lines
+242-280; Results: Classifier-Specific Climate Fingerprints, p.~22, lines
+713-719; Discussion: Trend Detection and Vulnerability, p.~24, line 781;
+Supplementary Table S3, p.~30; Supplementary Figure S5, p.~35; The
+Propagation into Hydrological Metrics subsection, pp.~7-8, lines
+242-280; Figure 4 caption, p.~19; Discussion, p.~23, lines 753-761;
+Figure 4, p.~19; the Classifier Implementation and Areal Extraction
+subsection, pp.~10-11, lines 353-401
+
+\endgroup
+
+\subsection{Comment 7}\label{comment-7}
+
+\begin{quote}
+Account for seasonality and serial dependence in the monthly
+Mann-Kendall analysis, report Sen slopes with confidence intervals, and
+test classifier differences directly. A significant trend in one series
+and a nonsignificant trend in another do not establish a significant
+difference between them.
+\end{quote}
+
+\begin{quote}
+For the GAMs, report fitting settings, residual dependence, concurvity
+and model diagnostics; examine rainfall lags and seasonal anomalies.
+\end{quote}
+
+\begin{quote}
+Consequently, consistent negative temperature associations do not
+demonstrate temperature-driven evaporative loss. Consider river
+regulation, inflows and urban water management, and temper causal and
+generalization claims.
+\end{quote}
+
+\begingroup\color{responseblue}
+
+\textbf{Response.}
+
+We repeated the trend analysis with checks for seasonality, serial
+dependence and classifier differences. Annual Mann-Kendall and Sen
+slopes (ha/yr, 95\% CI): CART 156.2 (112.0-209.3), p = 0.0002; MD 69.2
+(48.9-108.7), p = 0.0008; Gaussian NB 51.8 (4.1-123.1), p = 0.0335; RF
+107.4 (73.2-150.1), p = 0.0005. Conventional monthly trends were
+significant for CART (p \textless{} 0.0001), MD (p = 0.0101) and RF (p =
+0.0022); Gaussian NB monthly tau was 0.080, p = 0.1708 (positive but
+non-significant).
+
+Seasonal Mann-Kendall tests were significant for CART (p = 3.1e-14), MD
+(p = 8.5e-10), Gaussian NB (p = 0.0069) and RF (p = 1.7e-8). Seasonal
+anomalies had lag-1 ACF of 0.39-0.50 (Ljung-Box p \textless{} 0.001).
+After lag-1 prewhitening, trends remained significant for CART (p =
+0.00074), MD (p = 8.9e-5) and RF (p = 0.0035), but not for Gaussian NB
+(p = 0.142). Seasonal Sen slopes were positive for all classifiers
+(31.7-113.4 ha/yr).
+
+Direct tests on annual difference series showed CART had a steeper trend
+than MD (+83.5 ha/yr, 95\% CI 49.0-109.6), Gaussian NB (+122.3,
+44.5-166.3) and RF (+50.9, 25.8-77.8); MD, NB and RF did not differ
+significantly from each other (MD-NB +28.8, -21.5 to 68.5; MD-RF -31.4,
+-74.1 to 0.7; NB-RF -71.6, -117.1 to 10.6 ha/yr).
+
+GAM fitting settings, diagnostics and a rainfall-lag analysis are now reported. All four GAMs were fitted in R 4.4.1 (mgcv 1.9-1) with Gaussian errors, REML smoothing selection, thin-plate splines and k = 10. Our main analysis in Table 4, Supplementary Table S5 and Supplementary Figure S3 uses the coverage-scaled monthly series; raw-series fits were kept as a sensitivity comparison.
+
+Diagnostics for the coverage-scaled fits: all smooth terms passed
+k.check (minimum p = 0.45). Worst concurvity was modest (0.42; maximum
+smooth-pair value 0.37). Residual lag-1 ACF was -0.08 (CART), -0.003
+(MD), -0.05 (Gaussian NB) and -0.02 (RF); Ljung-Box(12) p-values were
+0.265, 0.958, 0.957 and 0.562, so residual dependence was not
+significant. After coverage scaling, rainfall at lag 0 had the lowest
+AIC for all four classifiers (precipitation p \textless{} 0.001); in the
+raw series the strongest lag was 2 months (CART p = 0.0015, MD p =
+0.016, NB p \textless{} 0.001, RF p = 0.039). Seasonal-anomaly
+correlations with precipitation were positive (r = 0.49-0.53, p
+\textless{} 0.001) and correlations with temperature were near zero (r =
+-0.11 to -0.05, p = 0.211-0.586).
+
+Table 4 and Supplementary Figure S3 have been updated to the coverage-scaled REML k = 10 fits. Temperature was significant and negative for all
+classifiers (F = 19.85-61.06, p \textless{} 0.001; EDF = 1.00-2.93) and
+precipitation terms were significant for all classifiers (F =
+10.26-67.59, p \textless{} 0.001; EDF = 1.00-7.87). In the raw series,
+precipitation was non-significant for CART/MD/RF (p = 0.230-0.541) and
+significantly negative for Gaussian NB (p = 0.0011).
+
+We agree that our observational regression and GAM results do not establish temperature as a causal hydrological driver. The terms ``driver/control'' have been replaced with ``association/covariate'' throughout the manuscript, the relevant subsection renamed ``Climate Sensitivity and Covariate Attribution'', and explicit caveats added that seasonal effects, cloud contamination, antecedent rainfall, barrage and reservoir regulation, upstream inflows and urban water management are plausible alternative explanations that cannot be separated with the available data.
+
+\endgroup
+
+\begingroup\color{changegreen}
+
+\textbf{Changes made in the revised manuscript.}
+
+\begin{itemize}
+\tightlist
+\item
+  Added seasonal Mann-Kendall, lag-1 prewhitened tests, Sen slopes with
+  95\% CIs and pairwise difference tests to Methods/Results.
+\item
+  Added Supplementary Table S3 (trend robustness) and Supplementary
+  Table S4 (pairwise differences).
+\item
+  Added GAM settings, diagnostics and rainfall-lag results to Methods
+  and Results, and updated them to the coverage-scaled fits.
+\item
+  Updated Table 4, Supplementary Table S5 and Supplementary Figure S3 to
+  the coverage-scaled REML k = 10 fits (Gaussian NB row and diagnostics
+  updated).
+\item
+  Updated the GAM analysis script
+  \texttt{02-outputs/\allowbreak{}tables/\allowbreak{}Issue22\_\allowbreak{}gam\_\allowbreak{}diagnostics.R} to fit both raw
+  and coverage-scaled series and export the model statistics and
+  diagnostics.
+\item
+  Replaced causal ``driver/control'' wording with
+  ``association/covariate'' in the Abstract (pp.~1-2), the Propagation
+  into Hydrological Metrics subsection (p.~8), the Classifier-Specific
+  Climate Fingerprints subsection (pp.~20-23), Supplementary Figure S5
+  caption (p.~35), the Climate Sensitivity and Covariate Attribution
+  subsection (p.~25) and the Conclusion (pp.~26-27) (highlighted in blue
+  in the manuscript).
+\item
+  Renamed the Climate Sensitivity and Covariate Attribution subsection
+  to ``Climate Sensitivity and Covariate Attribution'' (highlighted in
+  blue in the manuscript).
+\item
+  Added non-causality caveats in the Classifier-Specific Climate
+  Fingerprints subsection and the Climate Sensitivity and Covariate
+  Attribution subsection naming seasonal effects, cloud contamination,
+  antecedent rainfall, barrage/reservoir regulation, upstream inflows
+  and urban water management as plausible alternatives (highlighted in
+  blue in the manuscript).
+\end{itemize}
+
+\textbf{Where.} The Methods subsection Validation and Trend Analysis,
+p.~12, lines 414-438; the Results subsection Algorithmic Divergence in
+Water Area Estimation, p.~16, lines 529-539; the Discussion subsection
+Trend Detection and Vulnerability, p.~24, lines 767-790; Supplementary
+Tables S3-S4, p.~30; The Results subsection Classifier-Specific Climate
+Fingerprints, pp.~20-23, lines 611-733; Table 4, p.~21; the Discussion
+subsection Climate Sensitivity and Covariate Attribution, p.~25, lines
+803-820; Supplementary Table S5, p.~30; Supplementary Figure S3, p.~34;
+Abstract, pp.~1-2, lines 27-34; the Propagation into Hydrological
+Metrics subsection, pp.~7-8, lines 242-280; the Classifier-Specific
+Climate Fingerprints subsection, pp.~20-23, lines 611-733; Supplementary
+Figure S5 caption, p.~35; the Climate Sensitivity and Covariate
+Attribution subsection, p.~25, lines 802-820; the Conclusion, pp.~26-27,
+lines 883-922
+
+\endgroup
+
+\subsection{Comment 8}\label{comment-8}
+
+\begin{quote}
+Figure 5's caption does not match its displayed colors and contours, and
+Figure 3 needs numerical bias and limits of agreement with an
+explanation of magnitude-dependent variation.
+\end{quote}
+
+\begin{quote}
+Figure 9c plots temperature coefficients of approximately
+\ensuremath{-}60 to \ensuremath{-}100, whereas Section 3.3 reports
+\ensuremath{-}0.60 to \ensuremath{-}1.05 ha per degree Celsius.
+\end{quote}
+
+\begin{quote}
+Correct the duplicated equation numbering and provide the analysis code,
+sample metadata, monthly series, masks and exclusion log in an
+accessible repository.
+\end{quote}
+
+\begingroup\color{responseblue}
+
+\textbf{Response.}
+
+The Figure 3 caption has been rewritten to match the displayed colours,
+contours and symbols. The numerical bias and limits-of-agreement
+analysis is reported in Supplementary Table S6 and shown in
+Supplementary Figure S2.
+
+Thank you for identifying this discrepancy. We re-checked
+the fitted linear coefficients and corrected the Classifier-Specific
+Climate Fingerprints subsection to match Supplementary Figure S5c. In
+the regenerated figure, based on the seed-42 monthly series, the
+temperature coefficients range from \ensuremath{-}154.7 to
+\ensuremath{-}291.4 ha \ensuremath{^\circ}C\ensuremath{^{-1}} (p
+\textless{} 0.001) and the precipitation coefficients from
+\ensuremath{-}1.99 to \ensuremath{-}0.02 ha per mm
+month\ensuremath{^{-1}}, all on the same plotted units as the text. The
+negative precipitation coefficients in the raw series became positive
+after coverage correction (Supplementary Table S2).
+
+Bland-Altman statistics were computed for all six classifier pairs from the 135 monthly values (Supplementary Table S6):
+
+\begin{itemize}
+\tightlist
+\item
+  CART-MD: bias 874.2 ha (95\% CI 745.4-1003.1), limits of agreement
+  -609.6 to 2358.1 ha, 44.1\% bias.
+\item
+  CART-NB: bias 247.7 ha (30.0-465.3), limits -2258.2 to 2753.6 ha,
+  10.79\% bias.
+\item
+  CART-RF: bias 803.6 ha (735.1-872.1), limits 14.7 to 1592.5 ha, 39.8\%
+  bias.
+\item
+  MD-NB: bias -626.5 ha (-775.1 to -478.0), limits -2336.9 to 1083.8 ha,
+  -33.70\% bias.
+\item
+  MD-RF: bias -70.6 ha (-175.8 to 34.6), limits -1281.6 to 1140.4 ha,
+  -4.46\% bias.
+\item
+  NB-RF: bias 555.9 ha (358.7-753.2), limits -1715.4 to 2827.3 ha,
+  29.34\% bias.
+\end{itemize}
+
+We found that bias depended on water-area magnitude: correlation between difference
+and pair mean was 0.49, -0.11, 0.27, -0.58, -0.42 and 0.22 for CART-MD,
+CART-NB, CART-RF, MD-NB, MD-RF and NB-RF (all p \textless{} 0.05 except
+CART-NB p = 0.202). The slopes of difference against pair mean were
+0.32, -0.11, 0.08, -0.42, -0.23 and 0.20. These values are reported in the text and the magnitude-dependent pattern is explained. Supplementary Figure S2 was regenerated from the seed-42 monthly water-area series using the same six-panel layout and figure size as the original; the bias and limits of agreement are reported in Supplementary Table S6.
+
+Equation numbering and mathematical notation were checked throughout. The classifier-specific GAM in the Classifier-Specific
+Climate Fingerprints subsection is now numbered Eq. (10); the earlier
+equations in Decision Boundary Geometry and Areal Discrepancy and
+Propagation into Hydrological Metrics are numbered sequentially (1--9);
+and the summation, integral, fraction and subscript operators have been
+restored in the typeset equations. All in-text equation references were
+rechecked against the numbered equations.
+
+We agree that the analysis code and derived data should be publicly available rather than available only on request. A public repository is being prepared with the analysis scripts, derived monthly water-area series, valid-area masks, sample metadata and the monthly exclusion log. The repository DOI will be inserted in the response and in the Data availability statement before resubmission.
+
+\endgroup
+
+\begingroup\color{changegreen}
+
+\textbf{Changes made in the revised manuscript.}
+
+\begin{itemize}
+\tightlist
+\item
+  Rewrote the Figure 3 caption to describe the displayed water-score
+  gradient, density contours, classified-water sample, decision
+  boundaries and threshold.
+\item
+  Removed the old ``Theoritical/Classifier Theoritical Geometry'' legend
+  error by regenerating the figure.
+\item
+  Corrected temperature coefficients in the Classifier-Specific Climate
+  Fingerprints subsection to \ensuremath{-}154.7 to \ensuremath{-}291.4
+  ha \ensuremath{^\circ}C\ensuremath{^{-1}} (highlighted in blue in the
+  manuscript).
+\item
+  Corrected precipitation coefficients in the Classifier-Specific
+  Climate Fingerprints subsection to \ensuremath{-}1.99 to
+  \ensuremath{-}0.02 ha per mm month\ensuremath{^{-1}} (highlighted in
+  blue in the manuscript) and added the coverage-check results.
+\item
+  Regenerated Supplementary Figure S5 from the seed-42 series with the
+  corrected coefficient units and values; precipitation robustness
+  (\ensuremath{\rho} = 0.78) and temperature robustness
+  (\ensuremath{\rho} = 2.91) are now shown.
+\item
+  Replaced the generic Bland-Altman paragraph with numerical bias, 95\%
+  CI, limits of agreement, \% bias and magnitude-dependence results.
+\item
+  Updated the Discussion interpretation with the new biases and
+  magnitude trends.
+\item
+  Added Supplementary Table S6 with all six pairs.
+\item
+  Regenerated Supplementary Figure S2 from the seed-42 monthly series
+  using the original six-panel layout and 8 \ensuremath{\times} 6 inch
+  figure size; source and plotted data are in
+  \texttt{02-outputs/\allowbreak{}figures/\allowbreak{}FigureS2\_\allowbreak{}bland\_\allowbreak{}altman/\allowbreak{}}.
+\item
+  GAM formulation in the Classifier-Specific Climate Fingerprints
+  subsection numbered Eq. (10); sequential numbering of Eqs. (1)-(10)
+  verified (p.~20, line 615).
+\item
+  Restored summation, integral, fraction and subscript notation in Eqs.
+  (1)--(10) in the LaTeX manuscript.
+\item
+  Rechecked in-text equation cross-references.
+\item
+  Data availability statement to cite the public repository DOI (pending
+  deposit).
+\item
+  Repository contents: analysis scripts, derived monthly water-area
+  series, masks, sample metadata and exclusion log.
+\end{itemize}
+
+\textbf{Where.} Figure 3 caption, p.~18; Supplementary Table S6, p.~30;
+Supplementary Figure S2, p.~33; The Classifier-Specific Climate
+Fingerprints subsection, pp.~22-23, lines 719-733; Supplementary Figure
+S5, p.~35; The Results subsection Algorithmic Divergence in Water Area
+Estimation, pp.~13-14, lines 489-502; the Discussion subsection Trend
+Detection and Vulnerability, p.~24, lines 791-801; Supplementary Table
+S6, p.~30; Supplementary Figure S2, p.~33; Decision Boundary Geometry
+and Areal Discrepancy and Propagation into Hydrological Metrics,
+pp.~5-8, lines 165-280 (Eqs. 1-9); the Classifier-Specific Climate
+Fingerprints subsection, p.~20, line 615 (Eq. 10); Data availability
+(Declarations), p.~37, lines 933-938; repository DOI pending.
+
+\endgroup
+
+\subsection{Comment 9}\label{comment-9}
+
+\begin{quote}
+Relevant literature. Please strengthen the discussion of validation,
+structural uncertainty and hydrological interpretation. The following
+publications are relevant candidates for those specific issues; consider
+citing them where they substantively support the revised discussion.
+Spatially Validated Machine Learning Flood Susceptibility Assessment in
+the Volta River Basin Using Extreme Rainfall and Multi-Source Geospatial
+Data. Hydrology, 13(10), 268. https://doi.org/10.3390/hydrology13100268
+(Spatial validation and comparison with a parsimonious baseline.)
+Spatiotemporal Evaluation and Uncertainty Assessment of Multi-Source
+Evapotranspiration Products Across Hong Kong: Implications for Mai Po
+Wetland Water-Balance Monitoring. Water, 18(15), 1897.
+https://doi.org/10.3390/w18151897 (Product-dependent trends and the
+distinction between consistency and accuracy.) Environmental Stress and
+Relative Hydrological Connectivity Across the Mai Po-Inner Deep Bay
+Wetland System Using Multi-Source Remote Sensing. Geomatics, 6(5), 121.
+https://doi.org/10.3390/geomatics6050121 (Water-threshold sensitivity
+and cautious interpretation of hydrological proxies.)
+\end{quote}
+
+\begingroup\color{responseblue}
+
+\textbf{Response.}
+
+The three recommended publications have been added and cited in the Introduction (p.~3) and the Discussion subsection Comparative Context with Existing Literature (p.~25), where they support the discussion: the evapotranspiration study for product-dependent trends
+and the distinction between consistency and accuracy {[}47{]}, the
+flood-susceptibility study for spatial validation and comparison with
+parsimonious baselines {[}48{]}, and the wetland-connectivity study for
+threshold sensitivity and cautious interpretation of hydrological
+proxies {[}49{]}.
+
+\endgroup
+
+\begingroup\color{changegreen}
+
+\textbf{Changes made in the revised manuscript.}
+
+\begin{itemize}
+\tightlist
+\item
+  Added three references to references.bib and cited them in the
+  Introduction (p.~3, lines 111-116) and the Discussion subsection
+  Comparative Context with Existing Literature (highlighted in blue in
+  the manuscript, p.~25, lines 830-835): {[}47{]} Quayson et al., Water
+  18, 1897 (2026); {[}48{]} Quayson et al., Hydrology 13, 268 (2026);
+  {[}49{]} Quayson et al., Geomatics 6, 121 (2026).
+\item
+  The compiled reference list contains 57 cited entries (pp.~37-41).
+\end{itemize}
+
+\textbf{Where.} Introduction, p.~3, lines 111-116; the Comparative
+Context with Existing Literature subsection, p.~25, lines 821-837;
+references {[}47{]}-{[}49{]}, p.~41, lines 1073-1081
+
+\endgroup
+
+\section{Reviewer 2}\label{reviewer-2}
+
+\subsection{General comments: typographical and grammatical corrections
+(items 1--4; Summary, Minor Corrections item
+3)}\label{general-comments-typographical-and-grammatical-corrections-items-14-summary-minor-corrections-item-3}
+
+\begin{quote}
+In Section 3.1, ``Restrict the record to Landsat-8 ensures sensor
+homogeneity'' should be ``Restricting the record to Landsat-8\ldots{}''.
+\end{quote}
+
+\begin{quote}
+In Section 3.1, ``On other hand, the Random Forest (RF)
+classifier\ldots{}'' should be ``On the other hand\ldots{}''.
+\end{quote}
+
+\begin{quote}
+In Section 3.2, ``Classifier Theoritical Geometry'' in the Figure 5
+legend contains a spelling error (``Theoretical'').
+\end{quote}
+
+\begin{quote}
+In Figure 2, ``Classifiter Specific Climate Sensitivity'' contains a
+spelling error (``Classifier-Specific'') and a stray quotation mark
+appears after ``Stack Bands B2-B7''\,``.
+\end{quote}
+
+\begin{quote}
+Correct Typographical Errors in Figures and Text. Fix ``Theoritical'' in
+Figure 5, ``Classifiter'' and the stray quotation mark in Figure 2, and
+minor grammatical slips in Section 3.1.
+\end{quote}
+
+\begingroup\color{responseblue}
+
+\textbf{Response.}
+
+We corrected the grammatical slip in the Algorithmic Divergence in Water
+Area Estimation subsection (``Restrict the record\ldots'' changed to
+``Restricting the record\ldots'') and reworded the sentence noted for
+``On other hand''. We also corrected the figure artwork. Supplementary
+Figure S1 was regenerated: ``Classifiter Specific Climate Sensitivity''
+is corrected to ``Classifier-Specific Climate Sensitivity'', the stray
+quotation mark after ``Stack Bands B2--B7'' is removed, and the outdated
+``Ensemble Prediction'' box is replaced with ``Disagreement \& Consensus
+Maps'' to match the current manuscript. The Figure 3 legend was
+corrected when the figure was regenerated from the seed-42 models
+(``Theoritical'' removed). The Supplementary Figure S1 caption now reads
+``The diagram shows the four machine-learning classifiers used.''
+
+\endgroup
+
+\begingroup\color{changegreen}
+
+\textbf{Changes made in the revised manuscript.}
+
+\begin{itemize}
+\tightlist
+\item
+  The Algorithmic Divergence in Water Area Estimation subsection:
+  ``Restrict the record\ldots'' changed to ``Restricting the
+  record\ldots'' (highlighted in blue in the manuscript, p.~12, lines
+  448-449); the sentence noted for ``On other hand'' was reworded.
+\item
+  Supplementary Figure S1 regenerated with corrected labels and
+  terminology (p.~33); caption corrected (highlighted in blue in the
+  manuscript, p.~33).
+\item
+  Figure 3 regenerated from the seed-42 models; the old ``Theoritical''
+  legend error is removed (p.~18).
+\end{itemize}
+
+\textbf{Where.} The Algorithmic Divergence in Water Area Estimation
+subsection, p.~12, lines 448-449; Figure 3, p.~18; Supplementary Figure
+S1, p.~33
+
+\endgroup
+
+\subsection{Journal formatting: abstract length, supplementary figures,
+citation style and prose formatting (and Summary, Minor Corrections item
+1)}\label{journal-formatting-abstract-length-supplementary-figures-citation-style-and-prose-formatting-and-summary-minor-corrections-item-1}
+
+\begin{quote}
+The current abstract is \ensuremath{\approx}235 words (+35 words) .
+\end{quote}
+
+\begin{quote}
+Moving several supplementary diagnostic plots (e.g., Figures 2, 3, 8, or
+10) to a Supplementary Information file is strongly advised.
+\end{quote}
+
+\begin{quote}
+The manuscript currently uses author-year (APA-style) inline citations.
+Scientific Reports strictly requires Nature-style numbered citations
+(superscript or square brackets, ordered sequentially by appearance) and
+caps references at roughly 60.
+\end{quote}
+
+\begin{quote}
+Formatting. As noted above, the entire reference list and in-text
+citations must be converted from APA style to Scientific Reports'
+mandatory numbered square-bracket style.
+\end{quote}
+
+\begin{quote}
+Conform to Scientific Reports Formatting Guidelines. Convert citations
+and references to numbered Nature style (\ensuremath{\leq} 60
+references), trim the Abstract to \ensuremath{\leq} 200 words, remove
+section numbers, and consolidate display items to \ensuremath{\leq} 8 in
+the main manuscript by moving supporting figures/tables to Supplementary
+Information.
+\end{quote}
+
+\begingroup\color{responseblue}
+
+\textbf{Response.}
+
+We addressed the formatting points. The abstract has been shortened from 236 to 152 words (below the 200-word limit), and section numbering removed with secnumdepth = 0. Citations already use the numbered Nature-style sn-nature format, and the reference count remains below the journal limit. The main text now has 8 display items: Figures 1-4 and Tables 1-4. Diagnostic plots are in the Supplementary Material as Supplementary Figures S1-S6 (workflow schematic, Bland-Altman plots, GAM smooths, phase-space plot, climate-metric summary and the geographically withheld validation), with supporting tables in Supplementary Tables S1-S9.
+
+\endgroup
+
+\begingroup\color{changegreen}
+
+\textbf{Changes made in the revised manuscript.}
+
+\begin{itemize}
+\tightlist
+\item
+  Shortened the Abstract to 152 words.
+\item
+  Removed section numbers.
+\item
+  Placed diagnostic figures in Supplementary Figures S1-S6 and
+  supporting tables in Supplementary Tables S1-S9, leaving Figures 1-4
+  and Tables 1-4 in the main text (8 display items).
+\item
+  Confirmed numbered citations and reference count within the limit.
+\end{itemize}
+
+\textbf{Where.} Abstract, pp.~1-2, lines 17-34; Introduction, p.~3,
+lines 111-116; Supplementary Tables S1-S9, pp.~28-32; Supplementary
+Figures S1-S6, pp.~33-36; References, pp.~37-41, lines 944-1102
+
+\endgroup
+
+\subsection{Sampling design and spatial autocorrelation (and Summary,
+Major Corrections item
+3)}\label{sampling-design-and-spatial-autocorrelation-and-summary-major-corrections-item-3}
+
+\begin{quote}
+Sampling Design and Spatial Autocorrelation. Section 3.1 states that 300
+reference samples (150 water, 150 non-water) were split 80/20 via
+stratified random sampling. However, the manuscript does not specify how
+these 300 points were distributed across the 12-year record (e.g.,
+sampled from a single composite or pooled across multiple years/seasons)
+or whether spatial/temporal buffering was applied to prevent data
+leakage between training and testing pixels.
+\end{quote}
+
+\begin{quote}
+Clarify Training/Validation Sampling Design (Section 2.3 \& 3.1).
+Specify the temporal distribution of the 300 reference points (single
+composite vs.~multi-year stratified sampling) and confirm that
+spatial/temporal independence was maintained between training and test
+sets.
+\end{quote}
+
+\begingroup\color{responseblue}
+
+\textbf{Response.}
+
+Thank you for these comments. The reference points, sampling unit and split level are now described in the Classifier Implementation and Areal Extraction subsection. We drew the 300 points from a cloud-free Sentinel-2 median composite for January 2021 to December 2023 over Ahmedabad. Stratified random sampling at 10 m (seed 123) produced 250 water and 250 non-water candidates; we removed spatially overcrowded candidates and checked the remaining points visually and against local knowledge of permanent water bodies, leaving 150 water and 150 non-water points. The reference point is the sampling unit. Each point was then sampled from the 135 monthly Landsat composites (2013--2024), giving 35,450 point-month observations in total. Because monthly observations of the same point are not independent, we split the data at the point level (common seed 42: 240 training points and 60 test points), so monthly observations of a test point never entered training. Confidence intervals for point-month accuracy were obtained by resampling the withheld points (see the confidence-interval description above), and the point-level vote gives one result per point.
+
+Our common split was random in space, with no distance buffer. To check whether nearby training points made accuracy look too high, we added a geographically withheld test. The 300 reference points were grouped into five contiguous geographic blocks from their coordinates (k-means clustering, seed 42; 34--94 points per block). Each block was withheld in turn; all four classifiers were refitted on the monthly observations of the remaining points with the same settings, and the withheld block was then predicted. Pooling the five runs tested every
+point exactly once (35,450 point-month observations). Pooled point-month
+overall accuracy was 94.16\% (CART), 93.98\% (MD), 93.49\% (NB) and
+95.02\% (RF), with Kappa between 0.870 and 0.900; point-level
+majority-vote accuracy was 97.67\% for CART, NB and RF and 96.00\% for
+MD. These values are similar to the random-split results in Table 1
+(92.68--94.33\% point-month; 95.00--98.33\% point majority), so the
+accuracy conclusions do not depend on random splitting or on nearby
+training points. The results changed by less than 0.7 percentage points
+when 4, 6, 8 or 10 blocks were used, or when training points within 0.5
+km or 1 km of the withheld block were also excluded (Supplementary Table
+S9). Supplementary Figure S6 shows the spatial blocks, the merged city boundary and the comparison of random-split and spatially withheld accuracy.
+
+\endgroup
+
+\begingroup\color{changegreen}
+
+\textbf{Changes made in the revised manuscript.}
+
+\begin{itemize}
+\tightlist
+\item
+  Added reference-point generation dates, sampling unit, split level and
+  the geographically withheld test to the Classifier Implementation and
+  Areal Extraction subsection (blue).
+\item
+  Added the geographically withheld test results to the Algorithmic
+  Divergence in Water Area Estimation subsection (blue).
+\item
+  Added Supplementary Table S9 with confusion matrices, OA (95\% CI),
+  Kappa and water-class metrics for the geographically withheld test
+  (blue).
+\item
+  Added Supplementary Figure S6 showing the five spatial blocks within
+  the merged Ahmedabad boundary, the named-ward shapefile used to build
+  the outer boundary, and the random-split versus spatially withheld
+  accuracy (blue).
+\item
+  Added the analysis script
+  \texttt{01-analysis/\allowbreak{}code/\allowbreak{}python/\allowbreak{}issue11\_\allowbreak{}spatial\_\allowbreak{}block\_\allowbreak{}cv.py}, the
+  plotting script
+  \texttt{02-outputs/\allowbreak{}figures/\allowbreak{}FigureS6\_\allowbreak{}spatial\_\allowbreak{}block\_\allowbreak{}validation/\allowbreak{}FigureS6\_\allowbreak{}spatial\_\allowbreak{}block\_\allowbreak{}validation.R},
+  the ward shapefile in
+  \texttt{02-outputs/\allowbreak{}figures/\allowbreak{}FigureS6\_\allowbreak{}spatial\_\allowbreak{}block\_\allowbreak{}validation/\allowbreak{}spatial\_\allowbreak{}data/\allowbreak{}ahmedabad\_\allowbreak{}wards/\allowbreak{}}
+  and their output tables for reproducibility (to be deposited with the
+  code).
+\end{itemize}
+
+\textbf{Where.} The Classifier Implementation and Areal Extraction
+subsection, pp.~9-10, lines 315-353; the Algorithmic Divergence in Water
+Area Estimation subsection, p.~13, lines 478-488; Supplementary Table
+S9, p.~32; Supplementary Figure S6, p.~36
+
+\endgroup
+
+\subsection{Independent validation benchmark (and Summary, Major
+Corrections item
+4)}\label{independent-validation-benchmark-and-summary-major-corrections-item-4}
+
+\begin{quote}
+Independent Validation Benchmark. Using an unsupervised Otsu-thresholded
+MNDWI benchmark to validate the XGBoost stacked ensemble is a strong
+methodological choice that prevents circularity. However, Otsu
+thresholding on MNDWI is itself sensitive to scene-level water-to-land
+class proportions and urban shadow contamination in semi-arid cities.
+The authors should explicitly justify why Otsu-MNDWI serves as a
+reliable proxy for ``Otsu Truth'' (Figure 11a) rather than simply a
+consistent, training-free baseline.
+\end{quote}
+
+\begin{quote}
+Address XGBoost Extrapolation Limits and Otsu Reference Assumptions
+(Section 3.4). Explain how the XGBoost meta-learner handles upward
+water-area trends given that it was trained only on the early period
+(2013--2015), and temper the label ``Otsu Truth'' in Figure 11a to
+``Otsu Reference'' to acknowledge that Otsu thresholding is an
+unsupervised benchmark rather than absolute ground truth.
+\end{quote}
+
+\begingroup\color{responseblue}
+
+\textbf{Response.}
+
+We agree with the reviewers that Otsu-MNDWI uses the same Landsat
+imagery and the same MNDWI input as the four classifiers, so it cannot
+be treated as independent observational truth. We also lack independent, date-matched field or high-resolution observations for validation.
+
+To keep the paper focused, we removed the XGBoost stacked ensemble and all Otsu-based validation claims from the manuscript. This includes Hypothesis 2, all 40.4\% and 52.4\%
+improvement statements, the removed ensemble subsection, the removed
+ensemble-validation subsection, the removed XGBoost discussion
+subsection, Figures 10-11, Table 5, and the related text in the
+Abstract, Introduction, Discussion and Conclusion. The paper now focuses on our first hypothesis: how classifier choice creates structured disagreement and how this affects hydrological interpretation.
+
+Otsu is no longer used as a reference or as truth. It now appears only as a visual threshold line in Figure 3, and the caption says it is shown for visual comparison only. The ``ensemble persistence score'' has also been renamed the ``classifier consensus persistence score'' to avoid confusion with the removed XGBoost ensemble.
+
+\endgroup
+
+\begingroup\color{changegreen}
+
+\textbf{Changes made in the revised manuscript.}
+
+\begin{itemize}
+\tightlist
+\item
+  Removed the XGBoost stacked ensemble, Hypothesis 2, the removed
+  ensemble subsection, the removed ensemble-validation subsection, the
+  XGBoost subsection in the Discussion, Figures 10-11, Table 5, and all
+  40.4\%/52.4\% improvement claims.
+\item
+  Removed ensemble/Otsu-benchmark text from the Abstract, Introduction,
+  Methods, Results, Discussion and Conclusion, and renumbered the GAM
+  equation.
+\item
+  Renamed ``ensemble persistence score'' to ``classifier consensus
+  persistence score'' throughout.
+\item
+  Changed Figure 3 caption and text to state that the Otsu threshold
+  line is shown for visual comparison only, not as an independent
+  reference.
+\item
+  The manuscript now closes on classifier disagreement (the first
+  hypothesis) rather than an ensemble solution.
+\end{itemize}
+
+\textbf{Where.} Abstract, pp.~1-2, lines 17-34; Introduction, pp.~2-4,
+lines 38-155; Methods, pp.~5-12, lines 156-438; Results, pp.~12-23,
+lines 439-733; Discussion, pp.~23-26, lines 734-882; Conclusion,
+pp.~26-27, lines 883-922; Figure 3, p.~18
+
+\endgroup
+
+\subsection{Ensemble temporal split}\label{ensemble-temporal-split}
+
+\begin{quote}
+Ensemble Temporal Split. Training the meta-learner on the first 34
+months (Jan 2013-Oct 2015) and testing on the subsequent 82 valid months
+(Nov 2015-Dec 2024) is an honest out-of-sample test. However, because
+the study notes a significant long-term upward trend in water area over
+2013-2024, training exclusively on the lowest-water early years
+(2013-2015) forces the tree-based XGBoost model which cannot extrapolate
+beyond the target range of its training set to predict higher water
+extents in later years. This structural limitation of tree-based
+meta-learners requires explanation.
+\end{quote}
+
+\begingroup\color{responseblue}
+
+\textbf{Response.}
+
+The XGBoost stacked ensemble and its 34-month training / 82-month holdout experiment have been removed from the manuscript. There is no longer an
+XGBoost meta-learner that must extrapolate beyond its low-water training
+period. Trend and climate analyses now use the full 135-month record for
+all four classifiers, with coverage checks as described in Algorithmic
+Divergence in Water Area Estimation and Decision Boundaries and Spatial
+Disagreement in Feature Space.
+
+\endgroup
+
+\begingroup\color{changegreen}
+
+\textbf{Changes made in the revised manuscript.}
+
+\begin{itemize}
+\tightlist
+\item
+  Removed the XGBoost stacked ensemble, the removed ensemble-validation
+  subsection, Figures 10-11 and Table 5.
+\item
+  Retained trend and climate analyses on the full 135-month record with
+  cloud-cover checks.
+\end{itemize}
+
+\textbf{Where.} N/A - ensemble removed; trend analyses in the
+Algorithmic Divergence in Water Area Estimation subsection, p.~16, lines
+529-539
+
+\endgroup
+
+\subsection{Equation numbering mismatch (and Summary, Minor Corrections
+item
+2)}\label{equation-numbering-mismatch-and-summary-minor-corrections-item-2}
+
+\begin{quote}
+Equation Numbering Mismatch. In Section 3.3, the GAM model formula is
+labeled as (11), duplicating Equation (11) (ensemble error variance) in
+Section 2.1.3. All subsequent equation references must be checked for
+consistency.
+\end{quote}
+
+\begin{quote}
+Fix Equation Numbering and Typesetting. Renumber the duplicate Equation
+(11) in Section 3.3 to Equation (12) and restore missing mathematical
+operators (summation \(\sum\), integral \(\int\), fractions, and
+subscripts) across Sections 2.1.1--2.1.3.
+\end{quote}
+
+\begingroup\color{responseblue}
+
+\textbf{Response.}
+
+Equation numbering and mathematical notation were checked throughout. The classifier-specific GAM in the Classifier-Specific
+Climate Fingerprints subsection is now numbered Eq. (10); the earlier
+equations in Decision Boundary Geometry and Areal Discrepancy and
+Propagation into Hydrological Metrics are numbered sequentially (1--9);
+and the summation, integral, fraction and subscript operators have been
+restored in the typeset equations. All in-text equation references were
+rechecked against the numbered equations.
+
+\endgroup
+
+\begingroup\color{changegreen}
+
+\textbf{Changes made in the revised manuscript.}
+
+\begin{itemize}
+\tightlist
+\item
+  GAM formulation in the Classifier-Specific Climate Fingerprints
+  subsection numbered Eq. (10); sequential numbering of Eqs. (1)-(10)
+  verified (p.~20, line 615).
+\item
+  Restored summation, integral, fraction and subscript notation in Eqs.
+  (1)--(10) in the LaTeX manuscript.
+\item
+  Rechecked in-text equation cross-references.
+\end{itemize}
+
+\textbf{Where.} Decision Boundary Geometry and Areal Discrepancy and
+Propagation into Hydrological Metrics, pp.~5-8, lines 165-280 (Eqs.
+1-9); the Classifier-Specific Climate Fingerprints subsection, p.~20,
+line 615 (Eq. 10)
+
+\endgroup
+
+\subsection{Contradiction in climate-sensitivity values (and Summary,
+Major Corrections item
+1)}\label{contradiction-in-climate-sensitivity-values-and-summary-major-corrections-item-1}
+
+\begin{quote}
+Contradiction in Climate Sensitivity Values. There is a notable
+discrepancy between Figure 9c and the text in Section 3.3. In Section
+3.3, the text reports linear regression coefficients as ``evaporative
+loss for temperature (\ensuremath{-}0.60 to \ensuremath{-}1.05 ha
+\ensuremath{^\circ}C\ensuremath{^{-1}}) and\ldots{} negative
+precipitation responses (\ensuremath{-}0.17 to \ensuremath{-}1.00 ha per
+mm month\ensuremath{^{-1}})''. However, looking at Figure 9c, the
+Temperature y-axis spans from 0 to -100 (with bars around -65 to -100 ha
+\ensuremath{^\circ}C\ensuremath{^{-1}}), whereas the Precipitation
+y-axis spans 0.00 to -1.00 (with bars around -0.21 to -1.05 ha per mm
+month\ensuremath{^{-1}}). The authors appears to have misquoted the
+temperature slope values by two orders of magnitude.
+\end{quote}
+
+\begin{quote}
+Resolve the Temperature Regression Coefficient Discrepancy (Section 3.3
+vs.~Figure 9c). Correct the text in Section 3.3 where temperature
+coefficients are reported as \ensuremath{-}0.60 to \ensuremath{-}1.05 ha
+\ensuremath{^\circ}C\ensuremath{^{-1}}, which contradicts Figure 9c
+(\textasciitilde{} \ensuremath{-}65 to \ensuremath{-}100 ha
+\ensuremath{^\circ}C\ensuremath{^{-1}}).
+\end{quote}
+
+\begingroup\color{responseblue}
+
+\textbf{Response.}
+
+Thank you for identifying this discrepancy. We re-checked
+the fitted linear coefficients and corrected the Classifier-Specific
+Climate Fingerprints subsection to match Supplementary Figure S5c. In
+the regenerated figure, based on the seed-42 monthly series, the
+temperature coefficients range from \ensuremath{-}154.7 to
+\ensuremath{-}291.4 ha \ensuremath{^\circ}C\ensuremath{^{-1}} (p
+\textless{} 0.001) and the precipitation coefficients from
+\ensuremath{-}1.99 to \ensuremath{-}0.02 ha per mm
+month\ensuremath{^{-1}}, all on the same plotted units as the text. The
+negative precipitation coefficients in the raw series became positive
+after coverage correction (Supplementary Table S2).
+
+\endgroup
+
+\begingroup\color{changegreen}
+
+\textbf{Changes made in the revised manuscript.}
+
+\begin{itemize}
+\tightlist
+\item
+  Corrected temperature coefficients in the Classifier-Specific Climate
+  Fingerprints subsection to \ensuremath{-}154.7 to \ensuremath{-}291.4
+  ha \ensuremath{^\circ}C\ensuremath{^{-1}} (highlighted in blue in the
+  manuscript).
+\item
+  Corrected precipitation coefficients in the Classifier-Specific
+  Climate Fingerprints subsection to \ensuremath{-}1.99 to
+  \ensuremath{-}0.02 ha per mm month\ensuremath{^{-1}} (highlighted in
+  blue in the manuscript) and added the coverage-check results.
+\item
+  Regenerated Supplementary Figure S5 from the seed-42 series with the
+  corrected coefficient units and values; precipitation robustness
+  (\ensuremath{\rho} = 0.78) and temperature robustness
+  (\ensuremath{\rho} = 2.91) are now shown.
+\end{itemize}
+
+\textbf{Where.} The Classifier-Specific Climate Fingerprints subsection,
+pp.~22-23, lines 719-733; Supplementary Figure S5, p.~35
+
+\endgroup
+
+\subsection{Seasonality versus cloud-cover artifacts (and Summary, Major
+Corrections item
+2)}\label{seasonality-versus-cloud-cover-artifacts-and-summary-major-corrections-item-2}
+
+\begin{quote}
+Seasonality vs.~Cloud Cover Artifacts. Table 2 shows that mapped water
+area peaks in winter (1,218--1,620 ha) when rainfall is minimal (1.66
+mm/month) and is substantially lower during the monsoon (797--1,016 ha)
+when rainfall averages 211.15 mm/month. While the authors attribute this
+to monsoon cloud masking, they should verify whether this pattern is
+also driven by post-monsoon reservoir/river storage (e.g., Sabarmati
+Riverfront water retention) versus missing pixels within partially
+cloud-masked scenes (where null pixels are set to zero in Section 2.3).
+Setting cloud-masked null pixels to zero directly depresses apparent
+water area during cloudy months!
+\end{quote}
+
+\begin{quote}
+Account for Null-Pixel Bias in Cloud-Masked Scenes (Section 2.3 \& Table
+2). Clarify how partial cloud masking affects monthly area sums. Because
+null pixels are set to zero prior to spatial summation
+(ee.Image.pixelArea()), scenes with up to 70\% cloud cover inherently
+underestimate water area. Either normalize water area by valid
+(cloud-free) observation area per month or explicitly quantify how
+cloud-cover fraction correlates with the apparent monsoon water deficit
+and negative precipitation slopes.
+\end{quote}
+
+\begingroup\color{responseblue}
+
+\textbf{Response.}
+
+Thank you for raising this point. The Methods statement now makes clear that cloud-masked pixels are not counted as water or non-water; they are excluded from the sum. Because the cloud-free share of the study area changes from month to month, raw monthly water areas still cover different observed areas, so the concern is valid.
+
+Monthly valid-area fractions were computed as the cloud-free area divided by the total AOI area (44,851 ha), together with the number of Landsat scenes used for each monthly composite. The mean valid-area fraction was 0.97 in
+summer, 0.70 in monsoon and 0.99 in winter; mean scenes per month were
+3.5, 2.3 and 3.6. Seventeen months had less than 50\% valid area (15 in
+monsoon) and 21 had less than 80\% (19 in monsoon). The monthly valid
+fraction was negatively correlated with precipitation (r = -0.67).
+
+The seasonal, trend and climate analyses were repeated in two ways: (i)
+using only months with at least 70\% valid area (115 months; 50\% and
+80\% thresholds gave the same conclusions), and (ii) rescaling water
+area to full AOI coverage by dividing by the valid-area fraction.
+Excluding months with less than 70\% valid area raised mean monsoon
+water area from 1,060-2,271 ha to 1,314-2,742 ha, while winter remained
+highest (2,551-3,855 ha). Scaling to full coverage raised mean monsoon
+area to 1,589-4,156 ha, exceeding winter for CART and RF but remaining
+below winter for MD and NB. Thus the raw monsoon deficit is partly a
+cloud-masking effect, while the winter peak remains partly real and is
+consistent with post-monsoon storage. Annual trends remained significant
+for all four classifiers under coverage checks (p \textless= 0.034);
+monthly trends remained significant for CART, MD and RF, while the
+Gaussian NB monthly trend was non-significant in raw and
+\textgreater=70\% data (p = 0.171 and 0.299) and became significant
+under coverage scaling (p = 0.037).
+
+Climate results changed the most. In the raw series, precipitation
+effects were weak and non-significant in the GAMs for CART, MD and RF (p
+= 0.230-0.541), while Gaussian NB showed a significant negative raw
+precipitation term (p = 0.0011; linear slope -1.99 ha per mm). After
+excluding months with less than 70\% valid area, NB precipitation became
+non-significant (+1.15, p = 0.352); after scaling to full coverage, all
+linear slopes were positive and significant (+2.00 to +10.92 ha per mm,
+p \textless= 0.0001) and all GAM precipitation terms were significant (p
+\textless{} 0.001). Temperature remained negative and significant in
+every check. We therefore consider the apparent negative precipitation response to be largely a cloud-masking artifact, not a real climatic signal.
+The coverage-scaled GAM fits are now reported in Table 4, Supplementary Table S5 and Supplementary Figure S3. All four classifiers were compared on the same monthly composites and masks.
+
+\endgroup
+
+\begingroup\color{changegreen}
+
+\textbf{Changes made in the revised manuscript.}
+
+\begin{itemize}
+\tightlist
+\item
+  Corrected the Methods description of masked-pixel handling and added
+  the coverage-fraction, rescaling and threshold procedure (the
+  Classifier Implementation and Areal Extraction subsection, pp.~10-11,
+  lines 360-381).
+\item
+  Added valid-area fraction and scenes-per-month rows to Table 2 and
+  added the coverage results to the Results subsection Algorithmic
+  Divergence in Water Area Estimation.
+\item
+  Updated Table 3 and the trend text with the seed-42 values; added the
+  Gaussian NB qualification under number of significant trends.
+\item
+  Updated Table 4, the GAM/climate text, Supplementary Table S5 and
+  Supplementary Figure S3 to the coverage-scaled fits; added
+  Supplementary Table S2 with climate slopes for raw, \textgreater=70\%
+  valid-area and coverage-scaled data.
+\item
+  Updated the Abstract, Discussion and Conclusion; regenerated
+  Supplementary Figures S3 (GAM smooths), S4 (hydro-climatic phase-space
+  diagram) and S5 (classifier-induced uncertainty dashboard) from the
+  seed-42 monthly series.
+\end{itemize}
+
+\textbf{Where.} The Classifier Implementation and Areal Extraction
+subsection, pp.~10-11, lines 360-381; the Algorithmic Divergence in
+Water Area Estimation subsection, pp.~14-15, lines 503-528; Table 2,
+p.~15; the Algorithmic Divergence in Water Area Estimation subsection,
+p.~16, lines 529-539; Table 3, p.~16; the Classifier-Specific Climate
+Fingerprints subsection, pp.~20-23, lines 611-733; Table 4, p.~21;
+Discussion, pp.~24-25, lines 767-820; Supplementary Table S2, p.~29;
+Supplementary Table S5, p.~30; Supplementary Figure S3, p.~34;
+Supplementary Figure S4, p.~34; Supplementary Figure S5, p.~35
+
+\endgroup
+
+\subsection{Missing methodological
+context}\label{missing-methodological-context}
+
+\begin{quote}
+Missing Methodological Context. Given the paper's focus on
+classifier-dependent uncertainty, the Discussion should briefly address
+why modern deep learning segmentation architectures (e.g., U-Net, CNNs)
+or object-based methods (GEOBIA)---which are introduced in Section 1 as
+superior at handling urban shadows and mixed 30 m pixels---were omitted
+from the experimental comparison.
+\end{quote}
+
+\begingroup\color{responseblue}
+
+\textbf{Response.}
+
+We added a paragraph to the Discussion explaining why we did not include U-Net/CNN architectures or GEOBIA in the empirical comparison: they alter the representation and spatial support of classification and need larger training sets or segmentation tuning, so differences would mix up decision-boundary geometry with representation, contextual information and training-data effects. The paragraph notes that such methods would likely improve shadow and mixed-pixel handling and absolute accuracy, but would not remove classifier-dependent uncertainty among plausible models, and suggests evaluating them within the same framework in future work.
+
+\endgroup
+
+\begingroup\color{changegreen}
+
+\textbf{Changes made in the revised manuscript.}
+
+\begin{itemize}
+\tightlist
+\item
+  Added a Discussion paragraph in the Uncertainty, Limitations, and
+  Future Research subsection on the omission of deep-learning and
+  object-based classifiers and what they would and would not change
+  (highlighted in blue in the manuscript, p.~26).
+\end{itemize}
+
+\textbf{Where.} The Uncertainty, Limitations, and Future Research
+subsection, p.~26, lines 845-855
+
+\endgroup
+
+\subsection{Up-to-date literature}\label{up-to-date-literature}
+
+\begin{quote}
+Up-to-Date Literature. The reference list is thorough and well-aligned
+with current trends in geospatial hydrology and machine learning
+uncertainty. Out of 56 references, 25 were published between 2020 and
+2026 (including recent works such as Gaines et al., 2026; Shi et al.,
+2025; Scornet, 2023; Li et al., 2022; Saharwardi et al., 2022; Ullah et
+al., 2022), alongside foundational papers in remote sensing indices
+(McFeeters, 1996; Xu, 2006) and machine learning (Breiman, 2001; Otsu,
+1979).
+\end{quote}
+
+\begingroup\color{responseblue}
+
+\textbf{Response.}
+
+Recent and more critical literature has been added to the Introduction. The revised text cites recent studies on why classification accuracy depends on model choice and spatial resolution (Shi et al., 2025; Gaines et al., 2026), why product-derived trends can differ among plausible methods even when each product is internally consistent (Quayson et al., 2026), and why spatial validation against simple baselines and cautious use of spectral-threshold proxies are needed (Quayson et al., 2026). The paragraph states clearly that these studies rarely connect model choice to downstream hydrological indicators, which is the gap addressed here.
+
+\endgroup
+
+\begingroup\color{changegreen}
+
+\textbf{Changes made in the revised manuscript.}
+
+\begin{itemize}
+\tightlist
+\item
+  Added a critical paragraph/sentences with recent references in the
+  Introduction (highlighted in blue in the manuscript).
+\item
+  Kept the existing foundational references and the three recent
+  references added earlier.
+\end{itemize}
+
+\textbf{Where.} The Introduction, p.~3, lines 111-116
+
+\endgroup
+
+\subsection{Data and code availability compliance (Summary, Minor
+Corrections item
+4)}\label{data-and-code-availability-compliance-summary-minor-corrections-item-4}
+
+\begin{quote}
+Ensure Data and Code Availability Compliance. Scientific Reports
+enforces strict reproducibility standards; consider depositing the
+Google Earth Engine scripts and derived monthly time series in an open
+repository (e.g., Zenodo or GitHub) rather than stating they are
+available only upon request.
+\end{quote}
+
+\begingroup\color{responseblue}
+
+\textbf{Response.}
+
+We agree that the analysis code and derived data should be publicly available rather than available only on request. A public repository is being prepared with the analysis scripts, derived monthly water-area series, valid-area masks, sample metadata and the monthly exclusion log. The repository DOI will be inserted in the response and in the Data availability statement before resubmission.
+
+\endgroup
+
+\begingroup\color{changegreen}
+
+\textbf{Changes made in the revised manuscript.}
+
+\begin{itemize}
+\tightlist
+\item
+  Data availability statement to cite the public repository DOI (pending
+  deposit).
+\item
+  Repository contents: analysis scripts, derived monthly water-area
+  series, masks, sample metadata and exclusion log.
+\end{itemize}
+
+\textbf{Where.} Data availability (Declarations), p.~37, lines 933-938;
+repository DOI pending.
+
+\endgroup
+
+\section{Reviewer 3}\label{reviewer-3}
+
+\subsection{Major comment 1}\label{major-comment-1}
+
+\begin{quote}
+Does the Introduction adequately reflect recent developments in
+satellite-based surface water monitoring and uncertainty quantification?
+(Page 2, Lines 15-49; Page 3, Lines 1-38) Although the authors provide a
+reasonable scientific background, much of the methodological discussion
+relies on relatively old literature. While foundational references
+should be retained, I suggest reviewing more recent studies on surface
+water classification, classifier uncertainty, and ensemble learning. The
+current literature review is largely descriptive and would benefit from
+a more critical discussion of existing methods and their limitations.
+\end{quote}
+
+\begingroup\color{responseblue}
+
+\textbf{Response.}
+
+Recent and more critical literature has been added to the Introduction. The revised text cites recent studies on why classification accuracy depends on model choice and spatial resolution (Shi et al., 2025; Gaines et al., 2026), why product-derived trends can differ among plausible methods even when each product is internally consistent (Quayson et al., 2026), and why spatial validation against simple baselines and cautious use of spectral-threshold proxies are needed (Quayson et al., 2026). The paragraph states clearly that these studies rarely connect model choice to downstream hydrological indicators, which is the gap addressed here.
+
+\endgroup
+
+\begingroup\color{changegreen}
+
+\textbf{Changes made in the revised manuscript.}
+
+\begin{itemize}
+\tightlist
+\item
+  Added a critical paragraph/sentences with recent references in the
+  Introduction (highlighted in blue in the manuscript).
+\item
+  Kept the existing foundational references and the three recent
+  references added earlier.
+\end{itemize}
+
+\textbf{Where.} The Introduction, p.~3, lines 111-116
+
+\endgroup
+
+\subsection{Major comment 2}\label{major-comment-2}
+
+\begin{quote}
+What is the scientific motivation for selecting the four classifiers and
+the proposed ensemble framework? (Page 2, Lines 38-49; Page 3, Lines
+1-17 and Lines 39-46; Page 4, Lines 1-12) The Introduction discusses
+several classification methods but does not clearly explain why CART,
+MD, NB, and RF were specifically selected. Similarly, the motivation for
+using XGBoost as the ensemble model does not clearly emerge from the
+literature review. I suggest discussing the strengths and limitations of
+existing approaches to provide a stronger scientific justification for
+the selected methodology.
+\end{quote}
+
+\begingroup\color{responseblue}
+
+\textbf{Response.}
+
+Thank you for this comment. The Introduction now states the
+rationale for the four classifiers as representatives of distinct
+decision-boundary geometries: Minimum Distance as a linear centroid
+hyperplane, Naive Bayes as a quadratic/conic boundary, CART as an
+axis-parallel staircase, and Random Forest as a smooth non-parametric
+surface. The XGBoost ensemble has been removed entirely, so the question of why an ensemble was used no longer applies; the paper now focuses on the disagreement among the four classifiers.
+
+\endgroup
+
+\begingroup\color{changegreen}
+
+\textbf{Changes made in the revised manuscript.}
+
+\begin{itemize}
+\tightlist
+\item
+  Kept and cite the paragraph at the end of the Introduction motivating
+  the four classifiers by decision-boundary geometry (p.~4, lines
+  148-155, highlighted in blue in the manuscript).
+\item
+  Removed all XGBoost and ensemble rationale, sections, figures and
+  claims.
+\end{itemize}
+
+\textbf{Where.} The Introduction, p.~4, lines 148-155
+
+\endgroup
+
+\subsection{Major comment 3}\label{major-comment-3}
+
+\begin{quote}
+How do the authors ensure that cloud masking does not introduce
+systematic errors into water-area estimation? (Page 8, Lines 16-21; Page
+9, Lines 12-20; Page 12, Lines 9-15) In Section 2.3, the authors state
+that null pixels are assigned zero values before calculating water area.
+Does this mean that cloud-masked pixels are effectively treated as
+non-water pixels? If so, this could lead to considerable underestimation
+during the monsoon season and may partly explain the negative
+relationship between precipitation and water area. The authors should
+investigate this issue and report the percentage of valid pixels for
+each monthly composite.
+\end{quote}
+
+\begingroup\color{responseblue}
+
+\textbf{Response.}
+
+Thank you for raising this point. The Methods statement now makes clear that cloud-masked pixels are not counted as water or non-water; they are excluded from the sum. Because the cloud-free share of the study area changes from month to month, raw monthly water areas still cover different observed areas, so the concern is valid.
+
+Monthly valid-area fractions were computed as the cloud-free area divided by the total AOI area (44,851 ha), together with the number of Landsat scenes used for each monthly composite. The mean valid-area fraction was 0.97 in
+summer, 0.70 in monsoon and 0.99 in winter; mean scenes per month were
+3.5, 2.3 and 3.6. Seventeen months had less than 50\% valid area (15 in
+monsoon) and 21 had less than 80\% (19 in monsoon). The monthly valid
+fraction was negatively correlated with precipitation (r = -0.67).
+
+The seasonal, trend and climate analyses were repeated in two ways: (i)
+using only months with at least 70\% valid area (115 months; 50\% and
+80\% thresholds gave the same conclusions), and (ii) rescaling water
+area to full AOI coverage by dividing by the valid-area fraction.
+Excluding months with less than 70\% valid area raised mean monsoon
+water area from 1,060-2,271 ha to 1,314-2,742 ha, while winter remained
+highest (2,551-3,855 ha). Scaling to full coverage raised mean monsoon
+area to 1,589-4,156 ha, exceeding winter for CART and RF but remaining
+below winter for MD and NB. Thus the raw monsoon deficit is partly a
+cloud-masking effect, while the winter peak remains partly real and is
+consistent with post-monsoon storage. Annual trends remained significant
+for all four classifiers under coverage checks (p \textless= 0.034);
+monthly trends remained significant for CART, MD and RF, while the
+Gaussian NB monthly trend was non-significant in raw and
+\textgreater=70\% data (p = 0.171 and 0.299) and became significant
+under coverage scaling (p = 0.037).
+
+Climate results changed the most. In the raw series, precipitation
+effects were weak and non-significant in the GAMs for CART, MD and RF (p
+= 0.230-0.541), while Gaussian NB showed a significant negative raw
+precipitation term (p = 0.0011; linear slope -1.99 ha per mm). After
+excluding months with less than 70\% valid area, NB precipitation became
+non-significant (+1.15, p = 0.352); after scaling to full coverage, all
+linear slopes were positive and significant (+2.00 to +10.92 ha per mm,
+p \textless= 0.0001) and all GAM precipitation terms were significant (p
+\textless{} 0.001). Temperature remained negative and significant in
+every check. We therefore consider the apparent negative precipitation response to be largely a cloud-masking artifact, not a real climatic signal.
+The coverage-scaled GAM fits are now reported in Table 4, Supplementary Table S5 and Supplementary Figure S3. All four classifiers were compared on the same monthly composites and masks.
+
+\endgroup
+
+\begingroup\color{changegreen}
+
+\textbf{Changes made in the revised manuscript.}
+
+\begin{itemize}
+\tightlist
+\item
+  Corrected the Methods description of masked-pixel handling and added
+  the coverage-fraction, rescaling and threshold procedure (the
+  Classifier Implementation and Areal Extraction subsection, pp.~10-11,
+  lines 360-381).
+\item
+  Added valid-area fraction and scenes-per-month rows to Table 2 and
+  added the coverage results to the Results subsection Algorithmic
+  Divergence in Water Area Estimation.
+\item
+  Updated Table 3 and the trend text with the seed-42 values; added the
+  Gaussian NB qualification under number of significant trends.
+\item
+  Updated Table 4, the GAM/climate text, Supplementary Table S5 and
+  Supplementary Figure S3 to the coverage-scaled fits; added
+  Supplementary Table S2 with climate slopes for raw, \textgreater=70\%
+  valid-area and coverage-scaled data.
+\item
+  Updated the Abstract, Discussion and Conclusion; regenerated
+  Supplementary Figures S3 (GAM smooths), S4 (hydro-climatic phase-space
+  diagram) and S5 (classifier-induced uncertainty dashboard) from the
+  seed-42 monthly series.
+\end{itemize}
+
+\textbf{Where.} The Classifier Implementation and Areal Extraction
+subsection, pp.~10-11, lines 360-381; the Algorithmic Divergence in
+Water Area Estimation subsection, pp.~14-15, lines 503-528; Table 2,
+p.~15; the Algorithmic Divergence in Water Area Estimation subsection,
+p.~16, lines 529-539; Table 3, p.~16; the Classifier-Specific Climate
+Fingerprints subsection, pp.~20-23, lines 611-733; Table 4, p.~21;
+Discussion, pp.~24-25, lines 767-820; Supplementary Table S2, p.~29;
+Supplementary Table S5, p.~30; Supplementary Figure S3, p.~34;
+Supplementary Figure S4, p.~34; Supplementary Figure S5, p.~35
+
+\endgroup
+
+\subsection{Major comment 4}\label{major-comment-4}
+
+\begin{quote}
+Can the Otsu-MNDWI estimates be considered an independent reference for
+validation? (Page 7, Lines 15-20; Page 10, Lines 23-26; Page 22, Lines
+27-39; Page 23, Figure 11) Both the individual classifiers and the Otsu
+method use the same Landsat imagery, and MNDWI is also an input variable
+for the four classifiers. Therefore, although Otsu is a different
+classification method, it cannot necessarily be considered independent
+observational ground truth. Can the authors validate the Otsu-derived
+estimates against independent observations or higher-resolution
+satellite imagery? Otherwise, the claims regarding improved hydrological
+accuracy should be reconsidered.
+\end{quote}
+
+\begingroup\color{responseblue}
+
+\textbf{Response.}
+
+We agree with the reviewers that Otsu-MNDWI uses the same Landsat
+imagery and the same MNDWI input as the four classifiers, so it cannot
+be treated as independent observational truth. We also lack independent, date-matched field or high-resolution observations for validation.
+
+To keep the paper focused, we removed the XGBoost stacked ensemble and all Otsu-based validation claims from the manuscript. This includes Hypothesis 2, all 40.4\% and 52.4\%
+improvement statements, the removed ensemble subsection, the removed
+ensemble-validation subsection, the removed XGBoost discussion
+subsection, Figures 10-11, Table 5, and the related text in the
+Abstract, Introduction, Discussion and Conclusion. The paper now focuses on our first hypothesis: how classifier choice creates structured disagreement and how this affects hydrological interpretation.
+
+\endgroup
+
+\begingroup\color{changegreen}
+
+\textbf{Changes made in the revised manuscript.}
+
+\begin{itemize}
+\tightlist
+\item
+  Removed the XGBoost stacked ensemble, Hypothesis 2, the removed
+  ensemble subsection, the removed ensemble-validation subsection, the
+  XGBoost subsection in the Discussion, Figures 10-11, Table 5, and all
+  40.4\%/52.4\% improvement claims.
+\item
+  Removed ensemble/Otsu-benchmark text from the Abstract, Introduction,
+  Methods, Results, Discussion and Conclusion, and renumbered the GAM
+  equation.
+\item
+  Renamed ``ensemble persistence score'' to ``classifier consensus
+  persistence score'' throughout.
+\item
+  Changed Figure 3 caption and text to state that the Otsu threshold
+  line is shown for visual comparison only, not as an independent
+  reference.
+\item
+  The manuscript now closes on classifier disagreement (the first
+  hypothesis) rather than an ensemble solution.
+\end{itemize}
+
+\textbf{Where.} Abstract, pp.~1-2, lines 17-34; Introduction, pp.~2-4,
+lines 38-155; Methods, pp.~5-12, lines 156-438; Results, pp.~12-23,
+lines 439-733; Discussion, pp.~23-26, lines 734-882; Conclusion,
+pp.~26-27, lines 883-922; Figure 3, p.~18
+
+\endgroup
+
+\subsection{Major comment 5}\label{major-comment-5}
+
+\begin{quote}
+Why was XGBoost selected as the ensemble model? (Page 7, Lines 2-20,
+Section 2.1.3; Page 10, Lines 12-19; Page 24, Table 5) The main
+objective of this study is to reduce classifier-dependent uncertainty.
+However, XGBoost itself introduces additional uncertainties associated
+with model structure, training data, and hyperparameter selection. How
+are these uncertainties addressed in the proposed framework? Considering
+the limited training dataset, could simpler approaches, such as weighted
+averaging or regularized linear regression, achieve comparable
+performance? The authors should better justify the selection of XGBoost.
+\end{quote}
+
+\begingroup\color{responseblue}
+
+\textbf{Response.}
+
+XGBoost and the stacked ensemble have been removed, so no justification for XGBoost over simpler meta-learners is needed and no ensemble baselines are presented. The paper now focuses on comparing four base classifiers
+under identical features, training points, masks and months, as
+described in the Theoretical Framework and Classifier Implementation
+subsections.
+
+\endgroup
+
+\begingroup\color{changegreen}
+
+\textbf{Changes made in the revised manuscript.}
+
+\begin{itemize}
+\tightlist
+\item
+  Removed XGBoost, the ensemble comparison, Table 5 and all ensemble
+  baseline claims.
+\item
+  Kept the four-classifier comparison on common inputs and masks.
+\end{itemize}
+
+\textbf{Where.} N/A - ensemble removed; four-classifier comparison in
+the Theoretical Framework and Classifier Implementation subsections,
+pp.~5-11, lines 157-280 and 315-413
+
+\endgroup
+
+\subsection{Major comment 6}\label{major-comment-6}
+
+\begin{quote}
+Could the ensemble input variables introduce redundancy and increase the
+risk of overfitting? (Page 7, Lines 5-11, Eq. (10); Page 10, Lines
+12-19; Page 22, Lines 14-29, Figure 10) All four classifiers use the
+same satellite-derived spectral bands and water indices. Therefore,
+their water-area estimates may contain strongly correlated information.
+These outputs are then combined with precipitation, temperature,
+seasonality, and the year index to train XGBoost. Given the small number
+of training observations, I am concerned about potential feature
+redundancy and overfitting. The authors should examine the relationships
+among these variables and investigate their individual contributions
+through a feature ablation analysis.
+\end{quote}
+
+\begingroup\color{responseblue}
+
+\textbf{Response.}
+
+The XGBoost stacked ensemble and all of its meta-features (the four classifier outputs, precipitation, temperature, season, and year index) have been removed from the manuscript. Concerns about redundancy and overfitting among combined model inputs therefore no longer apply, and a feature-ablation analysis of an ensemble is no longer needed.
+
+The four classifiers are now kept separate and use the same eight
+spectral features by design, so that differences in their decision
+boundaries and water-area estimates can be compared. Their water-area
+series are study outcomes, not predictors in a combined model.
+
+\endgroup
+
+\begingroup\color{changegreen}
+
+\textbf{Changes made in the revised manuscript.}
+
+\begin{itemize}
+\tightlist
+\item
+  Removed the XGBoost ensemble, its meta-feature inputs and the
+  overfitting discussion.
+\item
+  Kept the four-classifier comparison on the same eight inputs and the
+  same training/test data.
+\end{itemize}
+
+\textbf{Where.} N/A - ensemble removed; four-classifier design in the
+Classifier Implementation and Areal Extraction subsection, p.~10, lines
+327-360
+
+\endgroup
+
+\subsection{Major comment 7}\label{major-comment-7}
+
+\begin{quote}
+What is the actual scientific benefit of training another machine
+learning model using the outputs of the four individual classifiers?
+(Page 22, Lines 18-39; Page 23, Lines 11-19; Page 24, Lines 11-22) I
+understand the general concept of stacked ensemble learning. However,
+the XGBoost model is trained and evaluated against Otsu-derived
+water-area estimates. If the Otsu method is sufficiently reliable to
+serve as the reference, why not directly use it for water monitoring?
+Conversely, if Otsu contains systematic errors, how can the authors
+ensure that XGBoost does not inherit those errors? The authors should
+clearly explain whether the proposed ensemble reduces actual
+hydrological uncertainty or simply improves agreement with Otsu.
+\end{quote}
+
+\begingroup\color{responseblue}
+
+\textbf{Response.}
+
+To keep the paper focused, we removed the XGBoost stacked ensemble and all Otsu-based validation claims from the manuscript. This includes Hypothesis 2, all 40.4\% and 52.4\%
+improvement statements, the removed ensemble subsection, the removed
+ensemble-validation subsection, the removed XGBoost discussion
+subsection, Figures 10-11, Table 5, and the related text in the
+Abstract, Introduction, Discussion and Conclusion. The paper now focuses on our first hypothesis: how classifier choice creates structured disagreement and how this affects hydrological interpretation.
+
+Otsu is no longer used as a reference or as truth. It now appears only as a visual threshold line in Figure 3, and the caption says it is shown for visual comparison only. The ``ensemble persistence score'' has also been renamed the ``classifier consensus persistence score'' to avoid confusion with the removed XGBoost ensemble.
+
+\endgroup
+
+\begingroup\color{changegreen}
+
+\textbf{Changes made in the revised manuscript.}
+
+\begin{itemize}
+\tightlist
+\item
+  Removed the XGBoost stacked ensemble, Hypothesis 2, the removed
+  ensemble subsection, the removed ensemble-validation subsection, the
+  XGBoost subsection in the Discussion, Figures 10-11, Table 5, and all
+  40.4\%/52.4\% improvement claims.
+\item
+  Removed ensemble/Otsu-benchmark text from the Abstract, Introduction,
+  Methods, Results, Discussion and Conclusion, and renumbered the GAM
+  equation.
+\item
+  Renamed ``ensemble persistence score'' to ``classifier consensus
+  persistence score'' throughout.
+\item
+  Changed Figure 3 caption and text to state that the Otsu threshold
+  line is shown for visual comparison only, not as an independent
+  reference.
+\item
+  The manuscript now closes on classifier disagreement (the first
+  hypothesis) rather than an ensemble solution.
+\end{itemize}
+
+\textbf{Where.} Abstract, pp.~1-2, lines 17-34; Introduction, pp.~2-4,
+lines 38-155; Methods, pp.~5-12, lines 156-438; Results, pp.~12-23,
+lines 439-733; Discussion, pp.~23-26, lines 734-882; Conclusion,
+pp.~26-27, lines 883-922; Figure 3, p.~18
+
+\endgroup
+
+\subsection{Major comment 8}\label{major-comment-8}
+
+\begin{quote}
+Is the ensemble training and validation strategy sufficiently robust?
+(Page 10, Lines 14-19 and Lines 30-38; Page 22, Lines 31-39) The XGBoost
+model is trained using a period of only 34 calendar months and eight
+input variables. Considering the missing satellite observations, the
+actual training sample size may be even smaller. Is this sufficient to
+train a complex nonlinear model reliably? I suggest evaluating the
+ensemble using alternative temporal splits or rolling-window validation.
+The authors should also clarify whether the individual classifiers were
+trained independently of the ensemble validation period to avoid
+potential information leakage.
+\end{quote}
+
+\begingroup\color{responseblue}
+
+\textbf{Response.}
+
+The XGBoost stacked ensemble and the entire ensemble evaluation have been removed from the manuscript. Rolling-origin validation, stacking features, leakage controls and alternative temporal splits for an ensemble are therefore no longer part of the study. The four base classifiers
+are trained and tested on the same fixed seed-42 point-level split,
+described in the Methods subsection Classifier Implementation and Areal
+Extraction, and all water-area, trend and climate analyses use the same
+135 monthly composites.
+
+\endgroup
+
+\begingroup\color{changegreen}
+
+\textbf{Changes made in the revised manuscript.}
+
+\begin{itemize}
+\tightlist
+\item
+  Removed the removed ensemble subsection, the removed
+  ensemble-validation subsection, the ensemble discussion, Figures 10-11
+  and Table 5.
+\item
+  Documented the common seed-42 classifier split in the Methods
+  subsection Classifier Implementation and Areal Extraction.
+\end{itemize}
+
+\textbf{Where.} N/A - ensemble removed; see the Classifier
+Implementation and Areal Extraction subsection, p.~10, lines 327-353
+
+\endgroup
+
+\subsection{Major comment 9}\label{major-comment-9}
+
+\begin{quote}
+Can temperature alone be identified as the dominant hydrological driver
+based on the current analysis? (Page 12, Lines 9-18; Page 17, Lines
+15-31; Page 18, Lines 2-15; Page 27, Lines 22-30) The reported
+statistical relationship between temperature and water area does not
+necessarily establish a causal relationship. Seasonal effects, cloud
+contamination, antecedent rainfall, evaporation, and human
+water-management activities may also influence the observed patterns. In
+particular, the potential influence of barrage operations and upstream
+water releases deserves attention. I suggest distinguishing statistical
+climate associations from actual hydrological drivers.
+\end{quote}
+
+\begingroup\color{responseblue}
+
+\textbf{Response.}
+
+We agree that our observational regression and GAM results do not establish temperature as a causal hydrological driver. The terms ``driver/control'' have been replaced with ``association/covariate'' throughout the manuscript, the relevant subsection renamed ``Climate Sensitivity and Covariate Attribution'', and explicit caveats added that seasonal effects, cloud contamination, antecedent rainfall, barrage and reservoir regulation, upstream inflows and urban water management are plausible alternative explanations that cannot be separated with the available data.
+
+\endgroup
+
+\begingroup\color{changegreen}
+
+\textbf{Changes made in the revised manuscript.}
+
+\begin{itemize}
+\tightlist
+\item
+  Replaced causal ``driver/control'' wording with
+  ``association/covariate'' in the Abstract (pp.~1-2), the Propagation
+  into Hydrological Metrics subsection (p.~8), the Classifier-Specific
+  Climate Fingerprints subsection (pp.~20-23), Supplementary Figure S5
+  caption (p.~35), the Climate Sensitivity and Covariate Attribution
+  subsection (p.~25) and the Conclusion (pp.~26-27) (highlighted in blue
+  in the manuscript).
+\item
+  Renamed the Climate Sensitivity and Covariate Attribution subsection
+  to ``Climate Sensitivity and Covariate Attribution'' (highlighted in
+  blue in the manuscript).
+\item
+  Added non-causality caveats in the Classifier-Specific Climate
+  Fingerprints subsection and the Climate Sensitivity and Covariate
+  Attribution subsection naming seasonal effects, cloud contamination,
+  antecedent rainfall, barrage/reservoir regulation, upstream inflows
+  and urban water management as plausible alternatives (highlighted in
+  blue in the manuscript).
+\end{itemize}
+
+\textbf{Where.} Abstract, pp.~1-2, lines 27-34; the Propagation into
+Hydrological Metrics subsection, pp.~7-8, lines 242-280; the
+Classifier-Specific Climate Fingerprints subsection, pp.~20-23, lines
+611-733; Supplementary Figure S5 caption, p.~35; the Climate Sensitivity
+and Covariate Attribution subsection, p.~25, lines 802-820; the
+Conclusion, pp.~26-27, lines 883-922
+
+\endgroup
+
+\subsection{Major comment 10}\label{major-comment-10}
+
+\begin{quote}
+Is the conventional Mann-Kendall test appropriate for the monthly
+water-area time series? (Page 10, Lines 3-6; Page 13, Lines 6-14; Page
+14, Lines 1-12, Table 3) The monthly water-area series exhibits
+considerable seasonality and potentially temporal autocorrelation. These
+characteristics may affect the significance of the conventional
+Mann-Kendall test. Have the authors investigated these effects? I
+suggest investigating whether the reported trend significance remains
+consistent when using a seasonal or autocorrelation-adjusted
+Mann-Kendall test, as appropriate. Furthermore, a significant trend in
+one classifier and a non-significant trend in another does not
+necessarily indicate that their trends are significantly different.
+Reporting and comparing Sen's slopes with confidence intervals would
+strengthen this interpretation.
+\end{quote}
+
+\begingroup\color{responseblue}
+
+\textbf{Response.}
+
+We repeated the trend analysis with checks for seasonality, serial
+dependence and classifier differences. Annual Mann-Kendall and Sen
+slopes (ha/yr, 95\% CI): CART 156.2 (112.0-209.3), p = 0.0002; MD 69.2
+(48.9-108.7), p = 0.0008; Gaussian NB 51.8 (4.1-123.1), p = 0.0335; RF
+107.4 (73.2-150.1), p = 0.0005. Conventional monthly trends were
+significant for CART (p \textless{} 0.0001), MD (p = 0.0101) and RF (p =
+0.0022); Gaussian NB monthly tau was 0.080, p = 0.1708 (positive but
+non-significant).
+
+Seasonal Mann-Kendall tests were significant for CART (p = 3.1e-14), MD
+(p = 8.5e-10), Gaussian NB (p = 0.0069) and RF (p = 1.7e-8). Seasonal
+anomalies had lag-1 ACF of 0.39-0.50 (Ljung-Box p \textless{} 0.001).
+After lag-1 prewhitening, trends remained significant for CART (p =
+0.00074), MD (p = 8.9e-5) and RF (p = 0.0035), but not for Gaussian NB
+(p = 0.142). Seasonal Sen slopes were positive for all classifiers
+(31.7-113.4 ha/yr).
+
+Direct tests on annual difference series showed CART had a steeper trend
+than MD (+83.5 ha/yr, 95\% CI 49.0-109.6), Gaussian NB (+122.3,
+44.5-166.3) and RF (+50.9, 25.8-77.8); MD, NB and RF did not differ
+significantly from each other (MD-NB +28.8, -21.5 to 68.5; MD-RF -31.4,
+-74.1 to 0.7; NB-RF -71.6, -117.1 to 10.6 ha/yr).
+
+\endgroup
+
+\begingroup\color{changegreen}
+
+\textbf{Changes made in the revised manuscript.}
+
+\begin{itemize}
+\tightlist
+\item
+  Added seasonal Mann-Kendall, lag-1 prewhitened tests, Sen slopes with
+  95\% CIs and pairwise difference tests to Methods/Results.
+\item
+  Added Supplementary Table S3 (trend robustness) and Supplementary
+  Table S4 (pairwise differences).
+\end{itemize}
+
+\textbf{Where.} The Methods subsection Validation and Trend Analysis,
+p.~12, lines 414-438; the Results subsection Algorithmic Divergence in
+Water Area Estimation, p.~16, lines 529-539; the Discussion subsection
+Trend Detection and Vulnerability, p.~24, lines 767-790; Supplementary
+Tables S3-S4, p.~30
+
+\endgroup
+
+\subsection{Major comment 11}\label{major-comment-11}
+
+\begin{quote}
+Does agreement among classifiers necessarily indicate hydrological
+persistence or reliability? (Page 6, Lines 9-24, Eqs. (7) and (8); Page
+16, Figure 6; Page 26, Lines 26-30) The proposed persistence score
+measures agreement among four classifiers at a particular time rather
+than the persistence of water over time. Furthermore, unanimous
+agreement does not necessarily mean that a pixel has been correctly
+classified, particularly when all classifiers use the same satellite
+observations. I suggest distinguishing classifier consensus, temporal
+water persistence, and actual classification uncertainty more clearly.
+\end{quote}
+
+\begingroup\color{responseblue}
+
+\textbf{Response.}
+
+The score and related classes have been renamed throughout the manuscript.
+The former ``ensemble/classifier persistence score'' is now the
+classifier consensus score P(x,t): it is the fraction of the four
+classifiers that label a pixel as water at a given time. Pixels with P =
+1 are called unanimous water, and pixels with 0 \textless{} P
+\textless{} 1 are called classifier-dependent or uncertain. The old
+``stable water'' label has been removed.
+
+The manuscript now states explicitly that this score measures agreement among classifiers at one date, not how long water persists over time, and that unanimous agreement does not prove correctness because all classifiers use the same imagery. The score is not presented as calibrated
+reliability.
+
+\endgroup
+
+\begingroup\color{changegreen}
+
+\textbf{Changes made in the revised manuscript.}
+
+\begin{itemize}
+\tightlist
+\item
+  Renamed the score to classifier consensus score and the stable-water
+  class to unanimous water in the text, equations and Figure 4 caption.
+\item
+  Added an explicit statement that the score is one-date classifier
+  agreement, not temporal persistence or proven accuracy.
+\end{itemize}
+
+\textbf{Where.} The Propagation into Hydrological Metrics subsection,
+pp.~7-8, lines 242-280; Figure 4 caption, p.~19; Discussion, p.~23,
+lines 753-761
+
+\endgroup
+
+\subsection{Minor comment 1}\label{minor-comment-1}
+
+\begin{quote}
+Page 7, Lines 37-44; Page 8, Lines 1-2 - Landsat preprocessing Please
+provide more details regarding the Landsat preprocessing procedure,
+including reflectance scaling, cloud masking, and the calculation of
+water indices.
+\end{quote}
+
+\begingroup\color{responseblue}
+
+\textbf{Response.}
+
+The Study Area and Data Pre-processing subsection has been expanded to describe the preprocessing chain explicitly: Landsat 8 OLI/TIRS
+Collection 2 Level 2 Tier 1 surface reflectance; scene filtering at
+cloud cover below 70\%; QA\_PIXEL cloud (bit 3) and cloud-shadow (bit 4)
+masking; Collection 2 reflectance scaling (multiplicative factor
+0.0000275, additive offset \ensuremath{-}0.2); and the index formulas
+NDWI = (B3 \ensuremath{-} B5)/(B3 + B5) and MNDWI = (B3 \ensuremath{-}
+B6)/(B3 + B6).
+
+\endgroup
+
+\begingroup\color{changegreen}
+
+\textbf{Changes made in the revised manuscript.}
+
+\begin{itemize}
+\tightlist
+\item
+  Added preprocessing details to the Study Area and Data Pre-processing
+  subsection: cloud-cover filtering, QA\_PIXEL bit masks 3 and 4,
+  Collection 2 reflectance scaling factors, and explicit NDWI/MNDWI
+  formulas (highlighted in blue in the manuscript).
+\end{itemize}
+
+\textbf{Where.} The Study Area and Data Pre-processing subsection,
+pp.~8-9, lines 299-314
+
+\endgroup
+
+\subsection{Minor comment 2}\label{minor-comment-2}
+
+\begin{quote}
+Page 9, Lines 12-20; Page 26, Lines 32-36 - Cloud-cover threshold How
+was the 70\% cloud-cover threshold selected? Has the sensitivity of
+water-area estimation to this threshold been investigated?
+\end{quote}
+
+\begingroup\color{responseblue}
+
+\textbf{Response.}
+
+The manuscript now explains why the 70\% cloud-cover threshold was chosen and tests sensitivity across 50\%, 60\%, 70\%, 80\% and 90\%. The 70\% threshold balances keeping enough scenes for monthly composites against excluding heavily clouded scenes. For each threshold, monthly composites were rebuilt, point-month observations resampled with the same seed-42 split, the classifiers retrained, and monthly water-area series, accuracy and coverage recomputed (Supplementary Table S8).
+
+Mean water areas changed by less than about 4\% relative to the 70\%
+threshold: CART 2392-2502 ha, MD 1521-1602 ha, Gaussian NB 2129-2252 ha,
+RF 1572-1673 ha. Overall accuracy for CART, MD and RF remained
+92.9-94.3\% and annual trends for all four classifiers remained
+significant at every threshold (annual p = 0.0001-0.0335); the Gaussian
+NB monthly trend stayed positive but non-significant (p = 0.153-0.185).
+Our main conclusions are therefore not sensitive to the 70\% choice.
+
+\endgroup
+
+\begingroup\color{changegreen}
+
+\textbf{Changes made in the revised manuscript.}
+
+\begin{itemize}
+\tightlist
+\item
+  Added the threshold justification and sensitivity design to Methods
+  (p.~11, lines 378-381).
+\item
+  Added the 50\%-90\% sensitivity results to the Discussion (p.~24,
+  lines 781-790); added Supplementary Table S8 with mean water areas for
+  all four classifiers, valid fractions, accuracy ranges and annual
+  trend p-value ranges across thresholds.
+\end{itemize}
+
+\textbf{Where.} Methods, p.~11, lines 378-381; Discussion, p.~24, lines
+781-790; Supplementary Table S8, p.~31
+
+\endgroup
+
+\subsection{Minor comment 3}\label{minor-comment-3}
+
+\begin{quote}
+Page 9, Lines 17-20 - Manual quality control Please provide further
+details regarding the manual quality-control procedure and the criteria
+used to exclude satellite images.
+\end{quote}
+
+\begingroup\color{responseblue}
+
+\textbf{Response.}
+
+We clarified the quality-control procedure and corrected the sentence that implied subjective manual scene exclusion. Reference points were checked visually. They were generated from a Sentinel-2 median composite for 2021-2023 (scenes with cloud cover below 20\%; SCL classes 4-7 retained), using MNDWI thresholds of \textgreater0.0 for water and \textless-0.1 for non-water, stratified sampling at 10 m with seed 123, and 250 water + 250 non-water candidates. After plotting, spatially overcrowded candidates were removed and the remaining points were checked visually against the imagery and local knowledge of Ahmedabad water bodies. This left 150 water and 150 non-water points (300 of the 500 candidates). Local knowledge
+included the Sabarmati Riverfront (built from 2005 and opened in phases
+from August 2012), which holds water year-round even when the river
+itself is dry.
+
+Image/scene exclusion was rule-based and reproducible: Landsat-8 scenes
+with cloud cover of 70\% or more were excluded, cloud and cloud-shadow
+pixels were masked using QA\_PIXEL bits 3 and 4, and months with no
+remaining scenes were omitted. A total of 427 Landsat-8 scenes passed
+the scene-level filter and produced the 135 monthly median composites
+used in the analysis. The nine excluded months are January-March 2013
+(before Landsat-8 data were available), July 2013, July-August 2016,
+July-August 2018 and July 2023 (no scenes passed the cloud-cover
+filter).
+
+\endgroup
+
+\begingroup\color{changegreen}
+
+\textbf{Changes made in the revised manuscript.}
+
+\begin{itemize}
+\tightlist
+\item
+  Replaced the manual-QC sentence in the Classifier Implementation and
+  Areal Extraction subsection with the actual reproducible scene/cloud
+  screening procedure (highlighted in blue in the manuscript).
+\item
+  Added the reference-point generation, visual checking and
+  local-knowledge description to the Classifier Implementation and Areal
+  Extraction subsection (highlighted in blue in the manuscript,
+  pp.~9-10, lines 315-326).
+\end{itemize}
+
+\textbf{Where.} The Classifier Implementation and Areal Extraction
+subsection, pp.~9-10, lines 315-326
+
+\endgroup
+
+\subsection{Minor comment 4}\label{minor-comment-4}
+
+\begin{quote}
+Page 7, Lines 37-44; Page 8, Lines 16-21 - Annual water-area estimation
+Please clarify whether annual water-area estimates were obtained
+directly from annual median composites or calculated from monthly
+estimates. These two approaches may produce different results.
+\end{quote}
+
+\begingroup\color{responseblue}
+
+\textbf{Response.}
+
+Methods now states explicitly that each year's water area is the mean of the available monthly values. To test whether our trend conclusions depend on this choice, we classified annual median composites for 2013-2024 with the same seed-42 trained models (Supplementary Table S7).
+
+Annual median composites gave lower absolute water areas than the mean of monthly values (mean ratio 0.70-0.82), because annual median compositing suppresses ephemeral and short-lived water. Trends remained
+positive for all classifiers; CART (p = 0.003) and MD (p = 0.020)
+remained significant, whereas Gaussian NB (p = 0.373) and RF (p = 0.115)
+had positive but non-significant trends (Supplementary Table S7). The monthly-average series remains the main analysis because it uses all 135 available months. The trend statements in the Abstract, Results and Conclusion are now qualified for this annual-composite sensitivity.
+
+\endgroup
+
+\begingroup\color{changegreen}
+
+\textbf{Changes made in the revised manuscript.}
+
+\begin{itemize}
+\tightlist
+\item
+  Added the annual-averaging statement and annual-composite sensitivity
+  design to Methods (p.~11, lines 376-378).
+\item
+  Added the annual-composite results and qualifications to Discussion
+  (p.~24, lines 781-790), Abstract (p.~1, lines 24-27) and Conclusion
+  (p.~27, lines 891-893).
+\item
+  Added Supplementary Table S7 with annual-composite versus
+  monthly-average means, ratios and Mann-Kendall results for all four
+  classifiers including Gaussian NB.
+\end{itemize}
+
+\textbf{Where.} Methods, p.~11, lines 376-378; Abstract, p.~1, lines
+24-27; Discussion, p.~24, lines 781-790; Conclusion, p.~27, lines
+891-893; Supplementary Table S7, p.~31
+
+\endgroup
+
+\subsection{Minor comment 5}\label{minor-comment-5}
+
+\begin{quote}
+Page 10, Lines 30-34; Page 22, Lines 31-35 - Inconsistency in the number
+of valid months The manuscript reports 135 valid months for the
+individual classifier analysis but only 82 valid months for ensemble
+validation within the 110-month holdout period. If only nine months are
+missing from the entire 144-month record, the holdout period should
+contain at least 101 valid months, assuming the same missing-data
+criteria. Please clarify the reasons for these additional missing
+observations.
+\end{quote}
+
+\begingroup\color{responseblue}
+
+\textbf{Response.}
+
+With the XGBoost stacked ensemble removed, the 34-month training period and 82-month holdout no longer exist; the mismatch between 135, 34 and 82 valid months is therefore resolved. All analyses now use the same 135
+usable monthly median composites from the 144-month record. The 9
+excluded months are January-March 2013 (no Landsat-8 data yet), July
+2013, July-August 2016, July-August 2018 and July 2023 (no Landsat-8
+scenes passed the 70\% cloud-cover filter). This list is now stated in
+the Results subsection Algorithmic Divergence in Water Area Estimation.
+The separate 60-point / 7,074 point-month accuracy assessment uses the
+same 135 months and does not depend on a 34/82-month split.
+
+\endgroup
+
+\begingroup\color{changegreen}
+
+\textbf{Changes made in the revised manuscript.}
+
+\begin{itemize}
+\tightlist
+\item
+  Removed the ensemble training/holdout split and all references to 34
+  and 82 months.
+\item
+  Added the explicit list of the nine missing months and their reasons
+  in the Results subsection Algorithmic Divergence in Water Area
+  Estimation.
+\end{itemize}
+
+\textbf{Where.} The Algorithmic Divergence in Water Area Estimation
+subsection, p.~12, lines 443-448
+
+\endgroup
+
+\subsection{Minor comment 6}\label{minor-comment-6}
+
+\begin{quote}
+Page 10, Lines 34-47; Page 11, Table 1 - Classification accuracy Please
+include confusion matrices, producer accuracy, and F1 scores to provide
+a more complete assessment of water classification performance. The
+reported accuracy values should also be reconciled with the stated test
+sample size.
+\end{quote}
+
+\begingroup\color{responseblue}
+
+\textbf{Response.}
+
+Thank you for pointing this out. The original Table 1 values
+came from separate random 80/20 splits for each classifier (CART seed
+643, MD seed 12345, NB seed 777, and an unseeded split for RF), not from
+one common test set, and no repeated-split averaging was used. These numbers were therefore not comparable across classifiers and could not all come from a single 60-observation test set.
+
+We re-ran all four classifiers on one common point-level split with a
+fixed seed of 42: 240 training points (120 water, 120 non-water) and 60
+withheld test points (30 water, 30 non-water). Each withheld point was
+sampled from the 135 monthly median composites, giving 7,074 point-month
+test observations (3,454 water and 3,620 non-water). These 7,074 observations are repeated monthly measurements of the same 60 points, not 7,074 separate points.
+
+Table 1 now gives n = 7,074 point-month test observations (Panel A) and one majority-vote result per withheld point (n = 60; Panel B), with TP, FN, FP, TN, overall accuracy, Kappa, water-class producer accuracy, user accuracy and F1. Point-month overall accuracy ranges from 92.68\%
+(Gaussian NB) to 94.33\% (RF); RF (94.33\%) and MD (94.18\%) are
+similar, while CART (92.93\%) and Gaussian NB (92.68\%) are lower.
+Point-level majority-vote overall accuracy ranges from 95.00\% (CART and
+Gaussian NB) to 98.33\% (MD); CART and Gaussian NB give the same Panel B
+result because they differ on 322 of the 7,074 monthly predictions (52
+points), which is too few to change any point majority label.
+Supplementary Table S1 gives the full metrics for both classes. The old
+96.0\% value no longer appears. The OA 95\% confidence interval was
+obtained by repeatedly selecting the 60 withheld points at random,
+allowing points to be selected more than once (2,000 times); for the
+60-point majority vote it is the standard 95\% confidence interval for a
+percentage based on 60 points.
+
+\endgroup
+
+\begingroup\color{changegreen}
+
+\textbf{Changes made in the revised manuscript.}
+
+\begin{itemize}
+\tightlist
+\item
+  Replaced Table 1 with the common seed-42 split results (TP, FN, FP,
+  TN, OA, Kappa, PA water, UA water, F1 water) for point-month
+  observations and point-level majority vote.
+\item
+  Added the split, seed, sampling and denominator details to the Methods
+  subsection Classifier Implementation and Areal Extraction and the
+  Results subsection Algorithmic Divergence in Water Area Estimation.
+\item
+  Added Supplementary Table S1 with full metrics for water and non-water
+  classes and the OA 95\% confidence interval.
+\item
+  Updated all accuracy values and statements in the Abstract, Results,
+  Discussion and Conclusion.
+\end{itemize}
+
+\textbf{Where.} The Classifier Implementation and Areal Extraction
+subsection, p.~10, lines 327-352; the Algorithmic Divergence in Water
+Area Estimation subsection, pp.~12-13, lines 454-488; Table 1, p.~14;
+Supplementary Table S1, p.~28
+
+\endgroup
+
+\subsection{Minor comment 7}\label{minor-comment-7}
+
+\begin{quote}
+Page 11, Lines 6-18; Page 12, Figure 3 - Bland-Altman analysis Please
+report the numerical mean bias and limits of agreement for each
+classifier pair in the Bland-Altman analysis.
+\end{quote}
+
+\begingroup\color{responseblue}
+
+\textbf{Response.}
+
+Bland-Altman statistics were computed for all six classifier pairs from the 135 monthly values (Supplementary Table S6):
+
+\begin{itemize}
+\tightlist
+\item
+  CART-MD: bias 874.2 ha (95\% CI 745.4-1003.1), limits of agreement
+  -609.6 to 2358.1 ha, 44.1\% bias.
+\item
+  CART-NB: bias 247.7 ha (30.0-465.3), limits -2258.2 to 2753.6 ha,
+  10.79\% bias.
+\item
+  CART-RF: bias 803.6 ha (735.1-872.1), limits 14.7 to 1592.5 ha, 39.8\%
+  bias.
+\item
+  MD-NB: bias -626.5 ha (-775.1 to -478.0), limits -2336.9 to 1083.8 ha,
+  -33.70\% bias.
+\item
+  MD-RF: bias -70.6 ha (-175.8 to 34.6), limits -1281.6 to 1140.4 ha,
+  -4.46\% bias.
+\item
+  NB-RF: bias 555.9 ha (358.7-753.2), limits -1715.4 to 2827.3 ha,
+  29.34\% bias.
+\end{itemize}
+
+We found that bias depended on water-area magnitude: correlation between difference
+and pair mean was 0.49, -0.11, 0.27, -0.58, -0.42 and 0.22 for CART-MD,
+CART-NB, CART-RF, MD-NB, MD-RF and NB-RF (all p \textless{} 0.05 except
+CART-NB p = 0.202). The slopes of difference against pair mean were
+0.32, -0.11, 0.08, -0.42, -0.23 and 0.20. These values are reported in the text and the magnitude-dependent pattern is explained. Supplementary Figure S2 was regenerated from the seed-42 monthly water-area series using the same six-panel layout and figure size as the original; the bias and limits of agreement are reported in Supplementary Table S6.
+
+\endgroup
+
+\begingroup\color{changegreen}
+
+\textbf{Changes made in the revised manuscript.}
+
+\begin{itemize}
+\tightlist
+\item
+  Replaced the generic Bland-Altman paragraph with numerical bias, 95\%
+  CI, limits of agreement, \% bias and magnitude-dependence results.
+\item
+  Updated the Discussion interpretation with the new biases and
+  magnitude trends.
+\item
+  Added Supplementary Table S6 with all six pairs.
+\item
+  Regenerated Supplementary Figure S2 from the seed-42 monthly series
+  using the original six-panel layout and 8 \ensuremath{\times} 6 inch
+  figure size; source and plotted data are in
+  \texttt{02-outputs/\allowbreak{}figures/\allowbreak{}FigureS2\_\allowbreak{}bland\_\allowbreak{}altman/\allowbreak{}}.
+\end{itemize}
+
+\textbf{Where.} The Results subsection Algorithmic Divergence in Water
+Area Estimation, pp.~13-14, lines 489-502; the Discussion subsection
+Trend Detection and Vulnerability, p.~24, lines 791-801; Supplementary
+Table S6, p.~30; Supplementary Figure S2, p.~33
+
+\endgroup
+
+\subsection{Minor comment 8}\label{minor-comment-8}
+
+\begin{quote}
+Page 16, Figure 6 - Spatial disagreement maps Please improve the
+readability of the maps and legends. Including enlarged views of
+selected high-disagreement areas would help readers understand the
+spatial characteristics of classifier disagreement.
+\end{quote}
+
+\begingroup\color{responseblue}
+
+\textbf{Response.}
+
+Thank you for this suggestion. We regenerated the
+disagreement and consensus map figure from the seed-42 classifiers on
+the cloud-masked August 2020 composite and improved its readability.
+Each panel now has its own legend, and panel (a) includes a north arrow
+and a 10 km scale bar. Panel (d) is labelled ``Classifier consensus
+score P(x)'' and uses a three-class legend (dry consensus,
+classifier-dependent 0 \textless{} P \textless{} 1, and unanimous
+water). Two enlarged views of selected high-disagreement areas were also added: region 1 in the eastern urban area and region 2 in the central
+riverfront area, each 0.05\ensuremath{^\circ} \ensuremath{\times}
+0.05\ensuremath{^\circ}. The boxes are marked on both maps (panels c and
+d), and the enlarged disagreement maps are shown in panels (e) and (f)
+with 2 km scale bars. The caption now describes all panels, the legends,
+the white cloud-masked areas and the enlarged views.
+
+\endgroup
+
+\begingroup\color{changegreen}
+
+\textbf{Changes made in the revised manuscript.}
+
+\begin{itemize}
+\tightlist
+\item
+  Replaced Figure 4 with a new version built from the seed-42
+  classifiers on the cloud-masked August 2020 composite.
+\item
+  Renamed panel (d) and its legend to ``Classifier consensus score
+  P(x)'' with dry consensus, classifier-dependent (0 \textless{} P
+  \textless{} 1) and unanimous water classes.
+\item
+  Added panel-specific legends, a north arrow and a 10 km scale bar in
+  panel (a), and 2 km scale bars in the enlarged views.
+\item
+  Added enlarged high-disagreement views for region 1 (eastern urban
+  area) and region 2 (central riverfront area), marked with boxes on
+  panels (c) and (d).
+\item
+  Updated the Figure 4 caption and the Decision Boundaries and Spatial
+  Disagreement in Feature Space subsection description to match the new
+  panels, legends, colours and insets.
+\end{itemize}
+
+\textbf{Where.} The Decision Boundaries and Spatial Disagreement in
+Feature Space subsection, p.~17, lines 582-601; Figure 4 and caption,
+p.~19
+
+\endgroup
+
+\subsection{Minor comment 9}\label{minor-comment-9}
+
+\begin{quote}
+Page 6, Lines 1-8, Eq. (6); Page 10, Lines 3-6; Page 21, Figure 9(b) -
+Trend vulnerability metric The trend vulnerability metric is
+theoretically defined using the unknown true water-area change. Please
+clarify how this quantity was estimated in practice.
+\end{quote}
+
+\begingroup\color{responseblue}
+
+\textbf{Response.}
+
+Equation (6) now uses only observed quantities: V\_trend = sigma\_s /
+\textbar s\_bar\textbar, where s\_c is the Sen slope of classifier c
+(ha/yr), s\_bar is the mean of the four classifier slopes and sigma\_s
+is their standard deviation. Using the updated annual Sen slopes (CART
+156.2, MD 69.2, Gaussian NB 51.8, RF 107.4 ha/yr; mean 96.2, SD 46.3)
+gives V\_trend = 0.481. Supplementary Figure S5 was regenerated from the
+seed-42 series and now shows this single observed ratio (0.481) against
+the unity threshold, together with the updated classifier-specific
+climate coefficients and robustness ratios.
+
+\endgroup
+
+\begingroup\color{changegreen}
+
+\textbf{Changes made in the revised manuscript.}
+
+\begin{itemize}
+\tightlist
+\item
+  Replaced Eq. (6) with the observed slope-spread ratio V\_trend =
+  sigma\_s/\textbar s\_bar\textbar{} (p.~7).
+\item
+  Added V\_trend = 0.481 in Results and regenerated Supplementary Figure
+  S5 from the seed-42 series.
+\item
+  Added Supplementary Table S3 with annual Sen slopes for all
+  classifiers.
+\end{itemize}
+
+\textbf{Where.} Propagation into Hydrological Metrics, p.~7, lines
+242-280; Results: Classifier-Specific Climate Fingerprints, p.~22, lines
+713-719; Discussion: Trend Detection and Vulnerability, p.~24, line 781;
+Supplementary Table S3, p.~30; Supplementary Figure S5, p.~35
+
+\endgroup
+
+\subsection{Minor comment 10}\label{minor-comment-10}
+
+\begin{quote}
+Page 23, Figure 11(c); Page 24, Lines 3-7 - Feature importance A high
+XGBoost feature importance does not necessarily indicate greater
+physical importance. Please interpret the feature importance results
+more cautiously.
+\end{quote}
+
+\begingroup\color{responseblue}
+
+\textbf{Response.}
+
+The XGBoost stacked ensemble, Figure 11 and the feature-importance analysis have been removed from the manuscript. No XGBoost feature-importance result or interpretation remains.
+
+\endgroup
+
+\begingroup\color{changegreen}
+
+\textbf{Changes made in the revised manuscript.}
+
+\begin{itemize}
+\tightlist
+\item
+  Removed the XGBoost feature-importance discussion, Figure 11 and Table
+  5.
+\end{itemize}
+
+\textbf{Where.} N/A - ensemble and Figure 11 removed
+
+\endgroup
+
+\subsection{Minor comment 11}\label{minor-comment-11}
+
+\begin{quote}
+Page 8, Lines 7-15; Page 10, Lines 12-19 - Model reproducibility Please
+provide the hyperparameters, training configurations, random seeds, and
+software implementations of all machine learning models, particularly
+Random Forest and XGBoost.
+\end{quote}
+
+\begingroup\color{responseblue}
+
+\textbf{Response.}
+
+The software, function names, hyperparameters, feature scaling and random seeds have been added to the Methods subsection Classifier Implementation and Areal Extraction. CART used ee.Classifier.smileCart with
+minLeafPopulation = 15; MD used ee.Classifier.minimumDistance with
+cosine metric and kNearest = 1; RF used ee.Classifier.smileRandomForest
+with numberOfTrees = 100, minLeafPopulation = 15 and seed = 42. A Gaussian Naive Bayes model is now fitted on the signed continuous training features (per-class means, variances and priors), with its log-likelihood applied in Google Earth Engine. Seed 42 was used for the common point-level split, and no additional feature scaling was applied; the eight inputs (B2-B7, NDWI, MNDWI) were used as supplied by Google Earth Engine. Figures and statistical analyses were produced in R version 4.4.1. XGBoost is no longer used.
+
+\endgroup
+
+\begingroup\color{changegreen}
+
+\textbf{Changes made in the revised manuscript.}
+
+\begin{itemize}
+\tightlist
+\item
+  Added a Methods paragraph giving the exact functions, hyperparameters,
+  seeds, Gaussian NB implementation and feature-scaling statement
+  (highlighted in blue in the manuscript).
+\item
+  Removed XGBoost because the ensemble was removed.
+\end{itemize}
+
+\textbf{Where.} The Classifier Implementation and Areal Extraction
+subsection, p.~11, lines 382-392
+
+\endgroup
+
+\subsection{Minor comment 12}\label{minor-comment-12}
+
+\begin{quote}
+Page 7, Eq. (11); Page 17, Lines 8-14 - Equation numbering Please check
+the equation numbering, mathematical notation, and consistency of
+variable definitions throughout the manuscript. For example, the GAM
+formulation on Page 17 is also numbered Eq. (11), although this equation
+number has already been used on Page 7.
+\end{quote}
+
+\begingroup\color{responseblue}
+
+\textbf{Response.}
+
+Equation numbering and mathematical notation were checked throughout. The classifier-specific GAM in the Classifier-Specific
+Climate Fingerprints subsection is now numbered Eq. (10); the earlier
+equations in Decision Boundary Geometry and Areal Discrepancy and
+Propagation into Hydrological Metrics are numbered sequentially (1--9);
+and the summation, integral, fraction and subscript operators have been
+restored in the typeset equations. All in-text equation references were
+rechecked against the numbered equations.
+
+\endgroup
+
+\begingroup\color{changegreen}
+
+\textbf{Changes made in the revised manuscript.}
+
+\begin{itemize}
+\tightlist
+\item
+  GAM formulation in the Classifier-Specific Climate Fingerprints
+  subsection numbered Eq. (10); sequential numbering of Eqs. (1)-(10)
+  verified (p.~20, line 615).
+\item
+  Restored summation, integral, fraction and subscript notation in Eqs.
+  (1)--(10) in the LaTeX manuscript.
+\item
+  Rechecked in-text equation cross-references.
+\end{itemize}
+
+\textbf{Where.} Decision Boundary Geometry and Areal Discrepancy and
+Propagation into Hydrological Metrics, pp.~5-8, lines 165-280 (Eqs.
+1-9); the Classifier-Specific Climate Fingerprints subsection, p.~20,
+line 615 (Eq. 10)
+
+\endgroup
+
+\subsection{Minor comment 13}\label{minor-comment-13}
+
+\begin{quote}
+Page 27, Lines 10-40 - Conclusions Several conclusions appear stronger
+than the available evidence supports. In particular, claims regarding
+reduced hydrological uncertainty, dominant climatic drivers, and
+improved hydrological reliability should be reconsidered.
+\end{quote}
+
+\begingroup\color{responseblue}
+
+\textbf{Response.}
+
+The Conclusions have been rewritten to match the evidence now presented. The XGBoost ensemble, the second hypothesis and all claims about reduced hydrological uncertainty or improved hydrological reliability have been removed. The Conclusion now states that the results support the single
+classifier-disagreement hypothesis, reports all four significant
+increasing trends after cloud-cover checks, describes the negative
+precipitation response as a cloud-masking artifact, and presents the
+temperature association as statistical rather than causal, with the
+limitations retained.
+
+\endgroup
+
+\begingroup\color{changegreen}
+
+\textbf{Changes made in the revised manuscript.}
+
+\begin{itemize}
+\tightlist
+\item
+  Removed the second hypothesis, ensemble claims and 40.4\%/52.4\%
+  improvements from the Conclusion and Abstract.
+\item
+  Rewrote the Conclusion around classifier disagreement, coverage
+  correction and observational limitations.
+\item
+  Kept the caution that reservoir/barrage operations, upstream inflows,
+  urban water management and seasonal effects cannot be separated.
+\end{itemize}
+
+\textbf{Where.} Conclusion, pp.~26-27, lines 883-922; the Discussion,
+pp.~25-26, lines 838-882
+
+\endgroup
+
+\end{document}

@@ -3,6 +3,9 @@
 # Structure of the project.
 ```
 ├───📁 01-analysis
+│   ├───📁 code
+│   │   ├───📁 gee
+│   │   └───📁 python
 │   └───📁 data
 │
 ├───📁 02-outputs
@@ -10,13 +13,13 @@
 │   └───📁 tables
 │
 ├───📁 03-writeup
-│   ├───📁 manuscript-01
-│   └───📁 manuscript-02
+│   └───📁 202612_Revision
 │
+├───📁 archive
 ├───📝 [CONCEPT](./concept.md)
 ├───📝 [README](./readme.md)
 ├───📝 [TODO](./todo.md)
-└───📝 [UPDATE](./update.md)
+└───📝 [UPDATE](./updates.md)
 ```
 
 ## Writing anything update

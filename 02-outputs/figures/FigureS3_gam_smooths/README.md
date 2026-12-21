@@ -16,7 +16,7 @@ precipitation, temperature, time) using the current seed-42 monthly series.
 
 ## Data and model
 
-- Inputs are in `202609_Code_Rectified/GEE_rectified/`:
+- Inputs are in `01-analysis/data/`:
   `GEE_climate_monthly.csv`, `RECTIFIED_monthly_coverage_seed42.csv` and
   `RECTIFIED_WA_{CART,MD,NB,RF}_seed42.csv`.
 - Water area is rescaled to full AOI coverage by dividing by the monthly

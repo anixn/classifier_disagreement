@@ -1,6 +1,6 @@
 """Compute Issue 10 accuracy metrics from the rectified GEE test-prediction exports.
 
-Expected inputs in this folder (or pass a glob/folder):
+Expected inputs in 01-analysis/data/:
     RECTIFIED_<CLF>_test_predictions_seed<SEED>.csv
 Columns: pid, class, classification, year, month
     class: 0 = water, 1 = non-water
@@ -106,7 +106,8 @@ def point_level(df: pd.DataFrame) -> pd.DataFrame:
 
 def main() -> None:
     folder = os.path.dirname(os.path.abspath(__file__))
-    search_dirs = [folder, os.path.join(folder, "GEE_rectified")]
+    data_dir = os.path.normpath(os.path.join(folder, "..", "..", "data"))
+    search_dirs = [data_dir]
     files = []
     for search_dir in search_dirs:
         files.extend(glob.glob(os.path.join(search_dir, "RECTIFIED_*_test_predictions_seed*.csv")))

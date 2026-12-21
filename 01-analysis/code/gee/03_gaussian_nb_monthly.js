@@ -1,8 +1,10 @@
 // ============================================================
-// Issue 13: proper Gaussian Naive Bayes water-area series (signed continuous features)
+// Issue 13: Gaussian Naive Bayes monthly water-area series (signed continuous features)
+// This is the final NB model (the old smileNaiveBayes implementation is not used).
 // Parameters estimated in Python (sklearn GaussianNB) from
 // RECTIFIED_NB_point_month_samples_seed42.csv train split (seed 42, 28,376 rows).
-// Exports to Drive folder GEE_rectified:
+// Threshold = 70%; this series is also the threshold-70 NB sensitivity series.
+// Exports to Drive folder GEE_rectified (copy locally to 01-analysis/data/):
 //   RECTIFIED_WA_NB_seed42.csv
 // ============================================================
 

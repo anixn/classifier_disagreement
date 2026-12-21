@@ -12,14 +12,14 @@
   The 48 ward polygons are merged into one outer boundary; only the exterior
   ring is drawn (no internal ward lines).
 - Analysis and shared tables stay in the project code/output folders:
-  - `202609_Code_Rectified/issue11_spatial_block_cv.py`
-  - `202609_Code_Rectified/README_Issue11.md`
+  - `01-analysis/code/python/issue11_spatial_block_cv.py`
+  - `01-analysis/README.md`
   - `02-outputs/tables/issue11_spatial_block_cv_*.csv`
 
 ## Inputs read by the R script
 
-- `202609_Code_Rectified/GEE_rectified/RECTIFIED_point_spatial_blocks_seed42.csv`
-- `202609_Code_Rectified/GEE_rectified/RECTIFIED_<CLF>_test_predictions_seed42.csv`
+- `01-analysis/data/RECTIFIED_point_spatial_blocks_seed42.csv`
+- `01-analysis/data/RECTIFIED_<CLF>_test_predictions_seed42.csv`
 - `02-outputs/tables/issue11_spatial_block_cv_summary.csv`
 - `spatial_data/ahmedabad_wards/Ahmedabad_Wards_DataMeet.shp`
 

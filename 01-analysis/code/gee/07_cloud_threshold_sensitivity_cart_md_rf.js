@@ -1,8 +1,9 @@
 // ============================================================
 // Issue 31: cloud-cover threshold sensitivity
 // Change CLOUD_THRESHOLD to 50, 60, 70, 80, 90 and run once per threshold.
-// Same common seed-42 split and four classifiers as the main script.
-// Exports to Drive folder GEE_rectified:
+// CART, MD and RF only; Gaussian NB threshold sensitivity is exported by
+// 05_gaussian_nb_extra.js (50, 60, 80, 90) and 03_gaussian_nb_monthly.js (70).
+// Exports to Drive folder GEE_rectified (copy locally to 01-analysis/data/):
 //   RECTIFIED_CS_<threshold>_WA_<CLF>_seed42.csv
 //   RECTIFIED_CS_<threshold>_metrics_<CLF>_seed42.csv
 //   RECTIFIED_CS_<threshold>_coverage_seed42.csv
@@ -106,7 +107,6 @@ print('Train samples:', trainSet.size(), 'Test samples:', testSet.size());
 function makeClassifier(name) {
   if (name === 'CART') return ee.Classifier.smileCart({minLeafPopulation: 15});
   if (name === 'MD') return ee.Classifier.minimumDistance({metric: 'cosine', kNearest: 1});
-  if (name === 'NB') return ee.Classifier.smileNaiveBayes({lambda: 0.000001});
   if (name === 'RF') return ee.Classifier.smileRandomForest({numberOfTrees: 100, minLeafPopulation: 15, seed: SEED});
   throw new Error('Unknown classifier: ' + name);
 }
@@ -140,7 +140,7 @@ Export.table.toDrive({
 });
 
 // ---------- train, evaluate and export monthly water area ----------
-['CART', 'MD', 'NB', 'RF'].forEach(function(name) {
+['CART', 'MD', 'RF'].forEach(function(name) {
   var classifier = makeClassifier(name).train({
     features: trainSet,
     classProperty: 'class',

@@ -25,5 +25,5 @@ Notes:
   metadata).
 - `Figure02_annual_water_area/` was previously named `Figure04.R` under the old
   figure numbering; it now writes `Figure02_annual_water_area.pdf`.
-- `202609_Code_Rectified/issue11_spatial_block_cv.py` is the analysis script for
+- `01-analysis/code/python/issue11_spatial_block_cv.py` is the analysis script for
   Figure S6 (it also writes tables in `02-outputs/tables/`).

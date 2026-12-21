@@ -1,5 +1,5 @@
 # Table 2: Seasonal water-area summary (rectified seed-42 data)
-# Source data: raw GEE exports in 202609_Code_Rectified/GEE_rectified/
+# Source data: raw GEE exports in 01-analysis/data/
 #   - RECTIFIED_WA_CART/MD/NB/RF_seed42.csv
 #   - GEE_climate_monthly.csv (precipitation, temperature, season)
 #   - RECTIFIED_monthly_coverage_seed42.csv (valid-area fraction, scenes)
@@ -13,7 +13,7 @@ args <- commandArgs(trailingOnly = FALSE)
 file_arg <- sub("^--file=", "", args[grep("^--file=", args)])
 script_dir <- if (length(file_arg)) dirname(normalizePath(file_arg)) else getwd()
 
-gee_dir <- normalizePath(file.path(script_dir, "..", "..", "202609_Code_Rectified", "GEE_rectified"))
+gee_dir <- normalizePath(file.path(script_dir, "..", "..", "01-analysis", "data"))
 out_path <- file.path(script_dir, "table2.xlsx")
 
 # Climate and coverage source tables

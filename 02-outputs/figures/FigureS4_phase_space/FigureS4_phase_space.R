@@ -5,7 +5,7 @@
 # definitions follow the old Step04_Climate_Interactions.rmd code (Section:
 # "Disagreement panel"), with a cleaner colour scheme and legend.
 #
-# Inputs: 202609_Code_Rectified/GEE_rectified/
+# Inputs: 01-analysis/data/
 #   GEE_climate_monthly.csv
 #   RECTIFIED_WA_{CART,MD,NB,RF}_seed42.csv
 #
@@ -31,7 +31,7 @@ if (requireNamespace("showtext", quietly = TRUE)) showtext::showtext_auto(FALSE)
 args <- commandArgs(trailingOnly = FALSE)
 file_arg <- sub("^--file=", "", args[grep("^--file=", args)])
 script_dir <- if (length(file_arg)) dirname(normalizePath(file_arg)) else getwd()
-gee_dir <- normalizePath(file.path(script_dir, "..", "..", "..", "202609_Code_Rectified", "GEE_rectified"))
+gee_dir <- normalizePath(file.path(script_dir, "..", "..", "..", "01-analysis", "data"))
 data_dir <- file.path(script_dir, "figS4_data")
 dir.create(data_dir, showWarnings = FALSE, recursive = TRUE)
 

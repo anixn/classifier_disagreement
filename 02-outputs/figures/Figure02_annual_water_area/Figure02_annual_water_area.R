@@ -1,6 +1,6 @@
 # Current main Figure 2: Annual Water Area by Classifier (2013-2024)
 # (File was originally named Figure04.R under the old numbering.)
-# Source data: raw GEE exports in 202609_Code_Rectified/GEE_rectified/
+# Source data: raw GEE exports in 01-analysis/data/
 # Run from any working directory:
 #   Rscript 02-outputs/figures/Figure02_annual_water_area/Figure02_annual_water_area.R
 
@@ -13,7 +13,7 @@ file_arg <- sub("^--file=", "", args[grep("^--file=", args)])
 script_dir <- if (length(file_arg)) dirname(normalizePath(file_arg)) else getwd()
 
 # Source data folder (single source of truth)
-gee_dir <- normalizePath(file.path(script_dir, "..", "..", "..", "202609_Code_Rectified", "GEE_rectified"))
+gee_dir <- normalizePath(file.path(script_dir, "..", "..", "..", "01-analysis", "data"))
 out_path <- file.path(script_dir, "Figure02_annual_water_area.pdf")
 
 classifiers <- c(

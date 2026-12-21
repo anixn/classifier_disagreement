@@ -7,7 +7,7 @@ of the old model rasters.  The same cloud-masked composite as Figure 3 is used.
 Inputs (all relative to this folder):
   fig4_data/aug2020_cloud_masked_composite.tif
   fig4_data/Ward_Ahm.shp
-  202609_Code_Rectified/GEE_rectified/RECTIFIED_NB_point_month_samples_seed42.csv
+  01-analysis/data/RECTIFIED_NB_point_month_samples_seed42.csv
 
 Outputs (02-outputs/figures/Figure04_spatial_disagreement/fig4_data/):
   map_a_false_colour.png
@@ -39,7 +39,7 @@ from sklearn.tree import DecisionTreeClassifier
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 DATA = HERE / "fig4_data"
-SAMPLES = ROOT / "202609_Code_Rectified" / "GEE_rectified" / "RECTIFIED_NB_point_month_samples_seed42.csv"
+SAMPLES = ROOT / "01-analysis" / "data" / "RECTIFIED_NB_point_month_samples_seed42.csv"
 FEATURES = ["SR_B2", "SR_B3", "SR_B4", "SR_B5", "SR_B6", "SR_B7", "NDWI", "MNDWI"]
 CLASSIFIERS = ["CART", "MD", "NB", "RF"]
 

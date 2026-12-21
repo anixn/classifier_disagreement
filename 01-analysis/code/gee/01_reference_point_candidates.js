@@ -1,7 +1,10 @@
 // ================================================================
-// STANDALONE SCRIPT: Generate 250 Water & 250 Non-Water Points
-// Using Sentinel-2 with fixed band set (no QA mismatches)
+// Step 0: Generate 500 candidate reference points
+// 250 water and 250 non-water candidates from Sentinel-2 (2021-2023).
+// Final 300-point set (150 water / 150 non-water) was obtained after
+// removing spatially overcrowded candidates and visual quality checks.
 // Exports: 1 = Water, 0 = Non-water
+// Local data folder: 01-analysis/data/
 // ================================================================
 
 // 1. IMPORT YOUR AOI

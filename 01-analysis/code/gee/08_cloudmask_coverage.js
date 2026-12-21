@@ -1,10 +1,10 @@
 // ============================================================
-// Cloud-mask coverage export (same seed-42 preprocessing as rectified_common_seed.js)
+// Cloud-mask coverage export (same seed-42 preprocessing as 02_main_classifiers_cart_md_rf.js)
 //
 // Purpose: export monthly valid-area fraction and scene counts for the
 // 60-cloud-mask / null-pixel-bias analysis (Issue 02).
 //
-// Output (Google Drive folder GEE_rectified):
+// Output (Google Drive folder GEE_rectified; copy locally to 01-analysis/data/):
 //   RECTIFIED_monthly_coverage_seed42.csv
 // Columns:
 //   date, year, month, n_scenes, valid_area_ha, aoi_area_ha, valid_fraction

@@ -64,7 +64,7 @@ Otsu is no longer used as a reference or truth. It appears only as a visual thre
 - Changed Figure 3 caption and text to state that the Otsu threshold line is shown for visual comparison only, not as an independent reference.
 - The manuscript now closes on classifier disagreement (the first hypothesis) rather than an ensemble solution.
 
-**Where:** Abstract, p. 1; Introduction, pp. 3-4; Methods, pp. 5-11; Results, pp. 12-21; Discussion, pp. 22-24; Conclusion, p. 25; Figure 3, p. 17
+**Where:** Abstract, pp. 1-2, lines 17-34; Introduction, pp. 2-4, lines 38-155; Methods, pp. 5-12, lines 156-438; Results, pp. 12-23, lines 439-733; Discussion, pp. 23-26, lines 734-882; Conclusion, pp. 26-27, lines 883-922; Figure 3, p. 18
 
 **Status:** Resolved
 
@@ -106,13 +106,13 @@ The climate analysis changed most. In the raw series, precipitation effects were
 
 **Changes:**
 
-- Corrected the Methods description of masked-pixel handling and added the coverage-fraction, rescaling and threshold procedure (Section 2.3, p. 10).
+- Corrected the Methods description of masked-pixel handling and added the coverage-fraction, rescaling and threshold procedure (Section 2.3, pp. 10-11, lines 360-381).
 - Added valid-area fraction and scenes-per-month rows to Table 2 and added the coverage results to Results Section 3.1.
 - Updated Table 3 and the trend text with the seed-42 values; added the Gaussian NB qualification under number of significant trends.
 - Updated Table 4, the GAM/climate text, Supplementary Table S5 and Supplementary Figure S3 to the coverage-scaled fits; added Supplementary Table S2 with climate slopes for raw, >=70% valid-area and coverage-scaled data.
 - Updated the Abstract, Discussion and Conclusion; regenerated Supplementary Figures S3 (GAM smooths), S4 (hydro-climatic phase-space diagram) and S5 (classifier-induced uncertainty dashboard) from the seed-42 monthly series.
 
-**Where:** Section 2.3, p. 10; Section 3.1 and Table 2, p. 15; Section 3.2 and Table 3, p. 16; Section 3.3 and Table 4, pp. 20-21; Discussion, p. 24; Supplementary Table S2, p. 29; Supplementary Table S5, p. 32; Supplementary Figure S3, p. 39; Supplementary Figure S4, p. 40; Supplementary Figure S5, p. 41
+**Where:** Section 2.3, pp. 10-11, lines 360-381; Section 3.1, pp. 14-15, lines 503-528; Table 2, p. 15; Section 3.1, p. 16, lines 529-539; Table 3, p. 16; Section 3.3, pp. 20-23, lines 611-733; Table 4, p. 21; Discussion, pp. 24-25, lines 767-820; Supplementary Table S2, p. 29; Supplementary Table S5, p. 30; Supplementary Figure S3, p. 34; Supplementary Figure S4, p. 34; Supplementary Figure S5, p. 35
 
 **Status:** Resolved
 
@@ -142,11 +142,11 @@ Annual median composites gave lower absolute water areas than the mean of monthl
 
 **Changes:**
 
-- Added the annual-averaging statement and annual-composite sensitivity design to Methods (p. 10).
-- Added the annual-composite results and qualifications to Results, Abstract and Conclusion (p. 22).
+- Added the annual-averaging statement and annual-composite sensitivity design to Methods (p. 11, lines 376-378).
+- Added the annual-composite results and qualifications to Discussion (p. 24, lines 781-790), Abstract (p. 1, lines 24-27) and Conclusion (p. 27, lines 891-893).
 - Added Supplementary Table S7 with annual-composite versus monthly-average means, ratios and Mann-Kendall results for all four classifiers including Gaussian NB.
 
-**Where:** Methods, p. 10; Results, p. 22; Abstract, p. 1; Conclusion; Supplementary Table S7, p. 33
+**Where:** Methods, p. 11, lines 376-378; Abstract, p. 1, lines 24-27; Discussion, p. 24, lines 781-790; Conclusion, p. 27, lines 891-893; Supplementary Table S7, p. 31
 
 **Status:** Resolved
 
@@ -177,7 +177,7 @@ We removed the XGBoost stacked ensemble, so the 34-month training period and 82-
 - Removed the ensemble training/holdout split and all references to 34 and 82 months.
 - Added the explicit list of the nine missing months and their reasons in Results Section 3.1.
 
-**Where:** Section 3.1, p. 12
+**Where:** Section 3.1, p. 12, lines 443-448
 
 **Status:** Resolved
 
@@ -208,7 +208,7 @@ We removed the XGBoost stacked ensemble and the entire ensemble evaluation from 
 - Removed Section 2.1.3, Section 3.4, the ensemble discussion, Figures 10-11 and Table 5.
 - Documented the common seed-42 classifier split in Methods Section 2.3.
 
-**Where:** N/A - ensemble removed; see Section 2.3, p. 10
+**Where:** N/A - ensemble removed; see Section 2.3, p. 10, lines 327-353
 
 **Status:** Resolved
 
@@ -235,7 +235,7 @@ We removed the XGBoost stacked ensemble and its 34-month training / 82-month hol
 - Removed the XGBoost stacked ensemble, Section 3.4, Figures 10-11 and Table 5.
 - Retained trend and climate analyses on the full 135-month record with cloud-cover checks.
 
-**Where:** N/A - ensemble removed; trend analyses in Section 3.2, p. 17
+**Where:** N/A - ensemble removed; trend analyses in Section 3.1, p. 16, lines 529-539
 
 **Status:** Resolved
 
@@ -266,7 +266,7 @@ We removed XGBoost and the stacked ensemble, so no justification for XGBoost ove
 - Removed XGBoost, the ensemble comparison, Table 5 and all ensemble baseline claims.
 - Kept the four-classifier comparison on common inputs and masks.
 
-**Where:** N/A - ensemble removed; four-classifier comparison in Sections 2.1 and 2.3, pp. 5-11
+**Where:** N/A - ensemble removed; four-classifier comparison in Sections 2.1 and 2.3, pp. 5-11, lines 157-280 and 315-413
 
 **Status:** Resolved
 
@@ -290,10 +290,10 @@ We thank the reviewer for this comment. The Introduction now states the rational
 
 **Changes:**
 
-- Kept and cite the paragraph at the end of Section 1 motivating the four classifiers by decision-boundary geometry (p. 4, blue text).
+- Kept and cite the paragraph at the end of Section 1 motivating the four classifiers by decision-boundary geometry (p. 4, lines 148-155, blue text).
 - Removed all XGBoost and ensemble rationale, sections, figures and claims.
 
-**Where:** Section 1 Introduction, p. 4
+**Where:** Section 1 Introduction, p. 4, lines 148-155
 
 **Status:** Resolved
 
@@ -322,7 +322,7 @@ The four classifiers are now kept separate and use the same eight spectral featu
 - Removed the XGBoost ensemble, its meta-feature inputs and the overfitting discussion.
 - Kept the four-classifier comparison on the same eight inputs and the same training/test data.
 
-**Where:** N/A - ensemble removed; four-classifier design in Section 2.3, p. 10
+**Where:** N/A - ensemble removed; four-classifier design in Section 2.3, p. 10, lines 327-360
 
 **Status:** Resolved
 
@@ -359,7 +359,7 @@ Table 1 now gives n = 7,074 point-month test observations (Panel A) and one majo
 - Added Supplementary Table S1 with full metrics for water and non-water classes and the OA 95% confidence interval.
 - Updated all accuracy values and statements in the Abstract, Results, Discussion and Conclusion.
 
-**Where:** Section 2.3, p. 10; Section 3.1 and Table 1, pp. 13-14; Supplementary Table S1, p. 27
+**Where:** Section 2.3, p. 10, lines 327-352; Section 3.1, pp. 12-13, lines 454-488; Table 1, p. 14; Supplementary Table S1, p. 28
 
 **Status:** Resolved
 
@@ -397,9 +397,9 @@ The common split was random in space and no distance buffer was applied. To chec
 - Added the geographically withheld test results to Section 3.1 (blue).
 - Added Supplementary Table S9 with confusion matrices, OA (95% CI), Kappa and water-class metrics for the geographically withheld test (blue).
 - Added Supplementary Figure S6 showing the five spatial blocks within the merged Ahmedabad boundary, the named-ward shapefile used to build the outer boundary, and the random-split versus spatially withheld accuracy (blue).
-- Added the analysis script `202609_Code_Rectified/issue11_spatial_block_cv.py`, the plotting script `02-outputs/figures/FigureS6_spatial_block_validation/FigureS6_spatial_block_validation.R`, the ward shapefile in `02-outputs/figures/FigureS6_spatial_block_validation/spatial_data/ahmedabad_wards/` and their output tables for reproducibility (to be deposited with the code, Issue 27).
+- Added the analysis script `01-analysis/code/python/issue11_spatial_block_cv.py`, the plotting script `02-outputs/figures/FigureS6_spatial_block_validation/FigureS6_spatial_block_validation.R`, the ward shapefile in `02-outputs/figures/FigureS6_spatial_block_validation/spatial_data/ahmedabad_wards/` and their output tables for reproducibility (to be deposited with the code, Issue 27).
 
-**Where:** Section 2.3, p. 10; Section 3.1, p. 13; Supplementary Table S9, p. 35; Supplementary Figure S6, p. 42
+**Where:** Section 2.3, pp. 9-10, lines 315-353; Section 3.1, p. 13, lines 478-488; Supplementary Table S9, p. 32; Supplementary Figure S6, p. 36
 
 **Status:** Resolved
 
@@ -430,7 +430,7 @@ We added the software, function names, hyperparameters, feature scaling and rand
 - Added a Methods paragraph giving the exact functions, hyperparameters, seeds, Gaussian NB implementation and feature-scaling statement (blue text).
 - Removed XGBoost because the ensemble was removed.
 
-**Where:** Section 2.3, p. 10
+**Where:** Section 2.3, p. 11, lines 382-392
 
 **Status:** Resolved
 
@@ -458,9 +458,9 @@ On the common test set, Gaussian NB gives confusion matrix [[3077, 377], [141, 3
 
 - Replaced smileNaiveBayes with a Gaussian Naive Bayes implementation on signed continuous features in Methods Section 2.3.
 - Updated Table 1 and Supplementary Table S1 NB rows with Gaussian NB metrics and confusion matrices.
-- Updated the NB monthly water-area series and all NB-dependent tables/figures (Table 2, Tables 3-4, Supplementary Tables S2-S8); dependent figures were regenerated from the Gaussian NB seed-42 series (Main Figures 2-4; Supplementary Figures S2-S6).
+- Updated the NB monthly water-area series and all NB-dependent tables/figures (Table 2, Tables 3-4, Supplementary Tables S2-S9); dependent figures were regenerated from the Gaussian NB seed-42 series (Main Figures 2-4; Supplementary Figures S2-S6).
 
-**Where:** Section 2.3, p. 10; Table 1, p. 13; Results, pp. 12-21; Discussion and Conclusion
+**Where:** Section 2.3, p. 11, lines 386-389; Table 1, p. 14; Results, pp. 12-23, lines 439-733; Discussion and Conclusion, pp. 23-27, lines 734-922
 
 **Status:** Resolved
 
@@ -487,7 +487,7 @@ We agree that varying NDWI and MNDWI while holding B2–B7 fixed is a diagnostic
 - Added a clarifying paragraph in §2.1.1 stating that the (NDWI, MNDWI) slice is a geometric visualisation of the learned decision surfaces, not observed spectra (blue text).
 - Added a matching clarifying sentence to the Figure 3 caption (blue text).
 
-**Where:** §2.1.1, p. 6; Figure 3 caption, p. 17
+**Where:** §2.1.1, p. 6, lines 214-228; Figure 3 caption, p. 18
 
 **Status:** Resolved
 
@@ -520,7 +520,7 @@ We thank the reviewer for these comments. The curved MD boundary and the smooth 
 - Added an explicit explanation of how MD differs from Gaussian NB (centroids only vs class-specific variances and priors) and why the NB boundary is quadratic but only mildly curved on this slice.
 - Removed the old “Theoritical/Classifier Theoritical Geometry” legend error by regenerating the figure; source and plotted data are in `02-outputs/figures/Figure03_decision_geometry/` (R script and data).
 
-**Where:** Section 2.1.1, pp. 6-7; Section 2.3, p. 10; Results Section 3.1 and Figure 3, p. 18
+**Where:** Section 2.1.1, pp. 6-7, lines 195-241; Section 2.3, p. 10, lines 353-358; Section 3.2, pp. 16-17, lines 541-567; Figure 3, p. 18
 
 **Status:** Resolved
 
@@ -552,7 +552,7 @@ with units of m2 (or km2). It is computed by summing the geographic pixel areas 
 - Removed the unsupported index-space-to-area boundary-integral approximation.
 - Rewrote the following paragraph to clarify that the index-plane view is qualitative only.
 
-**Where:** Section 2.1.1, p. 6
+**Where:** Section 2.1.1, pp. 6-7, lines 205-241
 
 **Status:** Resolved
 
@@ -591,7 +591,7 @@ Equation (6) now uses only observed quantities: V_trend = sigma_s / |s_bar|, whe
 - Added V_trend = 0.481 in Results and regenerated Supplementary Figure S5 from the seed-42 series.
 - Added Supplementary Table S3 with annual Sen slopes for all classifiers.
 
-**Where:** Section 2.1.1, pp. 6-7; Results, p. 22; Supplementary Table S3, p. 29; Supplementary Figure S5, p. 41
+**Where:** Sections 2.1.1-2.1.2, pp. 6-8, lines 205-280; Results §3.3, p. 22, lines 713-719; Discussion §4.2.1, p. 24, line 781; Supplementary Table S3, p. 30; Supplementary Figure S5, p. 35
 
 **Status:** Resolved
 
@@ -651,7 +651,7 @@ We now state explicitly that this score measures agreement among classifiers at 
 - Renamed the score to classifier consensus score and the stable-water class to unanimous water in the text, equations and Figure 4 caption.
 - Added an explicit statement that the score is one-date classifier agreement, not temporal persistence or proven accuracy.
 
-**Where:** Section 2.1.2, pp. 7-8; Figure 4 caption, p. 19; Discussion, p. 22
+**Where:** Section 2.1.2, pp. 7-8, lines 242-280; Figure 4 caption, p. 19; Discussion, p. 23, lines 753-761
 
 **Status:** Resolved
 
@@ -678,7 +678,7 @@ We removed the stacked ensemble, so the distinction between an area-level ensemb
 - Removed the ensemble sections and claims.
 - Renamed the persistence score to classifier consensus score and updated the Figure 4 caption.
 
-**Where:** Figure 4, p. 19; Section 2.3, p. 10
+**Where:** Figure 4, p. 19; Section 2.3, pp. 10-11, lines 353-401
 
 **Status:** Resolved
 
@@ -713,7 +713,7 @@ Direct tests on annual difference series showed CART had a steeper trend than MD
 - Added seasonal Mann-Kendall, lag-1 prewhitened tests, Sen slopes with 95% CIs and pairwise difference tests to Methods/Results.
 - Added Supplementary Table S3 (trend robustness) and Supplementary Table S4 (pairwise differences).
 
-**Where:** Methods Section 2.4, p. 11; Results Section 3.1, p. 21; Supplementary Tables S3-S4, pp. 29-30
+**Where:** Methods Section 2.4, p. 12, lines 414-438; Results Section 3.1, p. 16, lines 529-539; Discussion Section 4.2.1, p. 24, lines 767-790; Supplementary Tables S3-S4, p. 30
 
 **Status:** Resolved
 
@@ -745,7 +745,7 @@ Table 4 and Supplementary Figure S3 were updated to the coverage-scaled REML k =
 - Updated Table 4, Supplementary Table S5 and Supplementary Figure S3 to the coverage-scaled REML k = 10 fits (Gaussian NB row and diagnostics updated).
 - Updated the GAM analysis script `02-outputs/tables/Issue22_gam_diagnostics.R` to fit both raw and coverage-scaled series and export the model statistics and diagnostics.
 
-**Where:** Results, pp. 20-21; Table 4, p. 21; Discussion, p. 24; Supplementary Table S5, p. 32; Supplementary Figure S3, p. 39
+**Where:** Results §3.3, pp. 20-23, lines 611-733; Table 4, p. 21; Discussion §4.2.2, p. 25, lines 803-820; Supplementary Table S5, p. 30; Supplementary Figure S3, p. 34
 
 **Status:** Resolved
 
@@ -773,11 +773,11 @@ We agree that observational regression and GAM results do not establish temperat
 
 **Changes:**
 
-- Replaced causal “driver/control” wording with “association/covariate” in the Abstract (p. 2), §2.1.2 (p. 8), §3.3 (pp. 20, 23), Supplementary Figure S5 caption (p. 41), §4.2.2 (p. 29) and §5 (pp. 31–32) (blue text).
+- Replaced causal “driver/control” wording with “association/covariate” in the Abstract (pp. 1-2), §2.1.2 (p. 8), §3.3 (pp. 20-23), Supplementary Figure S5 caption (p. 35), §4.2.2 (p. 25) and §5 (pp. 26-27) (blue text).
 - Renamed §4.2.2 to “Climate Sensitivity and Covariate Attribution” (blue text).
 - Added non-causality caveats in §3.3 and §4.2.2 naming seasonal effects, cloud contamination, antecedent rainfall, barrage/reservoir regulation, upstream inflows and urban water management as plausible alternatives (blue text).
 
-**Where:** Abstract, p. 2; §2.1.2, p. 8; §3.3, pp. 20 and 23; Supplementary Figure S5 caption, p. 41; §4.2.2, p. 29; §5, pp. 31–32
+**Where:** Abstract, pp. 1-2, lines 27-34; §2.1.2, pp. 7-8, lines 242-280; §3.3, pp. 20-23, lines 611-733; Supplementary Figure S5 caption, p. 35; §4.2.2, p. 25, lines 802-820; §5, pp. 26-27, lines 883-922
 
 **Status:** Resolved
 
@@ -813,7 +813,7 @@ We thank the reviewer for identifying this discrepancy. We re-checked the fitted
 - Corrected precipitation coefficients in §3.3 to −1.99 to −0.02 ha per mm month⁻¹ (blue text) and added the coverage-check results.
 - Regenerated Supplementary Figure S5 from the seed-42 series with the corrected coefficient units and values; precipitation robustness (ρ = 0.78) and temperature robustness (ρ = 2.91) are now shown.
 
-**Where:** §3.3, pp. 20-22; Supplementary Figure S5, p. 41
+**Where:** §3.3, pp. 22-23, lines 719-733; Supplementary Figure S5, p. 35
 
 **Status:** Resolved
 
@@ -855,7 +855,7 @@ Bias depended on water-area magnitude: correlation between difference and pair m
 - Added Supplementary Table S6 with all six pairs.
 - Regenerated Supplementary Figure S2 from the seed-42 monthly series using the original six-panel layout and 8 × 6 inch figure size; source and plotted data are in `02-outputs/figures/FigureS2_bland_altman/`.
 
-**Where:** Results Section 3.1, p. 13; Discussion, p. 24; Supplementary Table S6, p. 33; Supplementary Figure S2, p. 38
+**Where:** Results Section 3.1, pp. 13-14, lines 489-502; Discussion Section 4.2.1, p. 24, lines 791-801; Supplementary Table S6, p. 30; Supplementary Figure S2, p. 33
 
 **Status:** Resolved
 
@@ -885,15 +885,15 @@ Bias depended on water-area magnitude: correlation between difference and pair m
 
 **Response:**
 
-We have checked the equation numbering and mathematical notation throughout. The classifier-specific GAM in §3.3 is now numbered Eq. (12); the earlier equations in §2.1.1–§2.1.3 are numbered sequentially (1–11); and the summation, integral, fraction and subscript operators have been restored in the typeset equations. All in-text equation references were rechecked against the numbered equations.
+We have checked the equation numbering and mathematical notation throughout. The classifier-specific GAM in §3.3 is now numbered Eq. (10); the earlier equations in §2.1.1–§2.1.2 are numbered sequentially (1–9); and the summation, integral, fraction and subscript operators have been restored in the typeset equations. All in-text equation references were rechecked against the numbered equations.
 
 **Changes:**
 
-- GAM formulation in §3.3 numbered Eq. (12); sequential numbering of Eqs. (1)–(12) verified (p. 20).
-- Restored summation, integral, fraction and subscript notation in Eqs. (1)–(12) in the LaTeX manuscript.
+- GAM formulation in §3.3 numbered Eq. (10); sequential numbering of Eqs. (1)-(10) verified (p. 20, line 615).
+- Restored summation, integral, fraction and subscript notation in Eqs. (1)–(10) in the LaTeX manuscript.
 - Rechecked in-text equation cross-references.
 
-**Where:** §2.1.1–§2.1.3, pp. 5–9 (Eqs. 1–11); §3.3, p. 20 (Eq. 12)
+**Where:** §2.1.1-§2.1.2, pp. 5-8, lines 165-280 (Eqs. 1-9); §3.3, p. 20, line 615 (Eq. 10)
 
 **Status:** Resolved
 
@@ -952,7 +952,7 @@ We added recent and more critical literature to the Introduction. The revised te
 - Added a critical paragraph/sentences with recent references in the Introduction (blue text).
 - Kept the existing foundational references and the three recent references added earlier.
 
-**Where:** Section 1 Introduction, p. 3
+**Where:** Section 1 Introduction, p. 3, lines 111-116
 
 **Status:** Resolved
 
@@ -997,7 +997,7 @@ We addressed the formatting points. The abstract has been shortened from 236 to 
 - Placed diagnostic figures in Supplementary Figures S1-S6 and supporting tables in Supplementary Tables S1-S9, leaving Figures 1-4 and Tables 1-4 in the main text (8 display items).
 - Confirmed numbered citations and reference count within the limit.
 
-**Where:** Abstract p. 1; Introduction p. 3; Supplementary Tables S1-S9, pp. 27-35; Supplementary Figures S1-S6, pp. 36-41
+**Where:** Abstract, pp. 1-2, lines 17-34; Introduction, p. 3, lines 111-116; Supplementary Tables S1-S9, pp. 28-32; Supplementary Figures S1-S6, pp. 33-36; References, pp. 37-41, lines 944-1102
 
 **Status:** Resolved
 
@@ -1035,11 +1035,11 @@ We corrected the grammatical slip in §3.1 (“Restrict the record…” changed
 
 **Changes:**
 
-- §3.1: “Restrict the record…” changed to “Restricting the record…” (blue text, p. 12); the sentence noted for “On other hand” was reworded.
-- Supplementary Figure S1 regenerated with corrected labels and terminology (p. 37); caption corrected (blue text, p. 37).
+- §3.1: “Restrict the record…” changed to “Restricting the record…” (blue text, p. 12, lines 448-449); the sentence noted for “On other hand” was reworded.
+- Supplementary Figure S1 regenerated with corrected labels and terminology (p. 33); caption corrected (blue text, p. 33).
 - Figure 3 regenerated from the seed-42 models; the old “Theoritical” legend error is removed (p. 18).
 
-**Where:** §3.1, p. 12; Figure 3, p. 18; Supplementary Figure S1, p. 37
+**Where:** §3.1, p. 12, lines 448-449; Figure 3, p. 18; Supplementary Figure S1, p. 33
 
 **Status:** Resolved
 
@@ -1065,10 +1065,10 @@ Mean water areas changed by less than about 4% relative to the 70% threshold: CA
 
 **Changes:**
 
-- Added the threshold justification and sensitivity design to Methods (p. 10).
-- Added the 50%-90% sensitivity results to Results (p. 22); added Supplementary Table S8 with mean water areas for all four classifiers, valid fractions, accuracy ranges and annual trend p-value ranges across thresholds.
+- Added the threshold justification and sensitivity design to Methods (p. 11, lines 378-381).
+- Added the 50%-90% sensitivity results to the Discussion (p. 24, lines 781-790); added Supplementary Table S8 with mean water areas for all four classifiers, valid fractions, accuracy ranges and annual trend p-value ranges across thresholds.
 
-**Where:** Methods, p. 10; Results, p. 22; Supplementary Table S8, p. 34
+**Where:** Methods, p. 11, lines 378-381; Discussion, p. 24, lines 781-790; Supplementary Table S8, p. 31
 
 **Status:** Resolved
 
@@ -1094,7 +1094,7 @@ We have expanded §2.2 to describe the preprocessing chain explicitly: Landsat 8
 
 - Added preprocessing details to §2.2: cloud-cover filtering, QA_PIXEL bit masks 3 and 4, Collection 2 reflectance scaling factors, and explicit NDWI/MNDWI formulas (blue text).
 
-**Where:** §2.2, pp. 9–10
+**Where:** §2.2, pp. 8-9, lines 299-314
 
 **Status:** Resolved
 
@@ -1123,9 +1123,9 @@ Image/scene exclusion was rule-based and reproducible: Landsat-8 scenes with clo
 **Changes:**
 
 - Replaced the manual-QC sentence in Section 2.3 with the actual reproducible scene/cloud screening procedure (blue text).
-- Added the reference-point generation, visual checking and local-knowledge description to Section 2.3 (blue text, p. 10).
+- Added the reference-point generation, visual checking and local-knowledge description to Section 2.3 (blue text, pp. 9-10, lines 315-326).
 
-**Where:** Section 2.3, p. 10
+**Where:** Section 2.3, pp. 9-10, lines 315-326
 
 **Status:** Resolved
 
@@ -1155,7 +1155,7 @@ We thank the reviewer for this suggestion. We regenerated the disagreement and c
 - Added enlarged high-disagreement views for region 1 (eastern urban area) and region 2 (central riverfront area), marked with boxes on panels (c) and (d).
 - Updated the Figure 4 caption and the Section 3.2 description to match the new panels, legends, colours and insets.
 
-**Where:** Section 3.2, p. 17; Figure 4 and caption, p. 19
+**Where:** Section 3.2, p. 17, lines 582-601; Figure 4 and caption, p. 19
 
 **Status:** Resolved
 
@@ -1203,9 +1203,9 @@ We added a Discussion paragraph explaining why U-Net/CNN architectures and GEOBI
 
 **Changes:**
 
-- Added a Discussion paragraph in §4.3.2 on the omission of deep-learning and object-based classifiers and what they would and would not change (blue text, p. 30).
+- Added a Discussion paragraph in §4.3.2 on the omission of deep-learning and object-based classifiers and what they would and would not change (blue text, p. 26).
 
-**Where:** §4.3.2, p. 30
+**Where:** §4.3.2, p. 26, lines 845-855
 
 **Status:** Resolved
 
@@ -1237,7 +1237,7 @@ We rewrote the Conclusions to match the evidence now presented. The XGBoost ense
 - Rewrote the Conclusion around classifier disagreement, coverage correction and observational limitations.
 - Kept the caution that reservoir/barrage operations, upstream inflows, urban water management and seasonal effects cannot be separated.
 
-**Where:** Conclusion, p. 27; Section 4.3, pp. 25-27
+**Where:** Conclusion, pp. 26-27, lines 883-922; Section 4.3, pp. 25-26, lines 838-882
 
 **Status:** Resolved
 
@@ -1255,14 +1255,14 @@ We rewrote the Conclusions to match the evidence now presented. The XGBoost ense
 
 **Response:**
 
-We have added the three recommended publications and cited them in the Introduction (p. 3) and Discussion §4.2.3 (p. 24) where they substantively support the discussion: the evapotranspiration study for product-dependent trends and the distinction between consistency and accuracy [47], the flood-susceptibility study for spatial validation and comparison with parsimonious baselines [48], and the wetland-connectivity study for threshold sensitivity and cautious interpretation of hydrological proxies [49].
+We have added the three recommended publications and cited them in the Introduction (p. 3) and Discussion §4.2.3 (p. 25) where they substantively support the discussion: the evapotranspiration study for product-dependent trends and the distinction between consistency and accuracy [47], the flood-susceptibility study for spatial validation and comparison with parsimonious baselines [48], and the wetland-connectivity study for threshold sensitivity and cautious interpretation of hydrological proxies [49].
 
 **Changes:**
 
-- Added three references to references.bib and cited them in the Introduction (p. 3) and Discussion §4.2.3 (blue text, p. 24): [47] Quayson et al., Water 18, 1897 (2026); [48] Quayson et al., Hydrology 13, 268 (2026); [49] Quayson et al., Geomatics 6, 121 (2026).
-- The compiled reference list contains 57 cited entries (p. 46).
+- Added three references to references.bib and cited them in the Introduction (p. 3, lines 111-116) and Discussion §4.2.3 (blue text, p. 25, lines 830-835): [47] Quayson et al., Water 18, 1897 (2026); [48] Quayson et al., Hydrology 13, 268 (2026); [49] Quayson et al., Geomatics 6, 121 (2026).
+- The compiled reference list contains 57 cited entries (pp. 37-41).
 
-**Where:** Introduction, p. 3; §4.2.3, p. 24; references [47]–[49], p. 46
+**Where:** Introduction, p. 3, lines 111-116; §4.2.3, p. 25, lines 821-837; references [47]-[49], p. 41, lines 1073-1081
 
 **Status:** Resolved
 

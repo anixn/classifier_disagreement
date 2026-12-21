@@ -8,8 +8,8 @@
 #            and from the pooled spatially withheld test.
 #
 # Inputs
-#   202609_Code_Rectified/GEE_rectified/RECTIFIED_point_spatial_blocks_seed42.csv
-#   202609_Code_Rectified/GEE_rectified/RECTIFIED_<CLF>_test_predictions_seed42.csv
+#   01-analysis/data/RECTIFIED_point_spatial_blocks_seed42.csv
+#   01-analysis/data/RECTIFIED_<CLF>_test_predictions_seed42.csv
 #   02-outputs/tables/issue11_spatial_block_cv_summary.csv
 #   02-outputs/figures/spatial_data/ahmedabad_wards/Ahmedabad_Wards_DataMeet.shp
 #
@@ -40,7 +40,7 @@ args <- commandArgs(trailingOnly = FALSE)
 file_arg <- sub("^--file=", "", args[grep("^--file=", args)])
 script_dir <- if (length(file_arg)) dirname(normalizePath(file_arg)) else getwd()
 root_dir <- normalizePath(file.path(script_dir, "..", "..", ".."))
-gee_dir <- file.path(root_dir, "202609_Code_Rectified", "GEE_rectified")
+gee_dir <- file.path(root_dir, "01-analysis", "data")
 table_dir <- file.path(root_dir, "02-outputs", "tables")
 ward_shp <- file.path(script_dir, "spatial_data", "ahmedabad_wards", "Ahmedabad_Wards_DataMeet.shp")
 

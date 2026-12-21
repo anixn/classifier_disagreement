@@ -1,9 +1,9 @@
 // ============================================================
-// Issue 13: export point-month feature samples for a proper Gaussian Naive Bayes fit
-// Same seed-42 split and monthly composites as rectified_common_seed.js.
-// Exports to Drive folder GEE_rectified:
-//   RECTIFIED_NB_point_month_samples_seed42.csv
-// Columns: pid, class, split, year, month, 8 spectral features
+// Issue 03: annual median composite classification vs annual average of monthly values
+// CART, MD and RF only; Gaussian NB annual median is exported by
+// 05_gaussian_nb_extra.js. Uses the same common seed-42 point-level split.
+// Exports to Drive folder GEE_rectified (copy locally to 01-analysis/data/):
+//   RECTIFIED_WA_ANNUAL_<CLF>_seed42.csv
 // ============================================================
 
 var SEED = 42;
@@ -15,6 +15,7 @@ var FEATURES = ['SR_B2', 'SR_B3', 'SR_B4', 'SR_B5', 'SR_B6', 'SR_B7', 'NDWI', 'M
 var aoi = ee.FeatureCollection(AOI_ID);
 var rawPoints = ee.FeatureCollection(POINTS_ID);
 
+// ---------- Landsat 8 prep ----------
 var landsat8 = ee.ImageCollection('LANDSAT/LC08/C02/T1_L2')
     .filterBounds(aoi)
     .filterDate('2013-01-01', '2024-12-31')
@@ -38,6 +39,7 @@ function addIndices(image) {
 }
 var withIndices = masked.map(addIndices);
 
+// ---------- monthly composites (for training the common split models) ----------
 var years = ee.List.sequence(2013, 2024);
 var monthlyCompositeCollection = ee.ImageCollection(
   years.map(function(year) {
@@ -57,6 +59,23 @@ var monthlyCompositeCollection = ee.ImageCollection(
 );
 print('Monthly composites:', monthlyCompositeCollection.size());
 
+// ---------- annual median composites ----------
+var annualComposites = ee.ImageCollection(
+  years.map(function(year) {
+    var start = ee.Date.fromYMD(year, 1, 1);
+    var end = start.advance(1, 'year');
+    var filtered = withIndices.filterDate(start, end);
+    var size = filtered.size();
+    return ee.List(ee.Algorithms.If(
+      size.gt(0),
+      [filtered.median().set('year', year).set('n_scenes', size).set('system:time_start', start.millis())],
+      []
+    ));
+  }).flatten()
+);
+print('Annual composites:', annualComposites.size());
+
+// ---------- points + common seed-42 split ----------
 var nPoints = rawPoints.size();
 var pointList = rawPoints.toList(nPoints);
 var pointsWithId = ee.FeatureCollection(
@@ -80,6 +99,7 @@ function stratifiedSplitClass(points, classVal) {
 var pointsWithSplit = stratifiedSplitClass(pointsRandom, 0)
     .merge(stratifiedSplitClass(pointsRandom, 1));
 
+// ---------- point-month samples for training (same as main script) ----------
 var allSamples = monthlyCompositeCollection.map(function(img) {
   var samples = img.select(FEATURES).sampleRegions({
     collection: pointsWithSplit,
@@ -92,11 +112,50 @@ var allSamples = monthlyCompositeCollection.map(function(img) {
     return f.set('year', img.get('year')).set('month', img.get('month'));
   });
 }).flatten().filter(ee.Filter.notNull(FEATURES));
-print('Exported point-month samples:', allSamples.size());
+var trainSet = allSamples.filter(ee.Filter.eq('split', 'train'));
+var testSet = allSamples.filter(ee.Filter.eq('split', 'test'));
+print('Train samples:', trainSet.size(), 'Test samples:', testSet.size());
 
-Export.table.toDrive({
-  collection: allSamples,
-  description: 'RECTIFIED_NB_point_month_samples_seed42',
-  fileFormat: 'CSV',
-  folder: DRIVE_FOLDER
+function makeClassifier(name) {
+  if (name === 'CART') return ee.Classifier.smileCart({minLeafPopulation: 15});
+  if (name === 'MD') return ee.Classifier.minimumDistance({metric: 'cosine', kNearest: 1});
+  if (name === 'RF') return ee.Classifier.smileRandomForest({numberOfTrees: 100, minLeafPopulation: 15, seed: SEED});
+  throw new Error('Unknown classifier: ' + name);
+}
+
+// ---------- train + classify annual composites + export ----------
+['CART', 'MD', 'RF'].forEach(function(name) {
+  var classifier = makeClassifier(name).train({
+    features: trainSet,
+    classProperty: 'class',
+    inputProperties: FEATURES
+  });
+
+  // test accuracy on the common test set (same as main script)
+  var testClassified = testSet.classify(classifier);
+  var cm = testClassified.errorMatrix('class', 'classification', [0, 1]);
+  print(name + ' test OA:', cm.accuracy(), ' Kappa:', cm.kappa());
+
+  var annualSeries = annualComposites.map(function(img) {
+    var classified = img.classify(classifier).rename('classification').clip(aoi);
+    var area = classified.eq(0).multiply(ee.Image.pixelArea()).reduceRegion({
+      reducer: ee.Reducer.sum(),
+      geometry: aoi,
+      scale: 30,
+      maxPixels: 1e13,
+      tileScale: 16
+    }).get('classification');
+    return ee.Feature(null, {
+      'year': img.get('year'),
+      'n_scenes': img.get('n_scenes'),
+      'waterArea': ee.Number(area).divide(10000).round()
+    });
+  });
+
+  Export.table.toDrive({
+    collection: annualSeries,
+    description: 'RECTIFIED_WA_ANNUAL_' + name + '_seed42',
+    fileFormat: 'CSV',
+    folder: DRIVE_FOLDER
+  });
 });

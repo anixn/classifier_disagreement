@@ -8,6 +8,10 @@
 \usepackage{textcomp}
 \usepackage{booktabs}
 \usepackage{array}
+\usepackage{dcolumn}
+\usepackage{lineno}
+
+\newcolumntype{d}[1]{D{.}{.}{#1}}
 
 \renewcommand{\figurename}{Figure}
 
@@ -15,6 +19,7 @@
 \setcounter{secnumdepth}{0}
 
 \begin{document}
+\linenumbers
 
 \title[Classifier-dependent uncertainty in urban surface water monitoring]{Machine Learning Classifier-Dependent Uncertainty in Satellite-Based Urban Surface Water Monitoring and Hydrological Interpretation}
 
@@ -147,7 +152,7 @@ Beyond these climatic covariates, the water-area classifications are derived fro
 
 \subsection{Classifier Implementation and Areal Extraction}\label{classifier-implementation-and-areal-extraction}
 
-\textcolor{blue}{Reference points were generated from a cloud-free Sentinel-2 median composite (1 January 2021--31 December 2023; scenes with cloud cover below 20\%; SCL classes 4--7 retained). We computed MNDWI as (B3 $-$ B11)/(B3 $+$ B11) and used stratified random sampling at 10 m (seed 123) to draw 250 water candidates (MNDWI $>$ 0.0) and 250 non-water candidates (MNDWI $< -0.1$). After plotting, spatially overcrowded candidates were removed and the remaining points were checked visually. Local knowledge of Ahmedabad\textquotesingle s water bodies was also used to confirm permanent water locations; in particular, the Sabarmati Riverfront (built from 2005 and opened in phases from August 2012) holds water throughout the year even when the river itself is dry, supporting the water label there across the study period. The final balanced set contains 150 water and 150 non-water points (300 of the 500 candidates).} Each sample is assigned to one of two mutually exclusive classes: water (\(y = 1\)) or non-water (\(y = 0\)). The dataset is partitioned into 80 \% training and 20 \% testing via stratified random sampling to preserve class prevalence. \textcolor{blue}{The split was performed at the reference-point level using a common fixed seed (42), yielding 240 training points (120 water and 120 non-water) and 60 test points (30 water and 30 non-water); all four classifiers were trained and evaluated on these identical sets. Each reference point was sampled from the 135 monthly median composites, giving 28,376 training and 7,074 test point-month observations after cloud masking. The random forest internal seed was also fixed to 42. Performance is reported through confusion matrices, overall accuracy (OA), Kappa, producer accuracy (PA; recall), user accuracy (UA; precision) and F1 score; main-text Table 1 reports confusion-matrix counts (TP, FN, FP, TN), OA, Kappa and water-class PA, UA and F1, whereas full metrics for both classes are given in Supplementary Table S1. For the point-month OA, the 95\% confidence interval was obtained by repeatedly selecting the 60 withheld points at random, allowing points to be selected more than once (2,000 times); the point-level majority-vote OA uses the standard 95\% confidence interval for a percentage based on 60 points.} \textcolor{blue}{No distance buffer was applied to the random split because the split was made at the reference-point level. To test whether accuracy depended on training and test points being close together, we also ran a geographically withheld test. The 300 reference points were grouped into five contiguous geographic blocks by k-means clustering of their coordinates (seed 42; 34--94 points per block). Each block was withheld in turn, the four classifiers were refitted on the monthly observations of the remaining points using the same settings, and the withheld block was predicted. The predictions were pooled so that every point and all 35,450 point-month observations were tested exactly once. We repeated the test with 4, 6, 8 and 10 blocks, and with 0.5 km and 1 km buffers that removed training points close to the withheld block (Supplementary Table S9 and Supplementary Figure S6).} The four classifiers---MD, NB, CART, and RF---are trained on the eight-dimensional feature vector z comprising spectral bands B2--B7 together with NDWI and MNDWI, instantiating the distinct $\varphi$-space mappings described in Section 2.1.1. Their zero-level sets partition the eight-dimensional feature space; the boundaries induced in the (NDWI, MNDWI) plane (Figure 3) summarize the geometry governing index-based disagreement, while the areal estimates integrate decisions over the full feature space (Eq. 3). For each time step \(t\), the binary classification output \({\hat{y}}_{c}\left( \mathbf{x},t \right)\) is multiplied by the per-pixel area obtained from Google Earth Engine's \texttt{ee.Image.pixelArea()} function and spatially aggregated over the Ahmedabad AOI. \textcolor{blue}{Cloud-masked pixels are excluded from the sum rather than counted as water or non-water; because the observed (cloud-free) share of the AOI varies between months, raw monthly water areas cover different spatial support. We therefore computed the monthly valid-area fraction as the cloud-free area divided by the total AOI area (44,851 ha), together with the number of Landsat scenes used for each monthly composite. Water areas were rescaled to the full AOI as raw water area divided by the valid-area fraction (assuming the unobserved part has the same water share as the observed part), and the seasonal, trend and climate analyses were repeated using only months with at least 70\% valid area, with 50\% and 80\% thresholds as sensitivity checks. All four classifiers were evaluated on the same monthly composites and masks; the climate sensitivity results for the coverage checks are given in Supplementary Table S2.} This operation implements the area integral \(A_{c}(t)\)(Eq. (3) in Section 2.1.1), yielding a 12-year time series of water area for each classifier \(c\). The procedure is repeated at both annual and monthly resolutions to support multi-scale trend analysis (Supplementary Figure S1). \textcolor{blue}{In the main analysis, annual water area is the mean of the available monthly water areas for each year. To test sensitivity to this choice, annual median composites were also classified with the same trained models (Supplementary Table S7). The 70\% scene cloud-cover threshold was selected as a practical balance between retaining enough scenes and excluding heavily clouded scenes; thresholds from 50\% to 90\% were tested as sensitivity checks (Supplementary Table S8).}
+\textcolor{blue}{Reference points were generated from a cloud-free Sentinel-2 median composite (1 January 2021--31 December 2023; scenes with cloud cover below 20\%; SCL classes 4--7 retained). We computed MNDWI as (B3 $-$ B11)/(B3 $+$ B11) and used stratified random sampling at 10 m (seed 123) to draw 250 water candidates (MNDWI $>$ 0.0) and 250 non-water candidates (MNDWI $< -0.1$). After plotting, spatially overcrowded candidates were removed and the remaining points were checked visually. Local knowledge of Ahmedabad\textquotesingle s water bodies was also used to confirm permanent water locations; in particular, the Sabarmati Riverfront (built from 2005 and opened in phases from August 2012) holds water throughout the year even when the river itself is dry, supporting the water label there across the study period. The final balanced set contains 150 water and 150 non-water points (300 of the 500 candidates).} Each sample is assigned to one of two mutually exclusive classes: water (\(y = 1\)) or non-water (\(y = 0\)). The dataset is partitioned into 80 \% training and 20 \% testing via stratified random sampling to preserve class prevalence. \textcolor{blue}{The split was performed at the reference-point level using a common fixed seed (42), yielding 240 training points (120 water and 120 non-water) and 60 test points (30 water and 30 non-water); all four classifiers were trained and evaluated on these identical sets. Each reference point was sampled from the 135 monthly median composites, giving 28,376 training and 7,074 test point-month observations after cloud masking. The random forest internal seed was also fixed to 42. Performance is reported through confusion matrices, overall accuracy (OA), Kappa, producer accuracy (PA; recall), user accuracy (UA; precision) and F1 score; main-text Table 1 reports confusion-matrix counts (TP, FN, FP, TN), OA, Kappa and water-class PA, UA and F1, whereas full metrics for both classes are given in Supplementary Table S1. For the point-month OA, the 95\% confidence interval was obtained by repeatedly selecting the 60 withheld points at random, allowing points to be selected more than once (2,000 times); the point-level majority-vote OA uses the standard 95\% confidence interval for a percentage based on 60 points.} \textcolor{blue}{No distance buffer was applied to the random split because the split was made at the reference-point level. To test whether accuracy depended on training and test points being close together, we also ran a geographically withheld test. The 300 reference points were grouped into five contiguous geographic blocks by k-means clustering of their coordinates (seed 42; 34--94 points per block). Each block was withheld in turn, the four classifiers were refitted on the monthly observations of the remaining points using the same settings, and the withheld block was predicted. The predictions were pooled so that every point and all 35,450 point-month observations were tested exactly once. We repeated the test with 4, 6, 8 and 10 blocks, and with 0.5 km and 1 km buffers that removed training points close to the withheld block (Supplementary Table S9 and Figure S6).} The four classifiers---MD, NB, CART, and RF---are trained on the eight-dimensional feature vector z comprising spectral bands B2--B7 together with NDWI and MNDWI, instantiating the distinct $\varphi$-space mappings described in Section 2.1.1. Their zero-level sets partition the eight-dimensional feature space; the boundaries induced in the (NDWI, MNDWI) plane (Figure 3) summarize the geometry governing index-based disagreement, while the areal estimates integrate decisions over the full feature space (Eq. 3). For each time step \(t\), the binary classification output \({\hat{y}}_{c}\left( \mathbf{x},t \right)\) is multiplied by the per-pixel area obtained from Google Earth Engine's \texttt{ee.Image.pixelArea()} function and spatially aggregated over the Ahmedabad AOI. \textcolor{blue}{Cloud-masked pixels are excluded from the sum rather than counted as water or non-water; because the observed (cloud-free) share of the AOI varies between months, raw monthly water areas cover different spatial support. We therefore computed the monthly valid-area fraction as the cloud-free area divided by the total AOI area (44,851 ha), together with the number of Landsat scenes used for each monthly composite. Water areas were rescaled to the full AOI as raw water area divided by the valid-area fraction (assuming the unobserved part has the same water share as the observed part), and the seasonal, trend and climate analyses were repeated using only months with at least 70\% valid area, with 50\% and 80\% thresholds as sensitivity checks. All four classifiers were evaluated on the same monthly composites and masks; the climate sensitivity results for the coverage checks are given in Supplementary Table S2.} This operation implements the area integral \(A_{c}(t)\)(Eq. (3) in Section 2.1.1), yielding a 12-year time series of water area for each classifier \(c\). The procedure is repeated at both annual and monthly resolutions to support multi-scale trend analysis (Figure S1). \textcolor{blue}{In the main analysis, annual water area is the mean of the available monthly water areas for each year. To test sensitivity to this choice, annual median composites were also classified with the same trained models (Supplementary Table S7). The 70\% scene cloud-cover threshold was selected as a practical balance between retaining enough scenes and excluding heavily clouded scenes; thresholds from 50\% to 90\% were tested as sensitivity checks (Supplementary Table S8).}
 
 \textcolor{blue}{All classifiers were implemented in the Google Earth Engine JavaScript API: \texttt{ee.Classifier.smileCart} (minLeafPopulation = 15), \texttt{ee.Classifier.minimumDistance} (cosine metric, kNearest = 1) and \texttt{ee.Classifier.smileRandomForest} (numberOfTrees = 100, minLeafPopulation = 15, seed = 42). Na\"{\i}ve Bayes was implemented as a Gaussian Naive Bayes model on the signed continuous features using per-class means, variances and class priors estimated from the training samples; its log-likelihood was applied to each monthly composite in Google Earth Engine. The common point-level split used seed 42. No additional feature scaling was applied: the eight inputs (B2--B7, NDWI, MNDWI) were used as supplied by Google Earth Engine. Figures and statistical analyses were produced in R version 4.4.1. XGBoost is no longer used.}
 
@@ -164,7 +169,7 @@ Conventional validation begins with the withheld 20\% test set, computing Overal
 
 \subsection{Algorithmic Divergence in Water Area Estimation}\label{algorithmic-divergence-in-water-area-estimation}
 
-We classified the Landsat reflectance record (2013--2024) into water/non-water using four classifiers, generating four water-area time series. The analysis is performed on monthly and yearly scales. Jan--Mar 2013 are unavailable because they mark the start of the Landsat-8 data record. Including cloud-cover gaps, 9 months are missing in total, leaving 135 of 144 months (12 years) of usable data. \textcolor{blue}{The nine missing months are January--March 2013 (before Landsat-8 data were available), July 2013, July--August 2016, July--August 2018 and July 2023 (months with no Landsat-8 scenes passing the 70\% cloud-cover filter); all analyses use the remaining 135 months.} \textcolor{blue}{Restricting the record to Landsat-8 ensures sensor homogeneity}; Landsat-9 (from Feb 2022) was excluded for the same reason. A total of 300 reference samples were used for the classification assessment, comprising an equal representation of 150 water and 150 non-water samples. This balanced class composition provided a consistent basis for evaluating the ability of the machine-learning algorithms to distinguish water bodies from surrounding non-water areas. \textcolor{blue}{All four classifiers were trained and evaluated on the same point-level stratified split (seed 42; 240 training points and 60 test points; 120/120 and 30/30 water/non-water points, respectively). Across the 135 monthly composites, the test set comprised 7,074 point-month observations (3,454 actual water and 3,620 actual non-water). The classification results for CART, Minimum Distance (MD), Na\"{\i}ve Bayes (NB), and Random Forest (RF) are summarized in Table 1. Overall accuracy ranged from 92.68\% (NB) to 94.33\% (RF), with Kappa coefficients between 0.853 and 0.887; RF (OA = 94.33\%, Kappa = 0.886) and MD (94.18\%, Kappa = 0.883) performed similarly with overlapping confidence intervals, whereas CART (92.93\%, Kappa = 0.859) and NB (92.68\%, Kappa = 0.853) had lower accuracy. Water-class user accuracy ranged from 93.34\% (CART) to 96.54\% (MD), and water-class F1 scores from 92.24\% (NB) to 94.07\% (RF). At the point level ($n=60$ withheld points; majority vote across monthly observations), confusion matrices were CART [[28, 2], [1, 29]], MD [[29, 1], [0, 30]], NB [[28, 2], [1, 29]] and RF [[29, 1], [1, 29]], giving overall accuracies of 95.00\% (95\% confidence interval 86.30--98.29), 98.33\% (91.14--99.71), 95.00\% (86.30--98.29) and 96.67\% (88.64--99.08), respectively. Each withheld point contributed between 110 and 123 usable monthly observations, so the 60 withheld points together give 7,074 point-month test observations; these are repeated monthly measurements of the same points rather than 7,074 separate points. Panel B of Table 1 therefore also summarises each withheld point by a majority vote across its monthly classifications (water if at least half of its monthly predictions are water), giving one result per withheld point ($n=60$; 30 water, 30 non-water). At this point level, CART and NB give identical results because they disagree on 322 of the 7,074 monthly predictions (52 points), which is too few to change the majority label of any withheld point.} \textcolor{blue}{In the geographically withheld test, five contiguous blocks of 34--94 reference points were withheld in turn and the four classifiers were refitted on the remaining points; pooling the five runs tested all 300 points (35,450 point-month observations). Overall accuracy was 94.16\% (CART), 93.98\% (MD), 93.49\% (NB) and 95.02\% (RF), with Kappa between 0.870 and 0.900. Point-level majority-vote accuracy was 97.67\% for CART, NB and RF and 96.00\% for MD. These values are close to those from the random split, and accuracy changed by less than 0.7 percentage points when 4--10 blocks or a 0.5--1 km exclusion buffer were used (Supplementary Table S9; Supplementary Figure S6).} Despite the relatively small differences in conventional accuracy metrics, the observed differences in classification errors provide a basis for examining whether the choice of classifier can influence subsequent spatial and hydrological interpretation.
+We classified the Landsat reflectance record (2013--2024) into water/non-water using four classifiers, generating four water-area time series. The analysis is performed on monthly and yearly scales. Jan--Mar 2013 are unavailable because they mark the start of the Landsat-8 data record. Including cloud-cover gaps, 9 months are missing in total, leaving 135 of 144 months (12 years) of usable data. \textcolor{blue}{The nine missing months are January--March 2013 (before Landsat-8 data were available), July 2013, July--August 2016, July--August 2018 and July 2023 (months with no Landsat-8 scenes passing the 70\% cloud-cover filter); all analyses use the remaining 135 months.} \textcolor{blue}{Restricting the record to Landsat-8 ensures sensor homogeneity}; Landsat-9 (from Feb 2022) was excluded for the same reason. A total of 300 reference samples were used for the classification assessment, comprising an equal representation of 150 water and 150 non-water samples. This balanced class composition provided a consistent basis for evaluating the ability of the machine-learning algorithms to distinguish water bodies from surrounding non-water areas. \textcolor{blue}{All four classifiers were trained and evaluated on the same point-level stratified split (seed 42; 240 training points and 60 test points; 120/120 and 30/30 water/non-water points, respectively). Across the 135 monthly composites, the test set comprised 7,074 point-month observations (3,454 actual water and 3,620 actual non-water). The classification results for CART, Minimum Distance (MD), Na\"{\i}ve Bayes (NB), and Random Forest (RF) are summarized in Table 1. Overall accuracy ranged from 92.68\% (NB) to 94.33\% (RF), with Kappa coefficients between 0.853 and 0.886; RF (OA = 94.33\%, Kappa = 0.886) and MD (94.18\%, Kappa = 0.883) performed similarly with overlapping confidence intervals, whereas CART (92.93\%, Kappa = 0.859) and NB (92.68\%, Kappa = 0.853) had lower accuracy. Water-class user accuracy ranged from 93.34\% (CART) to 96.54\% (MD), and water-class F1 scores from 92.24\% (NB) to 94.07\% (RF). At the point level ($n=60$ withheld points; majority vote across monthly observations), confusion matrices were CART [[28, 2], [1, 29]], MD [[29, 1], [0, 30]], NB [[28, 2], [1, 29]] and RF [[29, 1], [1, 29]], giving overall accuracies of 95.00\% (95\% confidence interval 86.30--98.29), 98.33\% (91.14--99.71), 95.00\% (86.30--98.29) and 96.67\% (88.64--99.08), respectively. Each withheld point contributed between 110 and 123 usable monthly observations, so the 60 withheld points together give 7,074 point-month test observations; these are repeated monthly measurements of the same points rather than 7,074 separate points. Panel B of Table 1 therefore also summarises each withheld point by a majority vote across its monthly classifications (water if at least half of its monthly predictions are water), giving one result per withheld point ($n=60$; 30 water, 30 non-water). At this point level, CART and NB give identical results because they disagree on 322 of the 7,074 monthly predictions (52 points), which is too few to change the majority label of any withheld point.} \textcolor{blue}{In the geographically withheld test, five contiguous blocks of 34--94 reference points were withheld in turn and the four classifiers were refitted on the remaining points; pooling the five runs tested all 300 points (35,450 point-month observations). Overall accuracy was 94.16\% (CART), 93.98\% (MD), 93.49\% (NB) and 95.02\% (RF), with Kappa between 0.870 and 0.900. Point-level majority-vote accuracy was 97.67\% for CART, NB and RF and 96.00\% for MD. These values are close to those from the random split, and accuracy changed by less than 0.7 percentage points when 4--10 blocks or a 0.5--1 km exclusion buffer were used (Supplementary Table S9; Figure S6).} Despite the relatively small differences in conventional accuracy metrics, the observed differences in classification errors provide a basis for examining whether the choice of classifier can influence subsequent spatial and hydrological interpretation.
 
 \begin{table}[!htbp]
 \centering
@@ -172,9 +177,9 @@ We classified the Landsat reflectance record (2013--2024) into water/non-water u
 {\color{blue}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lccccccccc@{}}
+\begin{tabular}{@{}l d{-1} d{-1} d{-1} d{-1} d{-1} d{-1} d{-1} d{-1} d{-1}@{}}
 \toprule
-\textbf{Algorithm} & \textbf{TP} & \textbf{FN} & \textbf{FP} & \textbf{TN} & \shortstack{\textbf{OA}\\\textbf{(\%)}} & \textbf{Kappa} & \shortstack{\textbf{PA water}\\\textbf{(\%)}} & \shortstack{\textbf{UA water}\\\textbf{(\%)}} & \shortstack{\textbf{F1 water}\\\textbf{(\%)}} \\
+\textbf{Algorithm} & \multicolumn{1}{c}{\textbf{TP}} & \multicolumn{1}{c}{\textbf{FN}} & \multicolumn{1}{c}{\textbf{FP}} & \multicolumn{1}{c}{\textbf{TN}} & \multicolumn{1}{c}{\shortstack{\textbf{OA}\\\textbf{(\%)}}} & \multicolumn{1}{c}{\textbf{Kappa}} & \multicolumn{1}{c}{\shortstack{\textbf{PA water}\\\textbf{(\%)}}} & \multicolumn{1}{c}{\shortstack{\textbf{UA water}\\\textbf{(\%)}}} & \multicolumn{1}{c}{\shortstack{\textbf{F1 water}\\\textbf{(\%)}}} \\
 \midrule
 \multicolumn{10}{@{}l}{\textit{Panel A: point-month test observations ($n=7{,}074$; 60 withheld points)}} \\
 CART & 3181 & 273 & 227 & 3393 & 92.93 & 0.859 & 92.10 & 93.34 & 92.71 \\
@@ -191,9 +196,9 @@ RF & 29 & 1 & 1 & 29 & 96.67 & 0.933 & 96.67 & 96.67 & 96.67 \\
 \end{tabular}}
 \end{table}
 
-\textcolor{blue}{To quantify pairwise agreement in estimated water area and expose magnitude-dependent bias, Bland--Altman statistics were calculated for all six classifier pairs (Supplementary Figure S2; Supplementary Table S6). For each pair, the mean bias, its 95\% confidence interval, 95\% limits of agreement (mean bias \(\pm\) 1.96 standard deviations of the differences), percentage bias and the relation between difference and pair mean were computed. CART exceeded MD by 874.2 ha (95\% CI 745.4--1003.1; limits of agreement \(-\)609.6 to 2358.1; 44.1\% of the pair mean) and RF by 803.6 ha (735.1--872.1; 14.7 to 1592.5; 39.8\%), and CART exceeded NB by 247.7 ha (30.0--465.3; \(-\)2258.2 to 2754.0; 10.8\%). MD was 626.5 ha lower than NB (\(-\)775.0 to \(-\)478.0; \(-\)2336.9 to 1084.0; \(-\)33.7\%) and 70.6 ha lower than RF (\(-\)175.8 to 34.6; \(-\)1281.6 to 1140.4; \(-\)4.5\%); NB was 555.9 ha higher than RF (359.0--753.2; \(-\)1715.4 to 2827.0; 29.3\%). Differences changed with water-area magnitude: correlation between difference and pair mean was 0.49 (CART--MD), \(-\)0.11 (CART--NB, p = 0.202), 0.27 (CART--RF), \(-\)0.58 (MD--NB), \(-\)0.42 (MD--RF) and 0.22 (NB--RF, p = 0.010).}
+\textcolor{blue}{To quantify pairwise agreement in estimated water area and expose magnitude-dependent bias, Bland--Altman statistics were calculated for all six classifier pairs (Figure S2; Supplementary Table S6). For each pair, the mean bias, its 95\% confidence interval, 95\% limits of agreement (mean bias \(\pm\) 1.96 standard deviations of the differences), percentage bias and the relation between difference and pair mean were computed. CART exceeded MD by 874.2 ha (95\% CI 745.4--1003.1; limits of agreement \(-\)609.6 to 2358.1; 44.1\% of the pair mean) and RF by 803.6 ha (735.1--872.1; 14.7 to 1592.5; 39.8\%), and CART exceeded NB by 247.7 ha (30.0--465.3; \(-\)2258.2 to 2753.6; 10.8\%). MD was 626.5 ha lower than NB (\(-\)775.1 to \(-\)478.0; \(-\)2336.9 to 1083.8; \(-\)33.7\%) and 70.6 ha lower than RF (\(-\)175.8 to 34.6; \(-\)1281.6 to 1140.4; \(-\)4.5\%); NB was 555.9 ha higher than RF (358.7--753.2; \(-\)1715.4 to 2827.3; 29.3\%). Differences changed with water-area magnitude: correlation between difference and pair mean was 0.49 (CART--MD), \(-\)0.11 (CART--NB, p = 0.202), 0.27 (CART--RF), \(-\)0.58 (MD--NB), \(-\)0.42 (MD--RF) and 0.22 (NB--RF, p = 0.010).}
 
-The annual water area trend is presented in Figure 2. Yearly data from 2013--2024 show a \textcolor{blue}{clear} increase in water area across the study period. The estimates from the four classifiers do not completely overlap, although they exhibit broadly similar temporal patterns. A summary of the monthly time-series data generated from each algorithm, along with precipitation and temperature, is presented seasonally in Table 2. \textcolor{blue}{The mean water area was lowest during summer (847--1,711 ha), increased during monsoon (1,060--2,271 ha), and was highest during winter (2,551--3,855 ha).} Despite the substantially higher precipitation during the monsoon season (mean: 211.15 mm/month), the mapped water area remained lower than winter, when mean precipitation was only 1.66 mm/month. This seasonal difference may partly reflect reduced satellite-observed water extent during cloudy monsoon conditions. \textcolor{blue}{Cloud masking reduced the observed area most strongly in the monsoon: the mean valid-area fraction was 0.97 in summer, 0.70 in monsoon and 1.00 in winter, and the number of scenes per month averaged 3.5, 2.3 and 3.6, respectively (Table 2). Seventeen months had less than 50\% valid area (15 of them in monsoon) and 21 had less than 80\% (19 in monsoon); the monthly valid fraction was negatively correlated with precipitation (r = -0.67). Excluding months with less than 70\% valid area (115 months retained) raised mean monsoon water area to 1,314--2,742 ha and left winter highest (2,551--3,855 ha). Scaling water area to full AOI coverage raised mean monsoon area further to 1,589--4,156 ha, exceeding winter for CART and RF but remaining below winter for MD and NB. The winter peak is therefore partly real, consistent with post-monsoon storage, whereas the raw monsoon deficit is partly a cloud-masking effect. Among the classifiers, CART produced the highest mean water area in summer and monsoon, NB produced the highest in winter, and RF was lowest in summer and winter (MD was lowest in monsoon).} Temperature also showed a clear seasonal decline from summer (30.96\textdegree{}C) to monsoon (27.89\textdegree{}C) and winter (22.13\textdegree{}C).
+The annual water area trend is presented in Figure 2. Yearly data from 2013--2024 show a \textcolor{blue}{clear} increase in water area across the study period. The estimates from the four classifiers do not completely overlap, although they exhibit broadly similar temporal patterns. A summary of the monthly time-series data generated from each algorithm, along with precipitation and temperature, is presented seasonally in Table 2. \textcolor{blue}{The mean water area was lowest during summer (847--1,711 ha), increased during monsoon (1,060--2,271 ha), and was highest during winter (2,551--3,855 ha).} Despite the substantially higher precipitation during the monsoon season (mean: 211.15 mm/month), the mapped water area remained lower than winter, when mean precipitation was only 1.66 mm/month. This seasonal difference may partly reflect reduced satellite-observed water extent during cloudy monsoon conditions. \textcolor{blue}{Cloud masking reduced the observed area most strongly in the monsoon: the mean valid-area fraction was 0.97 in summer, 0.70 in monsoon and 0.99 in winter, and the number of scenes per month averaged 3.5, 2.3 and 3.6, respectively (Table 2). Seventeen months had less than 50\% valid area (15 of them in monsoon) and 21 had less than 80\% (19 in monsoon); the monthly valid fraction was negatively correlated with precipitation (r = -0.67). Excluding months with less than 70\% valid area (115 months retained) raised mean monsoon water area to 1,314--2,742 ha and left winter highest (2,551--3,855 ha). Scaling water area to full AOI coverage raised mean monsoon area further to 1,589--4,156 ha, exceeding winter for CART and RF but remaining below winter for MD and NB. The winter peak is therefore partly real, consistent with post-monsoon storage, whereas the raw monsoon deficit is partly a cloud-masking effect. Among the classifiers, CART produced the highest mean water area in summer and monsoon, NB produced the highest in winter, and RF was lowest in summer and winter (MD was lowest in monsoon).} Temperature also showed a clear seasonal decline from summer (30.96\textdegree{}C) to monsoon (27.89\textdegree{}C) and winter (22.13\textdegree{}C).
 
 \begin{figure}[!htbp]
 \centering
@@ -203,25 +208,25 @@ The annual water area trend is presented in Figure 2. Yearly data from 2013--202
 
 \begin{table}[!htbp]
 \centering
-\caption{Summary of the data extracted with Classifier and Seasons. \textcolor{blue}{The valid-area fraction and scene-count rows describe the cloud-free coverage of the monthly composites.}}\label{tab:2}
+\caption{Summary of the data extracted with Classifier and Seasons. \textcolor{blue}{The valid-area fraction and scene-count rows describe the cloud-free coverage of the 135 monthly composites, and the water-area rows use the same 135 months; the precipitation and temperature rows are summarised over the full 144-month climate record, including the nine months without a Landsat-8 composite.}}\label{tab:2}
 \footnotesize
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{}lccccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l d{2} d{2} d{3} d{2} d{3} d{3} d{2} d{2} d{3}@{}}
 \toprule
  & \multicolumn{3}{c}{Summer (Mar-Jun)} & \multicolumn{3}{c}{Monsoon (July-Oct)} & \multicolumn{3}{c}{Winter (Nov-Feb)} \\
 \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
- & Mean & Min & Max & Mean & Min & Max & Mean & Min & Max \\
+ & \multicolumn{1}{c}{Mean} & \multicolumn{1}{c}{Min} & \multicolumn{1}{c}{Max} & \multicolumn{1}{c}{Mean} & \multicolumn{1}{c}{Min} & \multicolumn{1}{c}{Max} & \multicolumn{1}{c}{Mean} & \multicolumn{1}{c}{Min} & \multicolumn{1}{c}{Max} \\
 \midrule
-\textcolor{blue}{WA CART (ha)} & \textcolor{blue}{1711.32} & \textcolor{blue}{99} & \textcolor{blue}{3192} & \textcolor{blue}{2271.24} & \textcolor{blue}{8} & \textcolor{blue}{6209} & \textcolor{blue}{3280.65} & \textcolor{blue}{1784} & \textcolor{blue}{9083} \\
-\textcolor{blue}{WA MD (ha)} & \textcolor{blue}{942.87} & \textcolor{blue}{52} & \textcolor{blue}{1721} & \textcolor{blue}{1059.55} & \textcolor{blue}{0} & \textcolor{blue}{3423} & \textcolor{blue}{2606.48} & \textcolor{blue}{1439} & \textcolor{blue}{6155} \\
-\textcolor{blue}{WA NB (ha)} & \textcolor{blue}{954.64} & \textcolor{blue}{63} & \textcolor{blue}{2027} & \textcolor{blue}{1692.69} & \textcolor{blue}{0} & \textcolor{blue}{3742} & \textcolor{blue}{3855.13} & \textcolor{blue}{2010} & \textcolor{blue}{6290} \\
-\textcolor{blue}{WA RF (ha)} & \textcolor{blue}{847.11} & \textcolor{blue}{59} & \textcolor{blue}{1339} & \textcolor{blue}{1454.10} & \textcolor{blue}{5} & \textcolor{blue}{4314} & \textcolor{blue}{2551.26} & \textcolor{blue}{1177} & \textcolor{blue}{9069} \\
+\textcolor{blue}{WA CART (ha)} & \mathcolor{blue}{1711.32} & \mathcolor{blue}{99} & \mathcolor{blue}{3192} & \mathcolor{blue}{2271.24} & \mathcolor{blue}{8} & \mathcolor{blue}{6209} & \mathcolor{blue}{3280.65} & \mathcolor{blue}{1784} & \mathcolor{blue}{9083} \\
+\textcolor{blue}{WA MD (ha)} & \mathcolor{blue}{942.87} & \mathcolor{blue}{52} & \mathcolor{blue}{1721} & \mathcolor{blue}{1059.55} & \mathcolor{blue}{0} & \mathcolor{blue}{3423} & \mathcolor{blue}{2606.48} & \mathcolor{blue}{1439} & \mathcolor{blue}{6155} \\
+\textcolor{blue}{WA NB (ha)} & \mathcolor{blue}{954.64} & \mathcolor{blue}{63} & \mathcolor{blue}{2027} & \mathcolor{blue}{1692.69} & \mathcolor{blue}{0} & \mathcolor{blue}{3742} & \mathcolor{blue}{3855.13} & \mathcolor{blue}{2010} & \mathcolor{blue}{6290} \\
+\textcolor{blue}{WA RF (ha)} & \mathcolor{blue}{847.11} & \mathcolor{blue}{59} & \mathcolor{blue}{1339} & \mathcolor{blue}{1454.10} & \mathcolor{blue}{5} & \mathcolor{blue}{4314} & \mathcolor{blue}{2551.26} & \mathcolor{blue}{1177} & \mathcolor{blue}{9069} \\
 Precipitation (mm/mon) & 23.30 & 0 & 136.324 & 211.15 & 0 & 677.166 & 1.66 & 0 & 19.287 \\
 Temperature (C) & 30.96 & 25.52 & 34.60 & 27.89 & 25.99 & 30.14 & 22.13 & 18.66 & 26.58 \\
-\textcolor{blue}{Valid-area fraction} & \textcolor{blue}{0.97} & \textcolor{blue}{0.15} & \textcolor{blue}{1.00} & \textcolor{blue}{0.70} & \textcolor{blue}{0.004} & \textcolor{blue}{1.00} & \textcolor{blue}{0.99} & \textcolor{blue}{0.96} & \textcolor{blue}{1.00} \\
-\textcolor{blue}{Scenes per month} & \textcolor{blue}{3.5} & \textcolor{blue}{2} & \textcolor{blue}{4} & \textcolor{blue}{2.3} & \textcolor{blue}{1} & \textcolor{blue}{4} & \textcolor{blue}{3.6} & \textcolor{blue}{2} & \textcolor{blue}{4} \\
+\textcolor{blue}{Valid-area fraction} & \mathcolor{blue}{0.97} & \mathcolor{blue}{0.15} & \mathcolor{blue}{1.00} & \mathcolor{blue}{0.70} & \mathcolor{blue}{0.004} & \mathcolor{blue}{1.00} & \mathcolor{blue}{0.99} & \mathcolor{blue}{0.96} & \mathcolor{blue}{1.00} \\
+\textcolor{blue}{Scenes per month} & \mathcolor{blue}{3.5} & \mathcolor{blue}{2} & \mathcolor{blue}{4} & \mathcolor{blue}{2.3} & \mathcolor{blue}{1} & \mathcolor{blue}{4} & \mathcolor{blue}{3.6} & \mathcolor{blue}{2} & \mathcolor{blue}{4} \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table}
 
 \textcolor{blue}{To test whether the apparent increases are statistically significant rather than artifacts of inter-annual variability, the Mann--Kendall test \citep{mann1945nonparametric} was applied to each classifier\textquotesingle s annual and monthly water-area series (Table 3). All four classifiers showed significant increasing annual trends; conventional monthly trends were significant for CART, MD and RF, whereas NB had a positive but non-significant monthly trend (p = 0.171). Excluding months with less than 70\% valid area or scaling water area to full AOI coverage did not change the annual conclusions: annual trends remained significant for all classifiers (p $\le$ 0.034), while the monthly trend for NB became significant only under coverage scaling (p = 0.037). Detailed Sen slopes, seasonal and prewhitened results, and direct pairwise comparison tests are given in Supplementary Tables S3--S4.}
@@ -230,12 +235,12 @@ Temperature (C) & 30.96 & 25.52 & 34.60 & 27.89 & 25.99 & 30.14 & 22.13 & 18.66 
 \centering
 \caption{Mann-Kendall test statistics for annual and monthly water area estimates derived from four classifiers. ($^{*}p < 0.05$; $^{**}p < 0.01$; ns = not significant). Positive tau and z-score values indicate an upward trend across the study period.}\label{tab:3}
 {\color{blue}
-\begin{tabular}{@{}llcccccc@{}}
+\begin{tabular}{@{}ll d{-1} d{-1} d{-1} d{-1} c@{}}
 \toprule
-Algorithm & Time Scale & N & tau & z-score & p-value & Trend \\
+Algorithm & Time Scale & \multicolumn{1}{c}{N} & \multicolumn{1}{c}{tau} & \multicolumn{1}{c}{z-score} & \multicolumn{1}{c}{p-value} & Trend \\
 \midrule
-\multirow{2}{*}{CART} & Annual & 12 & 0.848 & 3.772 & 0.0002 & Increasing$^{**}$ \\
- & Monthly & 135 & 0.290 & 4.988 & $<$ 0.0001 & Increasing$^{**}$ \\
+\multirow{2}{*}{CART} & Annual & 12 & 0.848 & 3.771 & 0.0002 & Increasing$^{**}$ \\
+ & Monthly & 135 & 0.290 & 4.988 & \mathord{<}0.0001 & Increasing$^{**}$ \\
 \multirow{2}{*}{MD} & Annual & 12 & 0.758 & 3.360 & 0.0008 & Increasing$^{**}$ \\
  & Monthly & 135 & 0.150 & 2.572 & 0.0101 & Increasing$^{*}$ \\
 \multirow{2}{*}{NB} & Annual & 12 & 0.485 & 2.126 & 0.0335 & Increasing$^{*}$ \\
@@ -289,31 +294,31 @@ The classifier-specific GAMs for the coverage-scaled series are summarized in Ta
 \small
 \setlength{\tabcolsep}{4pt}
 {\color{blue}
-\begin{tabular}{@{}lccccccccc@{}}
+\begin{tabular}{@{}l d{-1} d{-1} d{-1} d{-1} d{-1} d{-1} d{-1} d{-1} d{-1}@{}}
 \toprule
 Classifier & \multicolumn{3}{c}{Precipitation} & \multicolumn{3}{c}{Temperature} & \multicolumn{3}{c}{Temporal Trend} \\
 \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
- & EDF & F & p-val & EDF & F & p-val & EDF & F & p-val \\
+ & \multicolumn{1}{c}{EDF} & \multicolumn{1}{c}{F} & \multicolumn{1}{c}{p-val} & \multicolumn{1}{c}{EDF} & \multicolumn{1}{c}{F} & \multicolumn{1}{c}{p-val} & \multicolumn{1}{c}{EDF} & \multicolumn{1}{c}{F} & \multicolumn{1}{c}{p-val} \\
 \midrule
-CART & 1.00 & 67.59 & $<$ 0.001 & 1.00 & 19.85 & $<$ 0.001 & 1.69 & 12.08 & $<$ 0.001 \\
-MD & 2.42 & 10.26 & $<$ 0.001 & 2.93 & 48.29 & $<$ 0.001 & 1.00 & 22.84 & $<$ 0.001 \\
-NB & 7.87 & 10.40 & $<$ 0.001 & 1.00 & 61.06 & $<$ 0.001 & 1.53 & 1.73 & 0.137 \\
-RF & 7.37 & 10.77 & $<$ 0.001 & 1.00 & 21.51 & $<$ 0.001 & 1.89 & 4.92 & 0.008 \\
+CART & 1.00 & 67.59 & \mathord{<}0.001 & 1.00 & 19.85 & \mathord{<}0.001 & 1.69 & 12.08 & \mathord{<}0.001 \\
+MD & 2.42 & 10.26 & \mathord{<}0.001 & 2.93 & 48.29 & \mathord{<}0.001 & 1.00 & 22.84 & \mathord{<}0.001 \\
+NB & 7.87 & 10.40 & \mathord{<}0.001 & 1.00 & 61.06 & \mathord{<}0.001 & 1.53 & 1.73 & 0.137 \\
+RF & 7.37 & 10.77 & \mathord{<}0.001 & 1.00 & 21.51 & \mathord{<}0.001 & 1.89 & 4.92 & 0.008 \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
-These statistical signatures visually confirm distinct climate sensitivities across the classifiers, particularly regarding temperature in Supplementary Figure S3, which displays the fitted GAM smooth functions for the coverage-scaled series. \textcolor{blue}{All algorithms exhibit a strong negative temperature response. In the coverage-scaled fits, MD displays a concave, non-linear temperature curve (EDF = 2.93) suggesting a steeper decline at higher temperatures, whereas CART, Gaussian NB and RF show close-to-linear negative temperature responses (EDF = 1.00); confidence bands widen at the highest observed temperatures.}
+These statistical signatures visually confirm distinct climate sensitivities across the classifiers, particularly regarding temperature in Figure S3, which displays the fitted GAM smooth functions for the coverage-scaled series. \textcolor{blue}{All algorithms exhibit a strong negative temperature response. In the coverage-scaled fits, MD displays a concave, non-linear temperature curve (EDF = 2.93) suggesting a steeper decline at higher temperatures, whereas CART, Gaussian NB and RF show close-to-linear negative temperature responses (EDF = 1.00); confidence bands widen at the highest observed temperatures.}
 
 \textcolor{blue}{Precipitation smooths in the coverage-scaled series are positive and significant for all four classifiers, in contrast to the weak raw-series precipitation terms for CART, MD and RF (p = 0.230--0.541; Supplementary Table S2). CART shows an approximately linear positive precipitation response (EDF = 1.00), MD a saturating non-linear response (EDF = 2.42), and Gaussian NB and RF strongly non-linear rises (EDF = 7.87 and 7.37) with wide confidence bands at the highest observed rainfall; these high-rainfall peaks should be interpreted cautiously because few months occupy that range and coverage scaling amplifies months with low valid area.}
 
 The temporal trend panels show upward trajectories for all classifiers. \textcolor{blue}{CART and RF have moderately curved upward trends (EDF = 1.69 and 1.89), MD is effectively linear (EDF = 1.00), and Gaussian NB is weak and non-significant (EDF = 1.53, p = 0.137). The significant time terms for CART, MD and RF match the increasing Mann--Kendall trends in Table 3, whereas the non-significant Gaussian NB time smooth is consistent with its non-significant conventional monthly Mann--Kendall trend.}
 
-To further visualize these divergent climate--water relationships, Supplementary Figure S4 partitions the classified water area across the hydro-climatic domain. The phase-space diagrams reveal distinct algorithmic fingerprints in how shifting precipitation and temperature regimes affect water distribution. By plotting the largest absolute difference involving Random Forest (RF minus CART, MD, or NB) against the log-transformed precipitation and linear temperature axes, the figure reveals that algorithmic disagreement is not randomly distributed, but rather clustered in specific climatic regimes.
+To further visualize these divergent climate--water relationships, Figure S4 partitions the classified water area across the hydro-climatic domain. The phase-space diagrams reveal distinct algorithmic fingerprints in how shifting precipitation and temperature regimes affect water distribution. By plotting the largest absolute difference involving Random Forest (RF minus CART, MD, or NB) against the log-transformed precipitation and linear temperature axes, the figure reveals that algorithmic disagreement is not randomly distributed, but rather clustered in specific climatic regimes.
 
 The background contours show the observed climate space rather than water area or disagreement: the 135 months cluster into a cool, dry winter group near 0 mm precipitation and 19--24\(^\circ\)C and a warm, wet monsoon group at roughly 200--600 mm and 27--29\(^\circ\)C, while hot, dry conditions are sparsely sampled. \textcolor{blue}{Against this backdrop, the largest absolute RF differences were greatest in winter (median 1,799 ha; maximum 5,495 ha), lower in summer (median 781 ha) and monsoon (median 1,000 ha), and decreased with temperature (r = -0.56) but were only weakly related to precipitation (r = -0.21). RF--CART produced the largest absolute difference in 68 of 135 months (50\%), RF--NB in 53 (39\%) and RF--MD in 14 (10\%). RF--NB dominated the zero-rainfall months (32 of 46), RF--CART dominated low-to-moderate rainfall (30 of 53 months with 0--50 mm), and RF--MD appeared mainly at moderate-to-high rainfall (9 of its 14 months above 50 mm). This indicates that each classifier has a distinct climate-space vulnerability: RF differs most from NB in dry winter conditions, from CART across low-to-moderate rainfall, and from MD at high monsoon rainfall.} \textcolor{blue}{The color-coding indicates which algorithm RF disagrees with most under these conditions, formalizing the algorithmic fingerprints introduced in the GAM analysis.}
 
-Ultimately, these algorithmic fingerprints propagate into divergent hydrological conclusions. Because the theoretical metrics of Section 2.1.2 ($\Delta\beta^{\text{clim}}$ and $\rho^{\text{clim}}$)are defined on linear coefficients, we additionally regressed each classifier\textquotesingle s monthly water area on temperature and precipitation. Supplementary Figure S5 synthesizes how the disagreement documented in Sections 3.1--3.2 propagates into these hydrological metrics.
+Ultimately, these algorithmic fingerprints propagate into divergent hydrological conclusions. Because the theoretical metrics of Section 2.1.2 ($\Delta\beta^{\text{clim}}$ and $\rho^{\text{clim}}$)are defined on linear coefficients, we additionally regressed each classifier\textquotesingle s monthly water area on temperature and precipitation. Figure S5 synthesizes how the disagreement documented in Sections 3.1--3.2 propagates into these hydrological metrics.
 
 \textcolor{blue}{Panel (a) shows that inter-classifier areal disagreement \(\sigma_{\Delta A}(t)\) is not stationary noise: over the 135-month record the monthly SD across classifiers averaged 662 ha (median 607 ha) and was highest in winter (mean 941 ha), intermediate in the monsoon (mean 593 ha) and lowest in summer (mean 452 ha), with an extreme spike of 2,650 ha in January 2024. The seasonal pattern is therefore not confined to the monsoon; it follows the seasonal cycle of water-area magnitude and classifier spread and concentrates where boundary-to-area ratios are highest (Figure 4c). Panel (b) converts this spread into trend vulnerability: the overall \(V_{\text{trend}} = \sigma_s/\left|\bar{s}\right| = 0.481\) (mean annual Sen slope 96.2 ha yr\(^{-1}\); SD 46.3 ha yr\(^{-1}\)), below the unity threshold, so the central 12-year upward trend dominates classifier slope spread, consistent with the Mann--Kendall results (Table 3), where all four classifiers show significant increasing trends; individual classifier deviations from the mean slope ranged from 0.12 (RF) to 0.62 (CART) and all remained below unity.} Panels (c) and (d) expose the climatic dimension. \textcolor{blue}{In the raw series, linear regression gave negative temperature coefficients for all classifiers ($-154.7$ to $-291.4$ ha $^\circ$C$^{-1}$, p \textless{} 0.001). Raw precipitation coefficients were near zero or negative (CART $-0.02$, MD $-1.06$, NB $-1.99$, RF $-0.02$ ha per mm month$^{-1}$), and they became positive for all classifiers after excluding months with less than 70\% valid area ($+1.13$ to $+7.43$) or scaling water area to full AOI coverage ($+2.00$ to $+10.92$; Supplementary Table S2). Temperature coefficients remained negative in all coverage checks ($-154.7$ to $-324.3$ ha $^\circ$C$^{-1}$, p \textless{} 0.001). The robustness ratio reflected this contrast: precipitation $\rho^{\text{clim}} = 0.78$ (\textless{}1, classifier-dependent), whereas temperature $\rho^{\text{clim}} = 2.91$ (\textgreater{}1, robust). Thus the negative precipitation signal in the raw series is largely a cloud-masking artifact (Table 2), whereas the temperature association is robust across all checks.} Together, these results support the central hypothesis: algorithm selection is not a neutral technical detail but an epistemic choice that shapes the inferred hydro-climatic reality, most consequential for precipitation attribution and for trend magnitudes under CART and RF.
 
@@ -321,7 +326,7 @@ Ultimately, these algorithmic fingerprints propagate into divergent hydrological
 
 \subsection{Geometric Origins of Classifier Disagreement and Spatial Localization in Hydrological Transitions}\label{geometric-origins-of-classifier-disagreement-and-spatial-localization-in-hydrological-transitions}
 
-The decision boundary analysis (Figure 3) reveals that classifier disagreement is not stochastic noise but a direct mathematical consequence of projecting different algorithmic geometries onto the same spectral feature space. The axis-parallel staircase of CART, conic curve of Na\"{\i}ve Bayes (NB), linear boundary of Minimum Distance (MD), and \textcolor{blue}{piecewise-constant ensemble boundary} of Random Forest (RF) partition the eight-dimensional feature space in incompatible ways, and their induced boundaries intersect the NDWI--MNDWI plane (Figure 3) at different angles and locations. This geometric divergence is most severe in spectrally ambiguous zones---precisely the areas that dominate semi-arid urban hydrology: wetland fringes, turbid ponds, and shadow-affected transitions (Figure 4c-d). As formalized in Eq. (4), the areal discrepancy ($\Delta A$) scales with the boundary length where decisions diverge, implying that high perimeter-to-area ratio features disproportionately amplify classifier uncertainty. This explains why all four algorithms achieved \textcolor{blue}{92.7--94.3\% accuracy} (Table 1) yet generated systematically divergent water area time series (Supplementary Figure S2 and Figure 2): their disagreements are concentrated along hydrological ecotones rather than distributed randomly across the landscape.
+The decision boundary analysis (Figure 3) reveals that classifier disagreement is not stochastic noise but a direct mathematical consequence of projecting different algorithmic geometries onto the same spectral feature space. The axis-parallel staircase of CART, conic curve of Na\"{\i}ve Bayes (NB), linear boundary of Minimum Distance (MD), and \textcolor{blue}{piecewise-constant ensemble boundary} of Random Forest (RF) partition the eight-dimensional feature space in incompatible ways, and their induced boundaries intersect the NDWI--MNDWI plane (Figure 3) at different angles and locations. This geometric divergence is most severe in spectrally ambiguous zones---precisely the areas that dominate semi-arid urban hydrology: wetland fringes, turbid ponds, and shadow-affected transitions (Figure 4c-d). As formalized in Eq. (4), the areal discrepancy ($\Delta A$) scales with the boundary length where decisions diverge, implying that high perimeter-to-area ratio features disproportionately amplify classifier uncertainty. This explains why all four algorithms achieved \textcolor{blue}{92.7--94.3\% accuracy} (Table 1) yet generated systematically divergent water area time series (Figure S2 and Figure 2): their disagreements are concentrated along hydrological ecotones rather than distributed randomly across the landscape.
 
 This spatial structure has critical hydrological implications. In semi-arid cities like Ahmedabad, where water bodies are often small, ephemeral, and adjacent to urban structures \citep{mohammadImpactLandCover2019}, classifier choice can alter the inferred classifier consensus (Eqs. 7-8) and trend vulnerability (Eq. (6)). The classifier consensus score ($P(\mathbf{x},t)$) in Figure 4d vividly partitions the city into three zones: unanimous water (all four classifiers agree), dry consensus, and spectrally ambiguous (classifier-dependent). The ambiguous zone, which represents a substantial fraction of the total mapped area across seasons---consists of pixels where classification is arbitrary. This directly challenges the common practice of treating classifier outputs as ground truth, particularly in mixed pixel environments where Landsat\textquotesingle s 30m resolution blends water with adjacent impervious surfaces \citep{gainesImpactSpatialScale2026}.
 
@@ -335,7 +340,7 @@ This spatial structure has critical hydrological implications. In semi-arid citi
 
 \subsubsection{\texorpdfstring{\textcolor{blue}{Climate Sensitivity and Covariate Attribution}}{Climate Sensitivity and Covariate Attribution}}\label{climate-sensitivity-and-driver-attribution}
 
-\textcolor{blue}{The coverage-scaled GAMs (Table 4, Supplementary Figure S3) show negative temperature partial effects for all classifiers (F = 19.85--61.06, p \textless{} 0.001; EDF = 1.00--2.93) and significant precipitation terms for all classifiers (F = 10.26--67.59, p \textless{} 0.001; EDF = 1.00--7.87). For CART, the linear precipitation term was the largest (F = 67.59); for MD, Gaussian NB and RF, temperature had the larger F statistic. Precipitation effects in the raw series were weak and non-significant for CART, MD and RF (p = 0.230--0.541) but significant for Gaussian NB (p = 0.0011); after coverage correction all linear precipitation slopes became positive in the coverage-scaled data (Supplementary Table S2) and the GAM precipitation terms became significant. Together with the seasonal coverage results, this indicates that the apparent negative precipitation response in the raw series was largely a cloud-masking artifact rather than a classifier-specific climate signal. The strongly non-linear high-rainfall precipitation smooths for Gaussian NB and RF should be interpreted cautiously because few months occupy that range.} \textcolor{blue}{These are observational associations and cannot establish causality. Seasonal effects, antecedent rainfall, barrage and reservoir regulation, upstream inflows and urban water management are plausible alternative explanations that cannot be separated with the available data; the temperature signal is therefore interpreted as a robust statistical association rather than a demonstrated hydrological driver.}
+\textcolor{blue}{The coverage-scaled GAMs (Table 4, Figure S3) show negative temperature partial effects for all classifiers (F = 19.85--61.06, p \textless{} 0.001; EDF = 1.00--2.93) and significant precipitation terms for all classifiers (F = 10.26--67.59, p \textless{} 0.001; EDF = 1.00--7.87). For CART, the linear precipitation term was the largest (F = 67.59); for MD, Gaussian NB and RF, temperature had the larger F statistic. Precipitation effects in the raw series were weak and non-significant for CART, MD and RF (p = 0.230--0.541) but significant for Gaussian NB (p = 0.0011); after coverage correction all linear precipitation slopes became positive in the coverage-scaled data (Supplementary Table S2) and the GAM precipitation terms became significant. Together with the seasonal coverage results, this indicates that the apparent negative precipitation response in the raw series was largely a cloud-masking artifact rather than a classifier-specific climate signal. The strongly non-linear high-rainfall precipitation smooths for Gaussian NB and RF should be interpreted cautiously because few months occupy that range.} \textcolor{blue}{These are observational associations and cannot establish causality. Seasonal effects, antecedent rainfall, barrage and reservoir regulation, upstream inflows and urban water management are plausible alternative explanations that cannot be separated with the available data; the temperature signal is therefore interpreted as a robust statistical association rather than a demonstrated hydrological driver.}
 
 \subsubsection{Comparative Context with Existing Literature}\label{comparative-context-with-existing-literature}
 
@@ -362,6 +367,7 @@ To overcome these limitations and advance surface water mapping, future research
 We recommend future research prioritize three directions: (1) multi-algorithm uncertainty frameworks that standardize how classifier disagreement is reported in hydrological studies; (2) hybrid optical-radar approaches to overcome monsoon-season cloud limitations; and (3) \textcolor{blue}{incorporation of classifier disagreement and consensus uncertainty into predictive hydrological models}. By shifting from ``best classifier'' identification to classifier-robust inference, \textcolor{blue}{remote sensing-based water monitoring may support more cautious and transparent climate adaptation and water management in an uncertain future}.
 
 \section*{Supplementary Material}
+\section*{Tables S1--S9}
 \setcounter{table}{0}
 \renewcommand{\thetable}{S\arabic{table}}
 
@@ -371,232 +377,232 @@ We recommend future research prioritize three directions: (1) multi-algorithm un
 {\color{blue}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}llcccccccccccc@{}}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\textheight}{@{\extracolsep{\fill}}ll d{-1} d{-1} d{-1} d{-1} d{-1} c d{-1} d{-1} d{-1} d{-1} d{-1} d{-1} d{-1}@{}}
 \toprule
-\textbf{Panel} & \textbf{Algorithm} & \textbf{TP} & \textbf{FN} & \textbf{FP} & \textbf{TN} & \shortstack{\textbf{OA, \%}\\\textbf{(95\% CI)}} & \textbf{$\kappa$} & \shortstack{\textbf{PA$_\mathrm{w}$}\\\textbf{(\%)}} & \shortstack{\textbf{UA$_\mathrm{w}$}\\\textbf{(\%)}} & \shortstack{\textbf{F1$_\mathrm{w}$}\\\textbf{(\%)}} & \shortstack{\textbf{PA$_\mathrm{nw}$}\\\textbf{(\%)}} & \shortstack{\textbf{UA$_\mathrm{nw}$}\\\textbf{(\%)}} & \shortstack{\textbf{F1$_\mathrm{nw}$}\\\textbf{(\%)}} \\
+\textbf{Panel} & \textbf{Algorithm} & \multicolumn{1}{c}{\textbf{TP}} & \multicolumn{1}{c}{\textbf{FN}} & \multicolumn{1}{c}{\textbf{FP}} & \multicolumn{1}{c}{\textbf{TN}} & \multicolumn{1}{c}{\textbf{OA, \%}} & \multicolumn{1}{c}{\shortstack{\textbf{95\% CI}\\\textbf{(\%)}}} & \multicolumn{1}{c}{\textbf{$\kappa$}} & \multicolumn{1}{c}{\shortstack{\textbf{PA$_\mathrm{w}$}\\\textbf{(\%)}}} & \multicolumn{1}{c}{\shortstack{\textbf{UA$_\mathrm{w}$}\\\textbf{(\%)}}} & \multicolumn{1}{c}{\shortstack{\textbf{F1$_\mathrm{w}$}\\\textbf{(\%)}}} & \multicolumn{1}{c}{\shortstack{\textbf{PA$_\mathrm{nw}$}\\\textbf{(\%)}}} & \multicolumn{1}{c}{\shortstack{\textbf{UA$_\mathrm{nw}$}\\\textbf{(\%)}}} & \multicolumn{1}{c}{\shortstack{\textbf{F1$_\mathrm{nw}$}\\\textbf{(\%)}}} \\
 \midrule
-\multirow{4}{*}{A: point-month} & CART & 3181 & 273 & 227 & 3393 & \shortstack{92.93\\(88.68--96.42)} & 0.859 & 92.10 & 93.34 & 92.71 & 93.73 & 92.55 & 93.14 \\
- & MD & 3155 & 299 & 113 & 3507 & \shortstack{94.18\\(90.83--96.92)} & 0.883 & 91.34 & 96.54 & 93.87 & 96.88 & 92.14 & 94.45 \\
- & NB & 3077 & 377 & 141 & 3479 & \shortstack{92.68\\(87.38--96.62)} & 0.853 & 89.09 & 95.62 & 92.24 & 96.10 & 90.22 & 93.07 \\
- & RF & 3183 & 271 & 130 & 3490 & \shortstack{94.33\\(89.87--97.61)} & 0.886 & 92.15 & 96.08 & 94.07 & 96.41 & 92.79 & 94.57 \\
+\multirow{4}{*}{A: point-month} & CART & 3181 & 273 & 227 & 3393 & 92.93 & 88.68--96.42 & 0.859 & 92.10 & 93.34 & 92.71 & 93.73 & 92.55 & 93.14  \\
+ & MD & 3155 & 299 & 113 & 3507 & 94.18 & 90.83--96.92 & 0.883 & 91.34 & 96.54 & 93.87 & 96.88 & 92.14 & 94.45  \\
+ & NB & 3077 & 377 & 141 & 3479 & 92.68 & 87.25--96.81 & 0.853 & 89.09 & 95.62 & 92.24 & 96.10 & 90.22 & 93.07  \\
+ & RF & 3183 & 271 & 130 & 3490 & 94.33 & 89.87--97.61 & 0.886 & 92.15 & 96.08 & 94.07 & 96.41 & 92.79 & 94.57  \\
 \addlinespace
-\multirow{4}{*}{B: point majority} & CART & 28 & 2 & 1 & 29 & \shortstack{95.00\\(86.30--98.29)} & 0.900 & 93.33 & 96.55 & 94.92 & 96.67 & 93.55 & 95.08 \\
- & MD & 29 & 1 & 0 & 30 & \shortstack{98.33\\(91.14--99.71)} & 0.967 & 96.67 & 100.00 & 98.31 & 100.00 & 96.77 & 98.36 \\
- & NB & 28 & 2 & 1 & 29 & \shortstack{95.00\\(86.30--98.29)} & 0.900 & 93.33 & 96.55 & 94.92 & 96.67 & 93.55 & 95.08 \\
- & RF & 29 & 1 & 1 & 29 & \shortstack{96.67\\(88.64--99.08)} & 0.933 & 96.67 & 96.67 & 96.67 & 96.67 & 96.67 & 96.67 \\
+\multirow{4}{*}{B: point majority} & CART & 28 & 2 & 1 & 29 & 95.00 & 86.30--98.29 & 0.900 & 93.33 & 96.55 & 94.92 & 96.67 & 93.55 & 95.08  \\
+ & MD & 29 & 1 & 0 & 30 & 98.33 & 91.14--99.71 & 0.967 & 96.67 & 100.00 & 98.31 & 100.00 & 96.77 & 98.36  \\
+ & NB & 28 & 2 & 1 & 29 & 95.00 & 86.30--98.29 & 0.900 & 93.33 & 96.55 & 94.92 & 96.67 & 93.55 & 95.08  \\
+ & RF & 29 & 1 & 1 & 29 & 96.67 & 88.64--99.08 & 0.933 & 96.67 & 96.67 & 96.67 & 96.67 & 96.67 & 96.67  \\
 \bottomrule
-\end{tabular}}
+\end{tabular*}}
 \end{sidewaystable}
-\clearpage
 
-\begin{table}[!htbp]
+\begin{sidewaystable}[!htbp]
 \centering
-\caption{\textcolor{blue}{Linear climate sensitivity of monthly water area under cloud-cover checks. Values are slopes (p-values) in ha per mm month$^{-1}$ for precipitation and ha $^\circ$C$^{-1}$ for temperature. Raw: all 135 months; $\ge$70\%: 115 months with at least 70\% valid area; scaled: all 135 months rescaled to full AOI coverage by dividing by valid-area fraction. P = precipitation; T = temperature.}}\label{tab:S2}
+\caption{\textcolor{blue}{Linear climate sensitivity of monthly water area under cloud-cover checks. Values are slopes and their p-values in ha per mm month$^{-1}$ for precipitation and ha $^\circ$C$^{-1}$ for temperature. Raw: all 135 months; $\ge$70\%: 115 months with at least 70\% valid area; scaled: all 135 months rescaled to full AOI coverage by dividing by valid-area fraction. P = precipitation; T = temperature.}}\label{tab:S2}
 {\color{blue}
-\scriptsize
-\setlength{\tabcolsep}{1.5pt}
-\begin{tabular}{@{}lcccccc@{}}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\textheight}{@{\extracolsep{\fill}}l d{-1} d{-1} d{-1} d{-1} d{-1} d{-1} d{-1} d{-1} d{-1} d{-1} d{-1} d{-1}@{}}
 \toprule
-\textbf{Classifier} & \shortstack{\textbf{P raw}\\\textbf{slope (p)}} & \shortstack{\textbf{P $\ge$70\%}\\\textbf{slope (p)}} & \shortstack{\textbf{P scaled}\\\textbf{slope (p)}} & \shortstack{\textbf{T raw}\\\textbf{slope (p)}} & \shortstack{\textbf{T $\ge$70\%}\\\textbf{slope (p)}} & \shortstack{\textbf{T scaled}\\\textbf{slope (p)}} \\
+\textbf{Classifier} & \multicolumn{2}{c}{\textbf{P raw}} & \multicolumn{2}{c}{\textbf{P $\ge$70\%}} & \multicolumn{2}{c}{\textbf{P scaled}} & \multicolumn{2}{c}{\textbf{T raw}} & \multicolumn{2}{c}{\textbf{T $\ge$70\%}} & \multicolumn{2}{c}{\textbf{T scaled}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(lr){12-13}
+ & \multicolumn{1}{c}{\textbf{slope}} & \multicolumn{1}{c}{\textbf{p}} & \multicolumn{1}{c}{\textbf{slope}} & \multicolumn{1}{c}{\textbf{p}} & \multicolumn{1}{c}{\textbf{slope}} & \multicolumn{1}{c}{\textbf{p}} & \multicolumn{1}{c}{\textbf{slope}} & \multicolumn{1}{c}{\textbf{p}} & \multicolumn{1}{c}{\textbf{slope}} & \multicolumn{1}{c}{\textbf{p}} & \multicolumn{1}{c}{\textbf{slope}} & \multicolumn{1}{c}{\textbf{p}} \\
 \midrule
-CART & \shortstack{$-0.02$\\{\tiny(0.98)}} & \shortstack{$+7.43$\\{\tiny(0.0005)}} & \shortstack{$+10.92$\\{\tiny($<$0.001)}} & \shortstack{$-154.7$\\{\tiny($<$0.001)}} & \shortstack{$-165.0$\\{\tiny($<$0.001)}} & \shortstack{$-184.7$\\{\tiny($<$0.001)}} \\
-MD & \shortstack{$-1.06$\\{\tiny(0.015)}} & \shortstack{$+1.13$\\{\tiny(0.318)}} & \shortstack{$+2.00$\\{\tiny(0.0001)}} & \shortstack{$-176.1$\\{\tiny($<$0.001)}} & \shortstack{$-176.9$\\{\tiny($<$0.001)}} & \shortstack{$-184.6$\\{\tiny($<$0.001)}} \\
-NB & \shortstack{$-1.99$\\{\tiny($<$0.001)}} & \shortstack{$+1.15$\\{\tiny(0.352)}} & \shortstack{$+6.64$\\{\tiny($<$0.001)}} & \shortstack{$-291.4$\\{\tiny($<$0.001)}} & \shortstack{$-291.8$\\{\tiny($<$0.001)}} & \shortstack{$-324.3$\\{\tiny($<$0.001)}} \\
-RF & \shortstack{$-0.02$\\{\tiny(0.97)}} & \shortstack{$+4.40$\\{\tiny(0.025)}} & \shortstack{$+9.13$\\{\tiny($<$0.001)}} & \shortstack{$-172.8$\\{\tiny($<$0.001)}} & \shortstack{$-178.2$\\{\tiny($<$0.001)}} & \shortstack{$-204.0$\\{\tiny($<$0.001)}} \\
+CART & -0.02 & 0.98 & +7.43 & 0.0005 & +10.92 & \mathord{<}0.001 & -154.7 & \mathord{<}0.001 & -165.0 & \mathord{<}0.001 & -184.7 & \mathord{<}0.001 \\
+MD & -1.06 & 0.015 & +1.13 & 0.318 & +2.00 & 0.0001 & -176.1 & \mathord{<}0.001 & -176.9 & \mathord{<}0.001 & -184.6 & \mathord{<}0.001 \\
+NB & -1.99 & \mathord{<}0.001 & +1.15 & 0.352 & +6.64 & \mathord{<}0.001 & -291.4 & \mathord{<}0.001 & -291.8 & \mathord{<}0.001 & -324.3 & \mathord{<}0.001 \\
+RF & -0.02 & 0.97 & +4.40 & 0.025 & +9.13 & \mathord{<}0.001 & -172.8 & \mathord{<}0.001 & -178.2 & \mathord{<}0.001 & -204.0 & \mathord{<}0.001 \\
 \bottomrule
-\end{tabular}}
-\end{table}
-\clearpage
+\end{tabular*}}
+\end{sidewaystable}
 
 \begin{table}[!htbp]
 \centering
 \caption{\textcolor{blue}{Trend-robustness results for the four classifiers. Annual Sen slopes are in ha yr$^{-1}$ with 95\% confidence intervals; seasonal Mann-Kendall and prewhitened tests use the monthly series.}}\label{tab:S3}
 {\color{blue}
-\scriptsize
+\footnotesize
 \setlength{\tabcolsep}{2pt}
-\begin{tabular}{@{}lccccc@{}}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l d{-1} c d{-1} d{-1} d{-1} d{-1}@{}}
 \toprule
-\textbf{Classifier} & \shortstack{\textbf{Annual Sen}\\\textbf{slope (95\% CI)}} & \shortstack{\textbf{Annual}\\\textbf{MK p}} & \shortstack{\textbf{Seasonal}\\\textbf{MK p}} & \shortstack{\textbf{Prewhitened}\\\textbf{MK p}} & \shortstack{\textbf{Seasonal Sen}\\\textbf{slope}} \\
+\textbf{Classifier} & \multicolumn{1}{c}{\shortstack{\textbf{Annual Sen}\\\textbf{slope}}} & \multicolumn{1}{c}{\shortstack{\textbf{95\% CI}\\\textbf{(ha yr$^{-1}$)}}} & \multicolumn{1}{c}{\shortstack{\textbf{Annual}\\\textbf{MK p}}} & \multicolumn{1}{c}{\shortstack{\textbf{Seasonal}\\\textbf{MK p}}} & \multicolumn{1}{c}{\shortstack{\textbf{Prewhitened}\\\textbf{MK p}}} & \multicolumn{1}{c}{\shortstack{\textbf{Seasonal Sen}\\\textbf{slope}}} \\
 \midrule
-CART & 156.2 (112.0--209.3) & 0.0002 & $<$0.0001 & 0.0007 & 113.4 \\
-MD & 69.2 (48.9--108.7) & 0.0008 & $<$0.0001 & $<$0.0001 & 48.6 \\
-NB & 51.8 (4.1--123.1) & 0.0335 & 0.0069 & 0.142 & 31.7 \\
-RF & 107.4 (73.2--150.1) & 0.0005 & $<$0.0001 & 0.0035 & 43.4 \\
+CART & 156.2 & 112.0--209.3 & 0.0002 & \mathord{<}0.0001 & 0.0007 & 113.4  \\
+MD & 69.2 & 48.9--108.7 & 0.0008 & \mathord{<}0.0001 & \mathord{<}0.0001 & 48.6  \\
+NB & 51.8 & 4.1--123.1 & 0.0335 & 0.0069 & 0.142 & 31.7  \\
+RF & 107.4 & 73.2--150.1 & 0.0005 & \mathord{<}0.0001 & 0.0035 & 43.4  \\
 \bottomrule
-\end{tabular}}
+\end{tabular*}}
 \end{table}
-\clearpage
 
 \begin{table}[!htbp]
 \centering
 \caption{\textcolor{blue}{Direct pairwise differences in annual trends. Values are Sen slopes of the annual difference series (ha yr$^{-1}$) with 95\% confidence intervals and Mann-Kendall p-values.}}\label{tab:S4}
 {\color{blue}
-\scriptsize
-\setlength{\tabcolsep}{2.5pt}
-\begin{tabular}{@{}lccc@{}}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l d{-1} c d{-1}@{}}
 \toprule
-\textbf{Pair} & \textbf{Difference slope (ha yr$^{-1}$)} & \textbf{95\% CI} & \textbf{MK p} \\
+\textbf{Pair} & \multicolumn{1}{c}{\textbf{Difference slope (ha yr$^{-1}$)}} & \multicolumn{1}{c}{\textbf{95\% CI}} & \multicolumn{1}{c}{\textbf{MK p}} \\
 \midrule
 CART$-$MD & 83.5 & 49.0--109.6 & 0.0002 \\
-CART$-$NB & 122.3 & 44.5--166.3 & 0.0032 \\
-CART$-$RF & 50.9 & 25.8--77.8 & 0.0020 \\
-MD$-$NB & 28.8 & $-21.5$--68.5 & 0.193 \\
-MD$-$RF & $-31.4$ & $-74.1$--0.7 & 0.064 \\
-NB$-$RF & $-71.6$ & $-117.1$--10.6 & 0.150 \\
+CART$-$NB & 122.3 & 44.5--166.3 & 0.0032  \\
+CART$-$RF & 50.9 & 25.8--77.8 & 0.0020  \\
+MD$-$NB & 28.8 & $-21.5$--68.5 & 0.193  \\
+MD$-$RF & -31.4 & $-74.1$--0.7 & 0.064 \\
+NB$-$RF & -71.6 & $-117.1$--10.6 & 0.150 \\
 \bottomrule
-\end{tabular}}
+\end{tabular*}}
 \end{table}
-\clearpage
 
 \begin{table}[!htbp]
 \centering
 \caption{\textcolor{blue}{GAM diagnostics and rainfall-lag results for the coverage-scaled fits. k.check p-values are shown for precipitation, temperature and time; concurvity is the worst value across smooth terms; residual ACF is lag 1; Ljung--Box uses 12 lags; best lag is the rainfall lag with the lowest AIC; lag-model p is the precipitation smooth p-value at the best lag.}}\label{tab:S5}
 {\color{blue}
-\tiny
-\setlength{\tabcolsep}{2pt}
-\begin{tabular}{@{}lcccccc@{}}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l d{2} d{2} d{2} d{2} d{2} d{3} d{-1} d{3}@{}}
 \toprule
-\textbf{Classifier} & \shortstack{\textbf{k.check p}\\\textbf{(P/T/time)}} & \shortstack{\textbf{Concurvity}\\\textbf{max}} & \shortstack{\textbf{Residual}\\\textbf{ACF1}} & \shortstack{\textbf{Ljung--Box}\\\textbf{p}} & \shortstack{\textbf{Best}\\\textbf{lag}} & \shortstack{\textbf{Lag-model}\\\textbf{p}} \\
+\textbf{Classifier} & \multicolumn{1}{c}{\textbf{P}} & \multicolumn{1}{c}{\textbf{T}} & \multicolumn{1}{c}{\textbf{time}} & \multicolumn{1}{c}{\shortstack{\textbf{Concurvity}\\\textbf{max}}} & \multicolumn{1}{c}{\shortstack{\textbf{Residual}\\\textbf{ACF1}}} & \multicolumn{1}{c}{\shortstack{\textbf{Ljung--Box}\\\textbf{p}}} & \multicolumn{1}{c}{\shortstack{\textbf{Best}\\\textbf{lag}}} & \multicolumn{1}{c}{\shortstack{\textbf{Lag-model}\\\textbf{p}}} \\
 \midrule
-CART & 0.88/0.92/0.88 & 0.42 & $-0.08$ & 0.265 & 0 & $<$0.001 \\
-MD & 0.73/0.86/0.45 & 0.42 & 0.00 & 0.958 & 0 & $<$0.001 \\
-NB & 1.00/0.91/0.85 & 0.42 & $-0.05$ & 0.957 & 0 & $<$0.001 \\
-RF & 1.00/0.84/0.61 & 0.42 & $-0.02$ & 0.562 & 0 & $<$0.001 \\
+CART & 0.88 & 0.92 & 0.88 & 0.42 & -0.08 & 0.265 & 0 & \mathord{<}0.001 \\
+MD & 0.73 & 0.86 & 0.45 & 0.42 & 0.00 & 0.958 & 0 & \mathord{<}0.001 \\
+NB & 1.00 & 0.91 & 0.85 & 0.42 & -0.05 & 0.957 & 0 & \mathord{<}0.001 \\
+RF & 1.00 & 0.84 & 0.61 & 0.42 & -0.02 & 0.562 & 0 & \mathord{<}0.001 \\
 \bottomrule
-\end{tabular}}
+\end{tabular*}}
 \end{table}
-\clearpage
 
 \begin{table}[!htbp]
 \centering
 \caption{\textcolor{blue}{Bland--Altman statistics for all six classifier pairs ($n=135$ months). Bias is the mean difference (first minus second classifier) with 95\% CI; LoA are 95\% limits of agreement; \% bias is relative to the pair mean; $r$ is the correlation between difference and pair mean.}}\label{tab:S6}
 {\color{blue}
-\tiny
-\setlength{\tabcolsep}{0.8pt}
-\begin{tabular}{@{}lcccccc@{}}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l d{1} c d{1} d{1} d{2} d{2} d{3} d{2} d{3}@{}}
 \toprule
-\textbf{Pair} & \shortstack{\textbf{Bias (ha)}\\\textbf{(95\% CI)}} & \shortstack{\textbf{LoA low}\\\textbf{(ha)}} & \shortstack{\textbf{LoA high}\\\textbf{(ha)}} & \shortstack{\textbf{\%}\\\textbf{bias}} & \shortstack{\textbf{$r$}\\\textbf{(p)}} & \shortstack{\textbf{Slope}\\\textbf{(p)}} \\
+\textbf{Pair} & \multicolumn{1}{c}{\textbf{Bias (ha)}} & \multicolumn{1}{c}{\shortstack{\textbf{95\% CI}\\\textbf{(ha)}}} & \multicolumn{1}{c}{\shortstack{\textbf{LoA low}\\\textbf{(ha)}}} & \multicolumn{1}{c}{\shortstack{\textbf{LoA high}\\\textbf{(ha)}}} & \multicolumn{1}{c}{\shortstack{\textbf{\%}\\\textbf{bias}}} & \multicolumn{1}{c}{\textbf{$r$}} & \multicolumn{1}{c}{\shortstack{\textbf{p}\\\textbf{($r$)}}} & \multicolumn{1}{c}{\textbf{Slope}} & \multicolumn{1}{c}{\shortstack{\textbf{p}\\\textbf{(Slope)}}} \\
 \midrule
-CART$-$MD & 874.2 (745.4--1003.1) & $-609.6$ & 2358.1 & 44.1 & 0.49 ($<$0.001) & 0.32 ($<$0.001) \\
-CART$-$NB & 247.7 (30.0--465.3) & $-2258.2$ & 2753.6 & 10.79 & $-0.11$ (0.202) & $-0.11$ (0.202) \\
-CART$-$RF & 803.6 (735.1--872.1) & 14.7 & 1592.5 & 39.8 & 0.27 (0.002) & 0.08 (0.002) \\
-MD$-$NB & $-626.5$ ($-775.1$--$-478.0$) & $-2336.9$ & 1083.8 & $-33.70$ & $-0.58$ ($<$0.001) & $-0.42$ ($<$0.001) \\
-MD$-$RF & $-70.6$ ($-175.8$--34.6) & $-1281.6$ & 1140.4 & $-4.46$ & $-0.42$ ($<$0.001) & $-0.23$ ($<$0.001) \\
-NB$-$RF & 555.9 (358.7--753.2) & $-1715.4$ & 2827.3 & 29.34 & 0.22 (0.010) & 0.20 (0.010) \\
+CART$-$MD & 874.2 & 745.4--1003.1 & -609.6 & 2358.1 & 44.1 & 0.49 & \mathord{<}0.001 & 0.32 & \mathord{<}0.001 \\
+CART$-$NB & 247.7 & 30.0--465.3 & -2258.2 & 2753.6 & 10.79 & -0.11 & 0.202 & -0.11 & 0.202 \\
+CART$-$RF & 803.6 & 735.1--872.1 & 14.7 & 1592.5 & 39.8 & 0.27 & 0.002 & 0.08 & 0.002 \\
+MD$-$NB & -626.5 & $-775.1$--$-478.0$ & -2336.9 & 1083.8 & -33.70 & -0.58 & \mathord{<}0.001 & -0.42 & \mathord{<}0.001 \\
+MD$-$RF & -70.6 & $-175.8$--34.6 & -1281.6 & 1140.4 & -4.46 & -0.42 & \mathord{<}0.001 & -0.23 & \mathord{<}0.001 \\
+NB$-$RF & 555.9 & 358.7--753.2 & -1715.4 & 2827.3 & 29.34 & 0.22 & 0.010 & 0.20 & 0.010 \\
 \bottomrule
-\end{tabular}}
+\end{tabular*}}
 \end{table}
-\clearpage
 
-\begin{sidewaystable}[!htbp]
+\begin{table}[!htbp]
 \centering
 \caption{\textcolor{blue}{Annual-composite versus monthly-average water areas and trends. Mean ratio is the mean of annual-composite area divided by the annual mean of monthly areas. MK = Mann-Kendall test on the 12 annual values.}}\label{tab:S7}
 {\color{blue}
-\scriptsize
+\footnotesize
 \setlength{\tabcolsep}{2pt}
-\begin{tabular}{@{}lccccccc@{}}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l d{1} d{1} d{3} d{3} d{4} d{3} d{4}@{}}
 \toprule
-\textbf{Classifier} & \shortstack{\textbf{Annual-comp}\\\textbf{mean (ha)}} & \shortstack{\textbf{Monthly-avg}\\\textbf{mean (ha)}} & \shortstack{\textbf{Mean}\\\textbf{ratio}} & \shortstack{\textbf{Annual-comp}\\\textbf{MK tau}} & \shortstack{\textbf{Annual-comp}\\\textbf{MK p}} & \shortstack{\textbf{Monthly-avg}\\\textbf{MK tau}} & \shortstack{\textbf{Monthly-avg}\\\textbf{MK p}} \\
+\textbf{Classifier} & \multicolumn{1}{c}{\shortstack{\textbf{Annual-}\\\textbf{comp mean}\\\textbf{(ha)}}} & \multicolumn{1}{c}{\shortstack{\textbf{Monthly-}\\\textbf{avg mean}\\\textbf{(ha)}}} & \multicolumn{1}{c}{\shortstack{\textbf{Mean}\\\textbf{ratio}}} & \multicolumn{1}{c}{\shortstack{\textbf{Annual-}\\\textbf{comp}\\\textbf{MK tau}}} & \multicolumn{1}{c}{\shortstack{\textbf{Annual-}\\\textbf{comp}\\\textbf{MK p}}} & \multicolumn{1}{c}{\shortstack{\textbf{Monthly-}\\\textbf{avg}\\\textbf{MK tau}}} & \multicolumn{1}{c}{\shortstack{\textbf{Monthly-}\\\textbf{avg}\\\textbf{MK p}}} \\
 \midrule
 CART & 1910.8 & 2380.8 & 0.817 & 0.667 & 0.0032 & 0.848 & 0.0002 \\
 MD & 1122.8 & 1524.3 & 0.759 & 0.530 & 0.0197 & 0.758 & 0.0008 \\
 NB & 1492.5 & 2157.3 & 0.705 & 0.212 & 0.3727 & 0.485 & 0.0335 \\
 RF & 1048.5 & 1587.9 & 0.697 & 0.364 & 0.1148 & 0.788 & 0.0005 \\
 \bottomrule
-\end{tabular}}
-\end{sidewaystable}
-\clearpage
+\end{tabular*}}
+\end{table}
 
-\begin{sidewaystable}[!htbp]
+\begin{table}[!htbp]
 \centering
 \caption{\textcolor{blue}{Sensitivity of mean water area to the scene cloud-cover threshold. OA is the overall accuracy range across CART, MD and RF; annual MK p is the range across all four classifiers.}}\label{tab:S8}
 {\color{blue}
-\scriptsize
-\setlength{\tabcolsep}{2pt}
-\begin{tabular}{@{}lccccccc@{}}
+\footnotesize
+\setlength{\tabcolsep}{1pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}d{-1} d{-1} d{3} d{1} d{1} d{1} d{1} c c@{}}
 \toprule
-\textbf{Threshold} & \textbf{Months} & \shortstack{\textbf{Valid}\\\textbf{fraction}} & \textbf{CART (ha)} & \textbf{MD (ha)} & \textbf{NB (ha)} & \textbf{RF (ha)} & \shortstack{\textbf{OA range}\\\textbf{/ MK p range}} \\
+\multicolumn{1}{c}{\textbf{Threshold}} & \multicolumn{1}{c}{\textbf{Months}} & \multicolumn{1}{c}{\shortstack{\textbf{Valid}\\\textbf{fraction}}} & \multicolumn{1}{c}{\textbf{CART (ha)}} & \multicolumn{1}{c}{\textbf{MD (ha)}} & \multicolumn{1}{c}{\textbf{NB (ha)}} & \multicolumn{1}{c}{\textbf{RF (ha)}} & \multicolumn{1}{c}{\shortstack{\textbf{OA}\\\textbf{range}}} & \multicolumn{1}{c}{\shortstack{\textbf{MK p}\\\textbf{range}}} \\
 \midrule
-50\% & 128 & 0.920 & 2502.4 & 1523.2 & 2252.0 & 1673.4 & 0.929--0.943 / 0.0001--0.0049 \\
-60\% & 134 & 0.895 & 2422.7 & 1521.4 & 2166.0 & 1611.1 & 0.934--0.943 / 0.0005--0.0335 \\
-70\% & 135 & 0.892 & 2420.3 & 1546.0 & 2172.6 & 1616.6 & 0.929--0.943 / 0.0002--0.0335 \\
-80\% & 136 & 0.898 & 2392.1 & 1602.1 & 2175.0 & 1614.5 & 0.932--0.941 / 0.0005--0.0164 \\
-90\% & 139 & 0.880 & 2481.1 & 1573.3 & 2128.8 & 1572.2 & 0.931--0.942 / 0.0032--0.0164 \\
+50\% & 128 & 0.920 & 2502.4 & 1523.2 & 2252.0 & 1673.4 & 0.929--0.943 & 0.0001--0.0049 \\
+60\% & 134 & 0.895 & 2422.7 & 1521.4 & 2166.0 & 1611.1 & 0.934--0.943 & 0.0005--0.0335 \\
+70\% & 135 & 0.892 & 2420.3 & 1546.0 & 2172.6 & 1616.6 & 0.929--0.943 & 0.0002--0.0335 \\
+80\% & 136 & 0.898 & 2392.1 & 1602.1 & 2175.0 & 1614.5 & 0.932--0.941 & 0.0005--0.0164 \\
+90\% & 139 & 0.880 & 2481.1 & 1573.3 & 2128.8 & 1572.2 & 0.931--0.942 & 0.0032--0.0164 \\
 \bottomrule
-\end{tabular}}
-\end{sidewaystable}
-\clearpage
+\end{tabular*}}
+\end{table}
 
 \begin{sidewaystable}[!htbp]
 \centering
-\caption{\textcolor{blue}{Accuracy of the four classifiers when reference points were withheld as contiguous geographic blocks. Panel A uses pooled out-of-fold predictions for all 35,450 point-month observations from the 300 reference points (five spatial blocks of 34--94 points were withheld in turn; the remaining points were used for training). Panel B gives one majority-vote result per reference point ($n=300$ points; 150 water, 150 non-water). The 95\% confidence interval (CI) for Panel A was obtained by repeatedly selecting the 300 reference points at random, allowing points to be selected more than once (2,000 times); the CI in Panel B is the standard 95\% confidence interval for a percentage based on 300 points. Other metrics are single values. Results were similar with 4, 6, 8 or 10 blocks (point-month OA range across classifiers 93.41--95.02\%) and when training points within 0.5 km or 1 km of the withheld block were also excluded (93.46--95.05\%). OA = overall accuracy; PA = producer accuracy (recall); UA = user accuracy (precision).}}\label{tab:S9}
+\caption{\textcolor{blue}{Accuracy of the four classifiers when reference points were withheld as contiguous geographic blocks. Panel A uses pooled out-of-fold predictions for all 35,450 point-month observations from the 300 reference points (five spatial blocks of 34--94 points were withheld in turn; the remaining points were used for training). Panel B gives one majority-vote result per reference point ($n=300$ points; 150 water, 150 non-water). The 95\% confidence interval (CI) for Panel A was obtained by repeatedly selecting the 300 reference points at random, allowing points to be selected more than once (2,000 times); the CI in Panel B is the standard 95\% confidence interval for a percentage based on 300 points. Other metrics are single values. Results were similar with 4, 6, 8 or 10 blocks (point-month OA 93.41--94.93\% across classifiers, within 0.7 percentage points of the five-block values) and when training points within 0.5 km or 1 km of the withheld block were also excluded (93.46--95.05\%). OA = overall accuracy; PA = producer accuracy (recall); UA = user accuracy (precision).}}\label{tab:S9}
 {\color{blue}
-\scriptsize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lcccccccccc@{}}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\textheight}{@{\extracolsep{\fill}}l c d{-1} d{-1} d{-1} d{-1} d{-1} c d{-1} d{-1} d{-1} d{-1}@{}}
 \toprule
-\textbf{Panel} & \textbf{Algorithm} & \textbf{TP} & \textbf{FN} & \textbf{FP} & \textbf{TN} & \shortstack{\textbf{OA, \%}\\\textbf{(95\% CI)}} & \textbf{$\kappa$} & \shortstack{\textbf{PA$_\mathrm{w}$}\\\textbf{(\%)}} & \shortstack{\textbf{UA$_\mathrm{w}$}\\\textbf{(\%)}} & \shortstack{\textbf{F1$_\mathrm{w}$}\\\textbf{(\%)}} \\
+\textbf{Panel} & \textbf{Algorithm} & \multicolumn{1}{c}{\textbf{TP}} & \multicolumn{1}{c}{\textbf{FN}} & \multicolumn{1}{c}{\textbf{FP}} & \multicolumn{1}{c}{\textbf{TN}} & \multicolumn{1}{c}{\textbf{OA, \%}} & \multicolumn{1}{c}{\shortstack{\textbf{95\% CI}\\\textbf{(\%)}}} & \multicolumn{1}{c}{\textbf{$\kappa$}} & \multicolumn{1}{c}{\shortstack{\textbf{PA$_\mathrm{w}$}\\\textbf{(\%)}}} & \multicolumn{1}{c}{\shortstack{\textbf{UA$_\mathrm{w}$}\\\textbf{(\%)}}} & \multicolumn{1}{c}{\shortstack{\textbf{F1$_\mathrm{w}$}\\\textbf{(\%)}}} \\
 \midrule
-\multirow{4}{*}{A: point-month} & CART & 16018 & 1307 & 762 & 17363 & \shortstack{94.16\\(92.44--95.67)} & 0.883 & 92.46 & 95.46 & 93.93 \\
- & MD & 15707 & 1618 & 515 & 17610 & \shortstack{93.98\\(92.28--95.71)} & 0.879 & 90.66 & 96.83 & 93.64 \\
- & NB & 15767 & 1558 & 750 & 17375 & \shortstack{93.49\\(91.79--95.12)} & 0.870 & 91.01 & 95.46 & 93.18 \\
- & RF & 16008 & 1317 & 448 & 17677 & \shortstack{95.02\\(93.38--96.46)} & 0.900 & 92.40 & 97.28 & 94.78 \\
+\multirow{4}{*}{A: point-month} & CART & 16018 & 1307 & 762 & 17363 & 94.16 & 92.44--95.67 & 0.883 & 92.46 & 95.46 & 93.93  \\
+ & MD & 15707 & 1618 & 515 & 17610 & 93.98 & 92.28--95.71 & 0.879 & 90.66 & 96.83 & 93.64  \\
+ & NB & 15767 & 1558 & 750 & 17375 & 93.49 & 91.79--95.12 & 0.870 & 91.01 & 95.46 & 93.18  \\
+ & RF & 16008 & 1317 & 448 & 17677 & 95.02 & 93.38--96.46 & 0.900 & 92.40 & 97.28 & 94.78  \\
 \addlinespace
-\multirow{4}{*}{B: point majority} & CART & 144 & 6 & 1 & 149 & \shortstack{97.67\\(95.26--98.87)} & 0.953 & 96.00 & 99.31 & 97.63 \\
- & MD & 140 & 10 & 2 & 148 & \shortstack{96.00\\(93.14--97.70)} & 0.920 & 93.33 & 98.59 & 95.89 \\
- & NB & 145 & 5 & 2 & 148 & \shortstack{97.67\\(95.26--98.87)} & 0.953 & 96.67 & 98.64 & 97.64 \\
- & RF & 144 & 6 & 1 & 149 & \shortstack{97.67\\(95.26--98.87)} & 0.953 & 96.00 & 99.31 & 97.63 \\
+\multirow{4}{*}{B: point majority} & CART & 144 & 6 & 1 & 149 & 97.67 & 95.26--98.87 & 0.953 & 96.00 & 99.31 & 97.63  \\
+ & MD & 140 & 10 & 2 & 148 & 96.00 & 93.14--97.70 & 0.920 & 93.33 & 98.59 & 95.89  \\
+ & NB & 145 & 5 & 2 & 148 & 97.67 & 95.26--98.87 & 0.953 & 96.67 & 98.64 & 97.64  \\
+ & RF & 144 & 6 & 1 & 149 & 97.67 & 95.26--98.87 & 0.953 & 96.00 & 99.31 & 97.63  \\
 \bottomrule
-\end{tabular}}
+\end{tabular*}}
 \end{sidewaystable}
+
 \clearpage
 
-\section*{Supplementary Figures}
+\section*{Figures S1--S6}
 
 \setcounter{figure}{0}
 \renewcommand{\thefigure}{S\arabic{figure}}
-\renewcommand{\figurename}{Supplementary Figure}
+\renewcommand{\figurename}{Figure}
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.6\textwidth,height=0.7\textheight,keepaspectratio]{figures/figS1_workflow.pdf}
+\includegraphics[width=0.48\textwidth,height=0.45\textheight,keepaspectratio]{figures/figS1_workflow.pdf}
 \caption{Methodology to extract the water area, precipitation, and temperature using remote sensing data. \textcolor{blue}{The diagram shows the four machine-learning classifiers used.}}\label{fig:2}
 \end{figure}
-\clearpage
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{figures/figS2_bland_altman.pdf}
+\includegraphics[width=0.72\textwidth,height=0.45\textheight,keepaspectratio]{figures/figS2_bland_altman.pdf}
 \caption{\textcolor{blue}{Bland--Altman plots of monthly water-area estimates for all six classifier pairs (2013--2024, $n=135$ months). The horizontal axis is the mean of the two classifiers and the vertical axis is their difference (first minus second classifier). Points are monthly estimates; the solid red line is the mean bias and the dashed line marks zero difference. Bias and limits of agreement for each pair are listed in Supplementary Table S6.}}\label{fig:3}
 \end{figure}
-\clearpage
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{figures/figS3_gam_smooths.pdf}
+\includegraphics[width=0.58\textwidth,height=0.45\textheight,keepaspectratio]{figures/figS3_gam_smooths.pdf}
 \caption{\textcolor{blue}{Fitted GAM smooth functions showing partial effects of precipitation, temperature and temporal trend on classified surface-water extent for the four classifiers (rows: CART, MD, NB and RF; columns: precipitation, temperature and time). Solid lines are fitted thin-plate regression splines from the coverage-scaled monthly series (Gaussian errors, REML, \(k = 10\)); dashed lines are 95\% confidence intervals; tick marks show observed monthly values. All classifiers show a negative temperature response, and precipitation partial effects are positive and significant after coverage correction (Section 3.1; Supplementary Table S2). EDF, F and p values for these fits are given in Table 4.}}\label{fig:7}
 \end{figure}
-\clearpage
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{figures/figS4_phase_space.pdf}
+\includegraphics[width=0.58\textwidth,height=0.45\textheight,keepaspectratio]{figures/figS4_phase_space.pdf}
 \caption{\textcolor{blue}{Hydro-climatic phase-space diagram showing classifier disagreement in classified surface-water area for the 135 months of the seed-42 monthly series. The horizontal axis is monthly precipitation on a log(1+P) scale and the vertical axis is temperature. Background shading and contour lines show the bivariate density of monthly observations, from light (low) to dark (high). Each point marks the largest absolute pairwise difference in water area between Random Forest (RF) and the other classifiers (CART, MD or NB) for that month; point colour identifies the pair (RF--CART, blue; RF--MD, orange; RF--NB, purple), the thin dark outline separates overlapping points, and point size scales with the magnitude of the difference (ha).}}\label{fig:8}
 \end{figure}
-\clearpage
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{figures/figS5_climate_metrics.pdf}
 \caption{\textcolor{blue}{Classifier-induced uncertainty in hydrological interpretation, operationalized through the theoretical metrics defined in Section 2.1.2, using the seed-42 monthly series. (a) Temporal dynamics of inter-classifier areal disagreement, \(\sigma_{\Delta A}(t)\) (monthly SD across the four classifiers; grey shaded area and dark grey line); the dotted line is the 135-month mean (662 ha). (b) Trend vulnerability: grey bars show each classifier's relative deviation \(|s_c-\bar{s}|/|\bar{s}|\) from the mean annual Sen slope (CART 0.62, MD 0.28, NB 0.46, RF 0.12); all remain below the unity threshold (dashed red line), and the dotted line marks the overall observed \(V_{\text{trend}} = \sigma_s/\left|\bar{s}\right| = 0.481\) (mean slope 96.2 ha yr\(^{-1}\); SD 46.3 ha yr\(^{-1}\)). (c) Classifier-specific climate-sensitivity coefficients \(\beta_{c}^{\text{precip}}\) and \(\beta_{c}^{\text{temp}}\) from joint linear regression of monthly water area on precipitation and temperature; bars are coloured by classifier. (d) Robustness ratio \(\rho^{\text{clim}} = \left|\bar{\beta}^{\text{clim}}\right|/(\Delta\beta^{\text{clim}}/2)\) (Eq. 9) against the unity threshold (dashed red line): precipitation (0.78) is classifier-dependent and unstable (\(\rho<1\)), whereas temperature (2.91) is robust (\(\rho>1\)).}}\label{fig:9}
 \end{figure}
-\clearpage
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{figures/figS6_spatial_blocks.pdf}
 \caption{\textcolor{blue}{Geographically withheld validation of the four classifiers. (a) The 300 reference points grouped into five contiguous spatial blocks from their coordinates (k-means clustering, seed 42). Circles are water points and triangles are non-water points; shaded hulls outline each block. The dark grey outline is the single outer boundary of the merged Ahmedabad Municipal Corporation wards (DataMeet Municipal Spatial Data, CC BY 4.0; \url{https://github.com/datameet/Municipal_Spatial_Data}); no internal ward boundaries are drawn. (b) Point-month overall accuracy from the common random split (light grey) and from the pooled out-of-fold predictions of the spatially withheld test (dark grey; 35,450 point-month observations from all 300 reference points).}}\label{fig:10}
 \end{figure}
+
 \clearpage
 
 \section*{Declarations}

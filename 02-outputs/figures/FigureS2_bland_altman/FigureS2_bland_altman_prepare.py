@@ -7,8 +7,8 @@
 # the Bland-Altman points and statistics used by the plotting script.
 #
 # Inputs:
-#   202609_Code_Rectified/GEE_rectified/GEE_climate_monthly.csv
-#   202609_Code_Rectified/GEE_rectified/RECTIFIED_WA_<CLF>_seed42.csv
+#   01-analysis/data/GEE_climate_monthly.csv
+#   01-analysis/data/RECTIFIED_WA_<CLF>_seed42.csv
 #
 # Outputs in figS2_data/:
 #   bland_altman_points.csv    one row per month and classifier pair
@@ -29,7 +29,7 @@ from scipy import stats
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-SRC = ROOT / "202609_Code_Rectified" / "GEE_rectified"
+SRC = ROOT / "01-analysis" / "data"
 DATA = HERE / "figS2_data"
 DATA.mkdir(parents=True, exist_ok=True)
 
@@ -125,7 +125,7 @@ summary = dict(
     x_max_ha=float(points_df["mean_ha"].max()),
     y_min_ha=float(points_df["diff_ha"].min()),
     y_max_ha=float(points_df["diff_ha"].max()),
-    source_dir="202609_Code_Rectified/GEE_rectified",
+    source_dir="01-analysis/data",
 )
 (DATA / "figS2_summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
 

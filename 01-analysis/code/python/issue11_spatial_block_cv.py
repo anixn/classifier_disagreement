@@ -16,7 +16,7 @@ Classifier settings reproduce the Google Earth Engine scripts:
   RF   : smileRandomForest(100 trees, minLeafPopulation = 15, seed 42)
          -> sklearn RandomForestClassifier(n_estimators=100, min_samples_leaf=15, random_state=42)
 
-Inputs (GEE_rectified/):
+Inputs (01-analysis/data/):
   RECTIFIED_point_split_seed42.csv            (point coordinates, class)
   RECTIFIED_NB_point_month_samples_seed42.csv (point-month feature samples)
 
@@ -24,7 +24,7 @@ Outputs:
   02-outputs/tables/issue11_spatial_block_cv_summary.csv
   02-outputs/tables/issue11_spatial_block_cv_folds.csv
   02-outputs/tables/issue11_spatial_block_cv_blocks.csv
-  202609_Code_Rectified/GEE_rectified/RECTIFIED_point_spatial_blocks_seed42.csv
+  01-analysis/data/RECTIFIED_point_spatial_blocks_seed42.csv
 """
 
 from __future__ import annotations
@@ -41,8 +41,8 @@ from sklearn.naive_bayes import GaussianNB
 from sklearn.tree import DecisionTreeClassifier
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
-GEE_DIR = os.path.join(HERE, "GEE_rectified")
+ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+GEE_DIR = os.path.join(ROOT, "01-analysis", "data")
 OUT_TABLES = os.path.join(ROOT, "02-outputs", "tables")
 
 FEATURES = ["SR_B2", "SR_B3", "SR_B4", "SR_B5", "SR_B6", "SR_B7", "NDWI", "MNDWI"]

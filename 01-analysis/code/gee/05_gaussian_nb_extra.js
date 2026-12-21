@@ -2,8 +2,10 @@
 // Gaussian Naive Bayes extra sensitivity exports
 // 1) annual median composites at 70% cloud threshold -> RECTIFIED_WA_ANNUAL_NB_seed42.csv
 // 2) monthly composites for thresholds 50, 60, 80, 90 -> RECTIFIED_CS_<thr>_WA_NB_seed42.csv
-// Uses the same Gaussian NB parameters as rectified_gaussian_nb.js.
-// Folder: GEE_rectified
+// Threshold 70 NB series is the main file from 03_gaussian_nb_monthly.js
+// (RECTIFIED_WA_NB_seed42.csv); RECTIFIED_CS_70_WA_NB_seed42.csv is a copy of it.
+// Uses the same Gaussian NB parameters as 03_gaussian_nb_monthly.js.
+// Folder: GEE_rectified (copy locally to 01-analysis/data/)
 // ============================================================
 
 var DRIVE_FOLDER = 'GEE_rectified';
