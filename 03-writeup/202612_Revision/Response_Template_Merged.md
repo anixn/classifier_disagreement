@@ -102,17 +102,17 @@ We computed the monthly valid-area fraction (cloud-free area divided by the tota
 
 We repeated the seasonal, trend and climate analyses in two ways: (i) using only months with at least 70% valid area (115 months; 50% and 80% thresholds gave the same conclusions), and (ii) rescaling water area to full AOI coverage by dividing by the valid-area fraction. Excluding months with less than 70% valid area raised mean monsoon water area from 1,060-2,271 ha to 1,314-2,742 ha, while winter remained highest (2,551-3,855 ha). Scaling to full coverage raised mean monsoon area to 1,589-4,156 ha, exceeding winter for CART and RF but remaining below winter for MD and NB. Thus the raw monsoon deficit is partly a cloud-masking effect, while the winter peak remains partly real and is consistent with post-monsoon storage. Annual trends remained significant for all four classifiers under coverage checks (p <= 0.034); monthly trends remained significant for CART, MD and RF, while the Gaussian NB monthly trend was non-significant in raw and >=70% data (p = 0.171 and 0.299) and became significant under coverage scaling (p = 0.037).
 
-The climate analysis changed most. In the raw series, precipitation effects were weak and non-significant in the GAMs for CART, MD and RF (p = 0.230-0.541), while Gaussian NB showed a significant negative raw precipitation term (p = 0.0011; linear slope -1.99 ha per mm). After excluding months with less than 70% valid area, NB precipitation became non-significant (+1.15, p = 0.352); after scaling to full coverage, all linear slopes were positive and significant (+2.00 to +10.92 ha per mm, p <= 0.0001) and all GAM precipitation terms were significant (p < 0.001). Temperature remained negative and significant in every check. The apparent negative precipitation response is therefore largely a cloud-masking artifact, not a real hydro-climatic signal. All four classifiers were already compared on the same monthly composites and masks.
+The climate analysis changed most. In the raw series, precipitation effects were weak and non-significant in the GAMs for CART, MD and RF (p = 0.230-0.541), while Gaussian NB showed a significant negative raw precipitation term (p = 0.0011; linear slope -1.99 ha per mm). After excluding months with less than 70% valid area, NB precipitation became non-significant (+1.15, p = 0.352); after scaling to full coverage, all linear slopes were positive and significant (+2.00 to +10.92 ha per mm, p <= 0.0001) and all GAM precipitation terms were significant (p < 0.001). Temperature remained negative and significant in every check. The apparent negative precipitation response is therefore largely a cloud-masking artifact, not a real hydro-climatic signal. Table 4, Supplementary Table S5 and Supplementary Figure S3 now report the coverage-scaled GAM fits. All four classifiers were already compared on the same monthly composites and masks.
 
 **Changes:**
 
 - Corrected the Methods description of masked-pixel handling and added the coverage-fraction, rescaling and threshold procedure (Section 2.3, p. 10).
 - Added valid-area fraction and scenes-per-month rows to Table 2 and added the coverage results to Results Section 3.1.
 - Updated Table 3 and the trend text with the seed-42 values; added the Gaussian NB qualification under number of significant trends.
-- Updated Table 4 and the GAM/climate text; added Supplementary Table S2 with climate slopes for raw, >=70% valid-area and coverage-scaled data.
-- Updated the Abstract, Discussion and Conclusion; Figures 7 and 9 (now Supplementary Figures S3 and S5) and downstream water-area figures are flagged for regeneration.
+- Updated Table 4, the GAM/climate text, Supplementary Table S5 and Supplementary Figure S3 to the coverage-scaled fits; added Supplementary Table S2 with climate slopes for raw, >=70% valid-area and coverage-scaled data.
+- Updated the Abstract, Discussion and Conclusion; regenerated Supplementary Figures S3 (GAM smooths), S4 (hydro-climatic phase-space diagram) and S5 (classifier-induced uncertainty dashboard) from the seed-42 monthly series.
 
-**Where:** Section 2.3, p. 10; Section 3.1 and Table 2, p. 15; Section 3.2 and Table 3, p. 16; Section 3.3 and Table 4, p. 20; Discussion, p. 22; Supplementary Table S2, p. 28
+**Where:** Section 2.3, p. 10; Section 3.1 and Table 2, p. 15; Section 3.2 and Table 3, p. 16; Section 3.3 and Table 4, pp. 20-21; Discussion, p. 24; Supplementary Table S2, p. 29; Supplementary Table S5, p. 32; Supplementary Figure S3, p. 39; Supplementary Figure S4, p. 40; Supplementary Figure S5, p. 41
 
 **Status:** Resolved
 
@@ -399,7 +399,7 @@ The common split was random in space and no distance buffer was applied. To chec
 - Added Supplementary Figure S6 showing the five spatial blocks within the merged Ahmedabad boundary, the named-ward shapefile used to build the outer boundary, and the random-split versus spatially withheld accuracy (blue).
 - Added the analysis script `202609_Code_Rectified/issue11_spatial_block_cv.py`, the plotting script `02-outputs/figures/FigureS6_spatial_block_validation/FigureS6_spatial_block_validation.R`, the ward shapefile in `02-outputs/figures/FigureS6_spatial_block_validation/spatial_data/ahmedabad_wards/` and their output tables for reproducibility (to be deposited with the code, Issue 27).
 
-**Where:** Section 2.3, p. 10; Section 3.1, p. 13; Supplementary Table S9, p. 35; Supplementary Figure S6, p. 41
+**Where:** Section 2.3, p. 10; Section 3.1, p. 13; Supplementary Table S9, p. 35; Supplementary Figure S6, p. 42
 
 **Status:** Resolved
 
@@ -458,7 +458,7 @@ On the common test set, Gaussian NB gives confusion matrix [[3077, 377], [141, 3
 
 - Replaced smileNaiveBayes with a Gaussian Naive Bayes implementation on signed continuous features in Methods Section 2.3.
 - Updated Table 1 and Supplementary Table S1 NB rows with Gaussian NB metrics and confusion matrices.
-- Updated the NB monthly water-area series and all NB-dependent tables/figures (Table 2, Tables 3-4, Supplementary Tables S2-S8; figures flagged for regeneration).
+- Updated the NB monthly water-area series and all NB-dependent tables/figures (Table 2, Tables 3-4, Supplementary Tables S2-S8); dependent figures were regenerated from the Gaussian NB seed-42 series (Main Figures 2-4; Supplementary Figures S2-S6).
 
 **Where:** Section 2.3, p. 10; Table 1, p. 13; Results, pp. 12-21; Discussion and Conclusion
 
@@ -582,16 +582,16 @@ with units of m2 (or km2). It is computed by summing the geographic pixel areas 
 
 We separated the two area quantities and corrected Eq. (6). Eq. (4) defines the symmetric-difference area Delta A^sym_ab(t): the geographic area of pixels where two classifiers disagree, with units m2/km2. We added the net area difference Delta A^net_ab(t) = A_a(t) - A_b(t) (signed, ha); opposite errors can cancel in the net difference, so |Delta A^net| can be much smaller than Delta A^sym. Eq. (4) and pixel disagreement maps use Delta A^sym; monthly area comparisons and Bland-Altman analysis use Delta A^net.
 
-Equation (6) now uses only observed quantities: V_trend = sigma_s / |s_bar|, where s_c is the Sen slope of classifier c (ha/yr), s_bar is the mean of the four classifier slopes and sigma_s is their standard deviation. Using the updated annual Sen slopes (CART 156.2, MD 69.2, Gaussian NB 51.8, RF 107.4 ha/yr; mean 96.2, SD 46.3) gives V_trend = 0.481.
+Equation (6) now uses only observed quantities: V_trend = sigma_s / |s_bar|, where s_c is the Sen slope of classifier c (ha/yr), s_bar is the mean of the four classifier slopes and sigma_s is their standard deviation. Using the updated annual Sen slopes (CART 156.2, MD 69.2, Gaussian NB 51.8, RF 107.4 ha/yr; mean 96.2, SD 46.3) gives V_trend = 0.481. Supplementary Figure S5 was regenerated from the seed-42 series and now shows this single observed ratio (0.481) against the unity threshold, together with the updated classifier-specific climate coefficients and robustness ratios.
 
 **Changes:**
 
 - Renamed Eq. (4) to symmetric-difference area and added the net-area-difference definition and usage (Section 2.1.1, pp. 6-7).
 - Replaced Eq. (6) with the observed slope-spread ratio V_trend = sigma_s/|s_bar| (p. 7).
-- Added V_trend = 0.481 in Results and updated the Supplementary Figure S5 caption.
+- Added V_trend = 0.481 in Results and regenerated Supplementary Figure S5 from the seed-42 series.
 - Added Supplementary Table S3 with annual Sen slopes for all classifiers.
 
-**Where:** Section 2.1.1, pp. 6-7; Results, p. 22; Supplementary Table S3, p. 29; Supplementary Figure S5 caption, p. 40
+**Where:** Section 2.1.1, pp. 6-7; Results, p. 22; Supplementary Table S3, p. 29; Supplementary Figure S5, p. 41
 
 **Status:** Resolved
 
@@ -733,18 +733,19 @@ Direct tests on annual difference series showed CART had a steeper trend than MD
 
 **Response:**
 
-We reported the GAM fitting settings and diagnostics and added a rainfall-lag analysis. All four GAMs were fitted in R 4.4.1 (mgcv 1.9-1) with Gaussian errors, REML smoothing selection, thin-plate splines and k = 10.
+We reported the GAM fitting settings and diagnostics and added a rainfall-lag analysis. All four GAMs were fitted in R 4.4.1 (mgcv 1.9-1) with Gaussian errors, REML smoothing selection, thin-plate splines and k = 10. The main analysis, Table 4, Supplementary Table S5 and Supplementary Figure S3 use the coverage-scaled monthly series; raw-series fits were retained as a sensitivity comparison.
 
-Diagnostics: precipitation and temperature passed k.check (p > 0.49), except the time smooth was flagged for CART and RF despite EDF near 1. Worst concurvity was modest (maximum smooth-pair value 0.42). Residual lag-1 ACF was 0.24 (CART), 0.11 (MD), 0.21 (Gaussian NB) and 0.32 (RF); Ljung-Box(12) p-values were 0.120, 0.489, 0.065 and 0.005, so residual dependence remains for RF. Rainfall at lag 0 was non-significant for CART, MD and RF (p = 0.230-0.541) but significant for Gaussian NB (p = 0.0011); the strongest lag was 2 months for all classifiers (CART p = 0.0015, MD p = 0.016, NB p < 0.001, RF p = 0.039). Seasonal anomaly correlations were small with precipitation (r = 0.16-0.20) and near zero with temperature for CART/MD/RF (r = -0.03 to -0.01), while NB showed r = -0.13 (p = 0.124).
+Diagnostics for the coverage-scaled fits: all smooth terms passed k.check (minimum p = 0.45). Worst concurvity was modest (0.42; maximum smooth-pair value 0.37). Residual lag-1 ACF was -0.08 (CART), -0.003 (MD), -0.05 (Gaussian NB) and -0.02 (RF); Ljung-Box(12) p-values were 0.265, 0.958, 0.957 and 0.562, so residual dependence was not significant. After coverage scaling, rainfall at lag 0 had the lowest AIC for all four classifiers (precipitation p < 0.001); in the raw series the strongest lag was 2 months (CART p = 0.0015, MD p = 0.016, NB p < 0.001, RF p = 0.039). Seasonal-anomaly correlations with precipitation were positive (r = 0.49-0.53, p < 0.001) and correlations with temperature were near zero (r = -0.11 to -0.05, p = 0.211-0.586).
 
-Table 4 was updated to the REML k = 10 fits; temperature remains the strongest term, precipitation is non-significant in raw data for CART/MD/RF and significant for Gaussian NB (p = 0.0011).
+Table 4 and Supplementary Figure S3 were updated to the coverage-scaled REML k = 10 fits. Temperature was significant and negative for all classifiers (F = 19.85-61.06, p < 0.001; EDF = 1.00-2.93) and precipitation terms were significant for all classifiers (F = 10.26-67.59, p < 0.001; EDF = 1.00-7.87). In the raw series, precipitation was non-significant for CART/MD/RF (p = 0.230-0.541) and significantly negative for Gaussian NB (p = 0.0011).
 
 **Changes:**
 
-- Added GAM settings, diagnostics and rainfall-lag results to Methods and Results.
-- Updated Table 4 to the REML k = 10 values (Gaussian NB row updated) and added Supplementary Table S5 (GAM diagnostics).
+- Added GAM settings, diagnostics and rainfall-lag results to Methods and Results, and updated them to the coverage-scaled fits.
+- Updated Table 4, Supplementary Table S5 and Supplementary Figure S3 to the coverage-scaled REML k = 10 fits (Gaussian NB row and diagnostics updated).
+- Updated the GAM analysis script `02-outputs/tables/Issue22_gam_diagnostics.R` to fit both raw and coverage-scaled series and export the model statistics and diagnostics.
 
-**Where:** Methods, p. 11; Results, pp. 18-20; Table 4, p. 20; Supplementary Table S5, p. 31
+**Where:** Results, pp. 20-21; Table 4, p. 21; Discussion, p. 24; Supplementary Table S5, p. 32; Supplementary Figure S3, p. 39
 
 **Status:** Resolved
 
@@ -772,11 +773,11 @@ We agree that observational regression and GAM results do not establish temperat
 
 **Changes:**
 
-- Replaced causal “driver/control” wording with “association/covariate” in the Abstract (p. 2), §2.1.2 (p. 8), §3.3 (pp. 20, 23), Supplementary Figure S5 caption (p. 40), §4.2.2 (p. 29) and §5 (pp. 31–32) (blue text).
+- Replaced causal “driver/control” wording with “association/covariate” in the Abstract (p. 2), §2.1.2 (p. 8), §3.3 (pp. 20, 23), Supplementary Figure S5 caption (p. 41), §4.2.2 (p. 29) and §5 (pp. 31–32) (blue text).
 - Renamed §4.2.2 to “Climate Sensitivity and Covariate Attribution” (blue text).
 - Added non-causality caveats in §3.3 and §4.2.2 naming seasonal effects, cloud contamination, antecedent rainfall, barrage/reservoir regulation, upstream inflows and urban water management as plausible alternatives (blue text).
 
-**Where:** Abstract, p. 2; §2.1.2, p. 8; §3.3, pp. 20 and 23; Supplementary Figure S5 caption, p. 40; §4.2.2, p. 29; §5, pp. 31–32
+**Where:** Abstract, p. 2; §2.1.2, p. 8; §3.3, pp. 20 and 23; Supplementary Figure S5 caption, p. 41; §4.2.2, p. 29; §5, pp. 31–32
 
 **Status:** Resolved
 
@@ -804,15 +805,15 @@ We agree that observational regression and GAM results do not establish temperat
 
 **Response:**
 
-We thank the reviewer for identifying this discrepancy. We re-checked the fitted linear coefficients and corrected §3.3 to match Supplementary Figure S5c: the temperature slopes range from −65.5 to −100.9 ha °C⁻¹ (not −0.60 to −1.05), and the precipitation slopes from −0.21 to −1.05 ha per mm month⁻¹. The figure itself was left unchanged because it already displays the correct values.
+We thank the reviewer for identifying this discrepancy. We re-checked the fitted linear coefficients and corrected §3.3 to match Supplementary Figure S5c. In the regenerated figure, based on the seed-42 monthly series, the temperature coefficients range from −154.7 to −291.4 ha °C⁻¹ (p < 0.001) and the precipitation coefficients from −1.99 to −0.02 ha per mm month⁻¹, all on the same plotted units as the text. The negative precipitation coefficients in the raw series became positive after coverage correction (Supplementary Table S2).
 
 **Changes:**
 
-- Corrected temperature coefficients in §3.3 from −0.60/−1.05 to −65.5 to −100.9 ha °C⁻¹ (blue text).
-- Corrected precipitation coefficients in §3.3 from −0.17/−1.00 to −0.21 to −1.05 ha per mm month⁻¹ (blue text).
-- Supplementary Figure S5 unchanged (already consistent with the corrected values).
+- Corrected temperature coefficients in §3.3 to −154.7 to −291.4 ha °C⁻¹ (blue text).
+- Corrected precipitation coefficients in §3.3 to −1.99 to −0.02 ha per mm month⁻¹ (blue text) and added the coverage-check results.
+- Regenerated Supplementary Figure S5 from the seed-42 series with the corrected coefficient units and values; precipitation robustness (ρ = 0.78) and temperature robustness (ρ = 2.91) are now shown.
 
-**Where:** §3.3, p. 21
+**Where:** §3.3, pp. 20-22; Supplementary Figure S5, p. 41
 
 **Status:** Resolved
 
@@ -1144,13 +1145,19 @@ Image/scene exclusion was rule-based and reproducible: Landsat-8 scenes with clo
 
 **Response:**
 
-> 
+We thank the reviewer for this suggestion. We regenerated the disagreement and consensus map figure from the seed-42 classifiers on the cloud-masked August 2020 composite and improved its readability. Each panel now has its own legend, and panel (a) includes a north arrow and a 10 km scale bar. Panel (d) is labelled "Classifier consensus score P(x)" and uses a three-class legend (dry consensus, classifier-dependent 0 < P < 1, and unanimous water). We also added two enlarged views of selected high-disagreement areas: region 1 in the eastern urban area and region 2 in the central riverfront area, each 0.05° × 0.05°. The boxes are marked on both maps (panels c and d), and the enlarged disagreement maps are shown in panels (e) and (f) with 2 km scale bars. The caption now describes all panels, the legends, the white cloud-masked areas and the enlarged views.
 
 **Changes:**
 
-- 
+- Replaced Figure 4 with a new version built from the seed-42 classifiers on the cloud-masked August 2020 composite.
+- Renamed panel (d) and its legend to "Classifier consensus score P(x)" with dry consensus, classifier-dependent (0 < P < 1) and unanimous water classes.
+- Added panel-specific legends, a north arrow and a 10 km scale bar in panel (a), and 2 km scale bars in the enlarged views.
+- Added enlarged high-disagreement views for region 1 (eastern urban area) and region 2 (central riverfront area), marked with boxes on panels (c) and (d).
+- Updated the Figure 4 caption and the Section 3.2 description to match the new panels, legends, colours and insets.
 
-**Where:** §____, p. ____, lines ____
+**Where:** Section 3.2, p. 17; Figure 4 and caption, p. 19
+
+**Status:** Resolved
 
 ---
 
