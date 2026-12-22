@@ -6293,6 +6293,6 @@
 <line x1='269.88' y1='542.55' x2='290.78' y2='542.55' style='stroke-width: 1.81; stroke: #FF1F1F; stroke-linecap: butt;' />
 <text x='296.23' y='545.13' style='font-size: 7.26px; font-family: "Roboto";'>Classifier decision boundary</text>
 <line x1='269.88' y1='561.26' x2='290.78' y2='561.26' style='stroke-width: 1.17; stroke-dasharray: 6.26,6.26; stroke-linecap: butt;' />
-<text x='296.23' y='563.83' style='font-size: 7.26px; font-family: "Roboto";'>Otsu MNDWI threshold (−0.091)</text>
+<text x='296.23' y='563.83' style='font-size: 7.26px; font-family: "Roboto";'>Otsu MNDWI threshold (−0.092)</text>
 </g>
 </svg>

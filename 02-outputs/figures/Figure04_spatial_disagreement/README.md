@@ -41,7 +41,7 @@ with “Stable water (4/4)” classes. The regenerated figure:
    centre 72.6094 E, 22.9830 N) and Region 2 (central riverfront area,
    centre 72.5494 E, 23.0630 N), each 0.05° × 0.05°, marked with boxes on
    panels (c) and (d).
-5. Adds a north arrow and 10 km scale bar to panel (a), and 2 km scale bars to
+5. Adds a north arrow and 5 km scale bar to panel (a), and 2 km scale bars to
    the enlarged views.
 6. Uses white for cloud-masked pixels and areas outside the AOI.
 
@@ -74,4 +74,4 @@ Rscript 02-outputs/figures/Figure04_spatial_disagreement/Figure04_spatial_disagr
 
 Outputs: `Figure04_spatial_disagreement.svg`, `.pdf`, `.png` in
 `02-outputs/figures/Figure04_spatial_disagreement/`; manuscript-folder copies are
-`03-writeup/202612_Revision/figures/fig6_spatial_disagreement.svg` and `.pdf`.
+`03-writeup/202612_Revision/figures/fig4_spatial_disagreement.pdf`.

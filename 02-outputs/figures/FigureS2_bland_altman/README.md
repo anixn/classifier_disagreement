@@ -51,4 +51,4 @@ Rscript 02-outputs/figures/FigureS2_bland_altman/FigureS2_bland_altman.R
 ```
 
 Outputs in `02-outputs/figures/FigureS2_bland_altman/`; manuscript copies are
-`03-writeup/202612_Revision/figures/figS2_bland_altman.svg` and `.pdf`.
+`03-writeup/202612_Revision/figures/figS2_bland_altman.pdf`.

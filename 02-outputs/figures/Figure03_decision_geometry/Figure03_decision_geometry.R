@@ -146,7 +146,7 @@ p_leg <- ggplot() +
            hjust = 0, vjust = 0.5, family = FONT, size = 2.55) +
   annotate("segment", x = 51, xend = 55.6, y = 0.55, yend = 0.55,
            colour = "black", linetype = "dashed", linewidth = 0.55) +
-  annotate("text", x = 56.8, y = 0.55, label = "Otsu MNDWI threshold (\u22120.091)",
+  annotate("text", x = 56.8, y = 0.55, label = "Otsu MNDWI threshold (\u22120.092)",
            hjust = 0, vjust = 0.5, family = FONT, size = 2.55) +
   theme(plot.margin = margin(0, 4, 2, 4))
 

@@ -142,13 +142,19 @@ block_labels <- do.call(rbind, lapply(split(pts, pts$block_num), function(d) {
 block_cols <- setNames(c("#1B9E77", "#D95F02", "#7570B3", "#E7298A", "#66A61E"),
                        block_levels)
 
+# 5 km scale bar, split into two 2.5 km segments
+km_per_deg_lon <- 111.32 * cos(23.03 * pi / 180)
+sb_x0 <- 72.456
+sb_x_half <- sb_x0 + 2.5 / km_per_deg_lon
+sb_x_end <- sb_x0 + 5 / km_per_deg_lon
+
 # ---------- panel (a): map ----------
 p_map <- ggplot() +
   geom_sf(data = city_boundary, fill = "grey98", colour = NA) +
   geom_polygon(data = hulls, aes(lon, lat, group = block_num, fill = block_lab),
                alpha = 0.11, colour = NA, show.legend = FALSE) +
   geom_point(data = pts, aes(lon, lat, colour = block_lab, shape = class_lab),
-             size = 1.9, stroke = 0.55, alpha = 0.95) +
+             size = 1.9, stroke = 0.55, alpha = 0.70) +
   geom_sf(data = city_boundary, fill = NA, colour = "grey15", linewidth = 0.6) +
   geom_label(data = block_labels,
              aes(lon, lat, label = block_lab, colour = block_lab),
@@ -163,7 +169,7 @@ p_map <- ggplot() +
     colour = guide_legend(title = "Spatial block", order = 1, nrow = 2, byrow = TRUE,
                           override.aes = list(shape = 16, size = 2.3, alpha = 1)),
     shape = guide_legend(title = "Reference point", order = 2, nrow = 2, byrow = TRUE,
-                         override.aes = list(colour = "grey25", size = 2.2))
+                         override.aes = list(colour = "grey25", size = 2.2, stroke = 0.55))
   ) +
   # north arrow (top-left, outside ward boundary)
   annotate("segment", x = 72.4535, xend = 72.4535, y = 23.122, yend = 23.135,
@@ -173,17 +179,15 @@ p_map <- ggplot() +
            fill = "black", colour = "black", linewidth = 0.15) +
   annotate("text", x = 72.4535, y = 23.1392, label = "N", family = FONT,
            fontface = "bold", size = 2.7, colour = "black", vjust = 0) +
-  # 10 km scale bar (bottom strip, outside ward boundary)
+  # 5 km scale bar (two 2.5 km segments) (bottom strip, outside ward boundary)
   annotate("rect",
-           xmin = c(72.456, 72.456 + 5 / (111.32 * cos(23.03 * pi / 180))),
-           xmax = c(72.456 + 5 / (111.32 * cos(23.03 * pi / 180)),
-                    72.456 + 10 / (111.32 * cos(23.03 * pi / 180))),
-           ymin = 22.8980, ymax = 22.9002,
-           fill = c("black", "white"), colour = "black", linewidth = 0.25) +
+           xmin = c(sb_x0, sb_x_half),
+           xmax = c(sb_x_half, sb_x_end),
+           ymin = 22.8972, ymax = 22.9012,
+           fill = c("black", "white"), colour = "black", linewidth = 0.3) +
   annotate("text",
-           x = c(72.456, 72.456 + 5 / (111.32 * cos(23.03 * pi / 180)),
-                 72.456 + 10 / (111.32 * cos(23.03 * pi / 180))),
-           y = 22.9025, label = c("0", "5", "10 km"), family = FONT,
+           x = c(sb_x0, sb_x_half, sb_x_end),
+           y = 22.9035, label = c("0", "2.5", "5 km"), family = FONT,
            size = 2.15, colour = "black", vjust = 0) +
   coord_sf(xlim = c(72.444, 72.706), ylim = c(22.895, 23.148), expand = FALSE,
            label_axes = "----") +
@@ -231,7 +235,7 @@ p_bar <- ggplot(bar_df, aes(x = OA, y = classifier, fill = scheme)) +
     legend.text = element_text(size = 8),
     legend.key.height = unit(0.32, "cm"),
     legend.key.width = unit(0.5, "cm"),
-    plot.margin = margin(2, 6, 4, 4)
+    plot.margin = margin(12, 6, 4, 4)
   )
 
 fig <- (p_map / p_bar) + plot_layout(heights = c(3.15, 1.0))

@@ -63,7 +63,7 @@ Exact values are in `fig3_data/slice_parameters.csv`.
 - Blue points: random sample (1,500) of pixels classified as water by each
   classifier (seed 42).
 - Bright red line: classifier decision boundary evaluated on the slice.
-- Black dashed line: Otsu MNDWI threshold (-0.091).
+- Black dashed line: Otsu MNDWI threshold (-0.092).
 
 ## Rerun
 
@@ -76,7 +76,7 @@ Rscript 02-outputs/figures/Figure03_decision_geometry/Figure03_decision_geometry
 
 Outputs: `Figure03_decision_geometry.svg`, `.pdf`, `.png` in
 `02-outputs/figures/Figure03_decision_geometry/`; copies for the manuscript folder are
-`03-writeup/202612_Revision/figures/fig5_decision_geometry.svg` and `.pdf`.
+`03-writeup/202612_Revision/figures/fig3_decision_geometry.pdf`.
 
 ## Caption wording when inserting the new SVG
 
@@ -89,7 +89,7 @@ Outputs: `Figure03_decision_geometry.svg`, `.pdf`, `.png` in
 > points show a random sample of 1,500 pixels classified as water by that
 > classifier. Bright red lines trace the decision boundary (no smoothing; MD
 > linear, NB conic/quadratic, CART axis-parallel staircase, RF piecewise
-> constant). The black dashed line marks the Otsu MNDWI threshold (-0.091),
+> constant). The black dashed line marks the Otsu MNDWI threshold (-0.092),
 > shown for visual comparison only. The slice fixes B2–B7 at the reflectance
 > values on the segment between the consensus water and non-water
 > class-conditional band means where the MD discriminant changes sign; it is a
