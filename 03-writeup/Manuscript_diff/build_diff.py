@@ -1,6 +1,6 @@
 import subprocess, os, re
 
-root = r'D:\Research\202503_Classifier_Disagreement'
+root = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 diffdir = os.path.join(root, '03-writeup', 'Manuscript_diff')
 oldsrc = os.path.join(root, '03-writeup', 'Manuscript_old', 'Deshmukh_2026_Classifier_Disagreement_old.tex')
 src = os.path.join(root, '03-writeup', '202612_Revision', 'main.tex')

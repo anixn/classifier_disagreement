@@ -76,7 +76,7 @@
   \apptocmd{\@title}{\par {\large #1 \par}}{}{}
 }
 \makeatother
-\subtitle{Manuscript, Machine Learning Classifier-Dependent Uncertainty
+\subtitle{Machine Learning Classifier-Dependent Uncertainty
 in Satellite-Based Urban Surface Water Monitoring and Hydrological
 Interpretation}
 \author{}
@@ -89,7 +89,11 @@ Interpretation}
 
 \begingroup\color{responseblue}
 
-We thank the editor and reviewers for their constructive comments and for the careful evaluation of our manuscript. We have now typeset the revised manuscript in LaTeX to improve the formatting and meet the Scientific Reports (Springer Nature) author guidelines. We prepared the previous version in Microsoft Word. We state the color coding here at the start only. Reviewer comments are in black, responses are in blue, and changes made in the manuscript are in green. Page and line numbers refer to the revised manuscript, which uses numbered section headings.
+We thank the editorial team and reviewers for their constructive comments and careful evaluation of our manuscript. We have typeset the revision in LaTeX to meet the Scientific Reports (Springer Nature) author guidelines. We prepared the previous version in Microsoft Word.
+
+We re-ran the analysis with a constant random seed of 42 for the classifier split and every later resampling step, and we report every seed in Methods so readers can reproduce the full workflow. We also refocused the manuscript on its central theme, classifier disagreement, and we added the sensitivity analyses the reviewers requested. These analyses cover cloud-cover thresholds, coverage rescaling, spatial-block validation, alternative annual aggregation, and climate-sensitivity checks. Following the reviewers' suggestion, we moved several supporting figures and tables to the Supplementary Information file.
+
+In this response, editor/reviewer comments appear in black, our replies in blue, and manuscript changes in green. Page and line numbers refer to the revised main manuscript, which has numbered section headings. Page numbers for Supplementary Tables and Figures refer to the separate Supplementary Information file.
 
 \endgroup
 
@@ -133,11 +137,11 @@ limitations retained.
   We kept the caution that we cannot separate reservoir/barrage operations, upstream inflows, urban water management and seasonal effects.
 \end{itemize}
 
-\textbf{Where.} Conclusion, pp.~27-28, lines 906-946; the Discussion, pp.~26-27, lines 861-905
+\textbf{Where.} Conclusion, pp.~27-28, lines 914-954; the Discussion, pp.~26-27, lines 869-913
 
 \endgroup
 
-\subsection{In-house Editor comment on map provenance}\label{in-house-editor-comment-map-provenance}
+\subsection{Editor's comment on map provenance}\label{in-house-editor-comment-map-provenance}
 
 \begin{quote}
 Please can you clarify how the maps in figure FIGURE NUMBER 1 and 6 were
@@ -169,10 +173,10 @@ URL to each figure caption. We created Figure 1 with QGIS 3.40.1-Bratislava (qgi
   Figure 1 caption (marked in the revised manuscript, p.~9).
 \item
   Added QGIS 3.40.4-Bratislava (qgis.org) provenance to the
-  Figure 4 caption (marked in the revised manuscript, p.~19).
+  Figure 4 caption (marked in the revised manuscript, p.~20).
 \end{itemize}
 
-\textbf{Where.} Figure 1 caption, p.~9; Figure 4 caption, p.~19
+\textbf{Where.} Figure 1 caption, p.~9; Figure 4 caption, p.~20
 
 \endgroup
 
@@ -236,7 +240,7 @@ Otsu is no longer used as a reference or as truth. Otsu now appears only as a vi
 \end{itemize}
 
 \textbf{Where.} Abstract, pp.~1-2, lines 17-36; Introduction, pp.~2-4,
-lines 40-157; Methods, pp.~5-12, lines 158-440; Results, pp.~12-23, lines 441-735; Discussion, pp.~23-27, lines 736-905; Conclusion, pp.~27-28, lines 906-946; Figure 3, p.~18
+lines 40-157; Methods, pp.~5-12, lines 158-445; Results, pp.~12-23, lines 446-741; Discussion, pp.~23-27, lines 742-913; Conclusion, pp.~27-28, lines 914-954; Figure 3, p.~18
 
 \endgroup
 
@@ -311,8 +315,8 @@ had positive but non-significant trends (Supplementary Table S7). The monthly-av
 \item
   Corrected the Methods description of masked-pixel handling and added
   the coverage-fraction, rescaling and threshold procedure (the
-  Classifier Implementation and Areal Extraction subsection, pp.~10-11,
-  lines 362-383).
+  Classifier Implementation and Areal Extraction subsection, p.~11,
+  lines 367-388).
 \item
   Added valid-area fraction and scenes-per-month rows to Table 2 and
   added the coverage results to the Results subsection Algorithmic
@@ -332,11 +336,11 @@ had positive but non-significant trends (Supplementary Table S7). The monthly-av
   seed-42 monthly series.
 \item
   Added the annual-averaging statement and annual-composite sensitivity
-  design to Methods (p.~11, lines 378-380).
+  design to Methods (p.~11, lines 383-385).
 \item
   Added the annual-composite results and qualifications to Discussion
-  (p.~24, lines 782-790), Abstract (p.~1, lines 24-28) and Conclusion
-  (p.~27, lines 916-917).
+  (p.~24, lines 789-797), Abstract (p.~1, lines 24-28) and Conclusion
+  (p.~27, lines 924-925).
 \item
   Added Supplementary Table S7 with annual-composite versus
   monthly-average means, ratios and Mann-Kendall results for all four
@@ -344,15 +348,15 @@ had positive but non-significant trends (Supplementary Table S7). The monthly-av
 \end{itemize}
 
 \textbf{Where.} The Classifier Implementation and Areal Extraction
-subsection, pp.~10-11, lines 362-383; the Algorithmic Divergence in
-Water Area Estimation subsection, pp.~14-15, lines 505-530; Table 2,
-p.~15; the Algorithmic Divergence in Water Area Estimation subsection,
-p.~16, lines 531-541; Table 3, p.~16; the Classifier-Specific Climate
-Fingerprints subsection, pp.~20-23, lines 613-735; Table 4, p.~21;
-Discussion, pp.~24-25, lines 767-843; Supplementary Table S2, p.~30;
-Supplementary Table S5, p.~31; Supplementary Figure S3, p.~35;
-Supplementary Figure S4, p.~35; Supplementary Figure S5, p.~36; Methods,
-p.~11, lines 378-380; Abstract, p.~1, lines 24-28; Discussion, p.~24, lines 782-790; Conclusion, p.~27, lines 916-917; Supplementary Table S7, p.~32
+subsection, p.~11, lines 367-388; the Algorithmic Divergence in
+Water Area Estimation subsection, pp.~14-15, lines 510-535; Table 2,
+p.~16; the Algorithmic Divergence in Water Area Estimation subsection,
+pp.~15-16, lines 536-546; Table 3, p.~16; the Classifier-Specific Climate
+Fingerprints subsection, pp.~19-23, lines 618-741; Table 4, p.~21;
+Discussion, pp.~24-26, lines 774-851; Supplementary Table S2, p.~8;
+Supplementary Table S5, p.~9; Supplementary Figure S3, p.~3;
+Supplementary Figure S4, p.~3; Supplementary Figure S5, p.~4; Methods,
+p.~11, lines 383-385; Abstract, p.~1, lines 24-28; Discussion, p.~24, lines 789-797; Conclusion, p.~27, lines 924-925; Supplementary Table S7, p.~10
 
 \endgroup
 
@@ -424,11 +428,10 @@ subsections.
 \end{itemize}
 
 \textbf{Where.} The Algorithmic Divergence in Water Area Estimation
-subsection, p.~12, lines 445-450; N/A - ensemble removed; see the
-Classifier Implementation and Areal Extraction subsection, p.~10, lines
-329-355; N/A - ensemble removed; four-classifier comparison in the
+subsection, pp.~12-13, lines 450-455; N/A - ensemble removed; see the
+Classifier Implementation and Areal Extraction subsection, p.~10, lines 334-360; N/A - ensemble removed; four-classifier comparison in the
 Theoretical Framework and Classifier Implementation subsections,
-pp.~5-11, lines 159-282 and 317-415
+pp.~5-8 and 10-12, lines 159-287 and 322-420
 
 \endgroup
 
@@ -564,16 +567,15 @@ Gaussian NB gives OA 95.00\%, Kappa 0.900 and confusion matrix {[}{[}28,
 \end{itemize}
 
 \textbf{Where.} The Classifier Implementation and Areal Extraction
-subsection, p.~10, lines 329-354; the Algorithmic Divergence in Water
-Area Estimation subsection, pp.~12-13, lines 456-490; Table 1, p.~14;
-Supplementary Table S1, p.~29; The Classifier Implementation and Areal
-Extraction subsection, pp.~9-10, lines 317-355; the Algorithmic
-Divergence in Water Area Estimation subsection, p.~13, lines 480-490;
-Supplementary Table S9, p.~33; Supplementary Figure S6, p.~37; The
-Classifier Implementation and Areal Extraction subsection, p.~11, lines
-384-394; The Classifier Implementation and Areal Extraction subsection,
-p.~11, lines 388-391; Table 1, p.~14; Results, pp.~12-23, lines 441-735;
-Discussion and Conclusion, pp.~23-28, lines 736-946
+subsection, p.~10, lines 334-359; the Algorithmic Divergence in Water
+Area Estimation subsection, p.~13, lines 461-495; Table 1, p.~14;
+Supplementary Table S1, p.~7; The Classifier Implementation and Areal
+Extraction subsection, p.~10, lines 322-360; the Algorithmic
+Divergence in Water Area Estimation subsection, p.~13, lines 485-495;
+Supplementary Table S9, p.~11; Supplementary Figure S6, p.~5; The
+Classifier Implementation and Areal Extraction subsection, p.~11, lines 389-399; The Classifier Implementation and Areal Extraction subsection,
+p.~11, lines 393-396; Table 1, p.~14; Results, pp.~12-23, lines 446-741;
+Discussion and Conclusion, pp.~23-28, lines 742-954
 
 \endgroup
 
@@ -641,8 +643,8 @@ units.
 
 We separated the two area quantities and corrected Eq. (6). Eq. (4) defines the symmetric-difference area \(\Delta A^{\mathrm{sym}}_{ab}(t)\) as the geographic area of pixels where two classifiers disagree, with units of \(\mathrm{m}^2/\mathrm{km}^2\). We added the net area difference \(\Delta A^{\mathrm{net}}_{ab}(t) = A_a(t) - A_b(t)\) (signed, ha); opposite errors can cancel in the net difference, so \(|\Delta A^{\mathrm{net}}_{ab}(t)|\) can be much smaller than \(\Delta A^{\mathrm{sym}}_{ab}(t)\). Eq. (4) and pixel disagreement maps use \(\Delta A^{\mathrm{sym}}_{ab}(t)\); monthly area comparisons and Bland-Altman analysis use \(\Delta A^{\mathrm{net}}_{ab}(t)\).
 
-We removed the ensemble subsection, Equations 10-11 and the XGBoost stacked ensemble, so the variance guarantee issue no longer applies. No equation about equal-weight averaging or ensemble
-variance remains in the manuscript. The GAM equation is now Eq. (10).
+We removed the ensemble subsection, the old Equations 10-11 and the XGBoost stacked ensemble, so the variance guarantee issue no longer applies. No equation about equal-weight averaging or ensemble
+variance remains in the manuscript. The GAM equation is now Eq. (12).
 
 \endgroup
 
@@ -688,21 +690,20 @@ variance remains in the manuscript. The GAM equation is now Eq. (10).
   net-area-difference definition and usage (the Decision Boundary
   Geometry and Areal Discrepancy subsection, pp.~6-7).
 \item
-  Removed the removed ensemble subsection, Equations 10-11 and the
+  Removed the removed ensemble subsection, the old Equations 10-11 and the
   ensemble text.
 \item
-  Renumbered the GAM equation to Eq. (10).
+  Renumbered the GAM equation to Eq. (12).
 \end{itemize}
 
 \textbf{Where.} The Decision Boundary Geometry and Areal Discrepancy
-subsection, p.~6, lines 216-230; Figure 3 caption, p.~18; The Decision
-Boundary Geometry and Areal Discrepancy subsection, pp.~6-7, lines
-197-243; the Classifier Implementation and Areal Extraction subsection,
-p.~10, lines 355-360; the Decision Boundaries and Spatial Disagreement
-in Feature Space subsection, pp.~16-17, lines 542-569; Figure 3, p.~18;
+subsection, p.~6, lines 217-231; Figure 3 caption, p.~18; The Decision
+Boundary Geometry and Areal Discrepancy subsection, pp.~6-7, lines 199-244; the Classifier Implementation and Areal Extraction subsection,
+p.~10, lines 360-365; the Decision Boundaries and Spatial Disagreement
+in Feature Space subsection, pp.~16-17, lines 547-574; Figure 3, p.~18;
 The Decision Boundary Geometry and Areal Discrepancy subsection,
-pp.~6-7, lines 207-243; Decision Boundary Geometry and Areal
-Discrepancy, pp.~6-7, lines 207-243; N/A - removed with the removed
+pp.~6-7, lines 209-244; Decision Boundary Geometry and Areal
+Discrepancy, pp.~6-7, lines 209-244; N/A - removed with the removed
 ensemble subsection
 
 \endgroup
@@ -775,13 +776,11 @@ consensus maps; there is no area-level ensemble.
   updated the Figure 4 caption.
 \end{itemize}
 
-\textbf{Where.} Propagation into Hydrological Metrics, pp.~7-8, lines 244-282; Results subsection Classifier-Specific Climate Fingerprints, p.~22, lines
-716-722; Discussion subsection Trend Detection and Vulnerability, p.~24, line 782;
-Supplementary Table S3, p.~31; Supplementary Figure S5, p.~36; The
-Propagation into Hydrological Metrics subsection, pp.~7-8, lines
-244-282; Figure 4 caption, p.~19; Discussion, p.~23, lines 755-764;
-Figure 4, p.~19; the Classifier Implementation and Areal Extraction
-subsection, pp.~10-11, lines 355-403
+\textbf{Where.} Propagation into Hydrological Metrics, pp.~7-8, lines 245-287; Results subsection Classifier-Specific Climate Fingerprints, p.~23, lines 722-728; Discussion subsection Trend Detection and Vulnerability, p.~24, line 789;
+Supplementary Table S3, p.~9; Supplementary Figure S5, p.~4; The
+Propagation into Hydrological Metrics subsection, pp.~7-8, lines 245-287; Figure 4 caption, p.~20; Discussion, p.~24, lines 761-771;
+Figure 4, p.~20; the Classifier Implementation and Areal Extraction
+subsection, pp.~10-11, lines 360-408
 
 \endgroup
 
@@ -886,8 +885,8 @@ We agree that our observational regression and GAM results do not establish temp
   Replaced causal ``driver/control'' wording with
   ``association/covariate'' in the Abstract (pp.~1-2), the Propagation
   into Hydrological Metrics subsection (p.~8), the Classifier-Specific
-  Climate Fingerprints subsection (pp.~20-23), Supplementary Figure S5
-  caption (p.~36), the Climate Sensitivity and Covariate Attribution
+  Climate Fingerprints subsection (pp.~19-23), Supplementary Figure S5
+  caption (p.~4), the Climate Sensitivity and Covariate Attribution
   subsection (p.~25) and the Conclusion (pp.~27-28) (marked in the revised manuscript).
 \item
   Renamed the Climate Sensitivity and Covariate Attribution subsection
@@ -901,12 +900,12 @@ We agree that our observational regression and GAM results do not establish temp
 \end{itemize}
 
 \textbf{Where.} The Methods subsection Validation and Trend Analysis,
-p.~12, lines 416-440; the Results subsection Algorithmic Divergence in
-Water Area Estimation, p.~16, lines 531-541; the Discussion subsection Trend Detection and Vulnerability, p.~24, lines 768-799; Supplementary Tables S3-S4, p.~31; The Results subsection Classifier-Specific Climate
-Fingerprints, pp.~20-23, lines 613-735; Table 4, p.~21; the Discussion subsection Climate Sensitivity and Covariate Attribution, p.~25, lines 817-843; Supplementary Table S5, p.~31; Supplementary Figure S3, p.~35;
+p.~12, lines 421-445; the Results subsection Algorithmic Divergence in
+Water Area Estimation, pp.~15-16, lines 536-546; the Discussion subsection Trend Detection and Vulnerability, pp.~24-25, lines 775-806; Supplementary Tables S3-S4, p.~9; The Results subsection Classifier-Specific Climate
+Fingerprints, pp.~19-23, lines 618-741; Table 4, p.~21; the Discussion subsection Climate Sensitivity and Covariate Attribution, pp.~25-26, lines 824-851; Supplementary Table S5, p.~9; Supplementary Figure S3, p.~3;
 Abstract, pp.~1-2, lines 28-36; the Propagation into Hydrological
-Metrics subsection, pp.~7-8, lines 244-282; the Classifier-Specific
-Climate Fingerprints subsection, pp.~20-23, lines 613-735; Supplementary Figure S5 caption, p.~36; the Climate Sensitivity and Covariate Attribution subsection, p.~25, lines 817-843; the Conclusion, pp.~27-28, lines 906-946
+Metrics subsection, pp.~7-8, lines 245-287; the Classifier-Specific
+Climate Fingerprints subsection, pp.~19-23, lines 618-741; Supplementary Figure S5 caption, p.~4; the Climate Sensitivity and Covariate Attribution subsection, pp.~25-26, lines 824-851; the Conclusion, pp.~27-28, lines 914-954
 
 \endgroup
 
@@ -978,9 +977,9 @@ CART-NB, CART-RF, MD-NB, MD-RF and NB-RF (all \(p < 0.05\) except
 CART-NB p = 0.202). The slopes of difference against pair mean were
 0.32, -0.11, 0.08, -0.42, -0.23 and 0.20. We report these values in the text and explain the magnitude-dependent pattern. We regenerated Supplementary Figure S2 from the seed-42 monthly water-area series using the same six-panel layout and figure size as the original; we report the bias and limits of agreement in Supplementary Table S6.
 
-We checked equation numbering and mathematical notation throughout. We now number the classifier-specific GAM in the Classifier-Specific Climate Fingerprints subsection as Eq. (10), number the earlier equations in Decision Boundary Geometry and Areal Discrepancy and Propagation into Hydrological Metrics sequentially (1--9), and restore the summation, integral, fraction and subscript operators in the typeset equations. We rechecked all in-text equation references against the numbered equations.
+We checked equation numbering and mathematical notation throughout. We now number the classifier-specific GAM in the Classifier-Specific Climate Fingerprints subsection as Eq. (12), number the earlier equations in Decision Boundary Geometry and Areal Discrepancy and Propagation into Hydrological Metrics sequentially (1--11), and restore the summation, integral, fraction and subscript operators in the typeset equations. We rechecked all in-text equation references against the numbered equations.
 
-We agree that the analysis code and derived data should be publicly available rather than available only on request. We are preparing a public repository with the analysis scripts, derived monthly water-area series, valid-area masks, sample metadata and the monthly exclusion log. We will insert the repository DOI in the response and in the Data availability statement before resubmission.
+We have deposited the analysis code and derived data in a public Zenodo repository at \url{https://doi.org/10.5281/zenodo.25557047}. The archive contains the Google Earth Engine and Python analysis scripts, derived monthly water-area series, monthly valid-area coverage data, sample metadata, spatial-validation data and the monthly exclusion log. We updated the Data availability statement in the manuscript to cite the repository DOI.
 
 \endgroup
 
@@ -1021,28 +1020,26 @@ We agree that the analysis code and derived data should be publicly available ra
   figure size.
 \item
   GAM formulation in the Classifier-Specific Climate Fingerprints
-  subsection numbered Eq. (10); sequential numbering of Eqs. (1)-(10)
-  verified (p.~20, line 626).
+  subsection numbered Eq. (12); sequential numbering of Eqs. (1)-(12)
+  verified (p.~19, line 620).
 \item
   Restored summation, integral, fraction and subscript notation in Eqs.
-  (1)--(10) in the LaTeX manuscript.
+  (1)--(12) in the LaTeX manuscript.
 \item
   Rechecked in-text equation cross-references.
 \item
-  Data availability statement to cite the public repository DOI (pending
-  deposit).
+  Updated the Data availability statement to cite the public repository DOI (\url{https://doi.org/10.5281/zenodo.25557047}).
 \item
-  Repository contents include analysis scripts, derived monthly water-area
-  series, masks, sample metadata and exclusion log.
+  Added a public Zenodo repository with analysis scripts, derived monthly water-area series, monthly valid-area coverage data, sample metadata, spatial-validation data and exclusion log.
 \end{itemize}
 
-\textbf{Where.} Figure 3 caption, p.~18; Supplementary Table S6, p.~31;
-Supplementary Figure S2, p.~34; The Classifier-Specific Climate
-Fingerprints subsection, pp.~22-23, lines 722-735; Supplementary Figure S5, p.~36; The Results subsection Algorithmic Divergence in Water Area
-Estimation, pp.~13-14, lines 491-504; the Discussion subsection Trend Detection and Vulnerability, pp.~24-25, lines 800-816; Supplementary Table S6, p.~31; Supplementary Figure S2, p.~34; Decision Boundary Geometry
+\textbf{Where.} Figure 3 caption, p.~18; Supplementary Table S6, p.~9;
+Supplementary Figure S2, p.~2; The Classifier-Specific Climate
+Fingerprints subsection, p.~23, lines 728-741; Supplementary Figure S5, p.~4; The Results subsection Algorithmic Divergence in Water Area
+Estimation, p.~14, lines 496-509; the Discussion subsection Trend Detection and Vulnerability, p.~25, lines 807-823; Supplementary Table S6, p.~9; Supplementary Figure S2, p.~2; Decision Boundary Geometry
 and Areal Discrepancy and Propagation into Hydrological Metrics,
-pp.~5-8, lines 167-282 (Eqs. 1-9); the Classifier-Specific Climate
-Fingerprints subsection, p.~20, line 626 (Eq. 10); Data availability (Declarations), p.~38, lines 957-962; repository DOI pending.
+pp.~5-8, lines 167-287 (Eqs. 1-11); the Classifier-Specific Climate
+Fingerprints subsection, p.~19, line 620 (Eq. 12); Data availability (Declarations), p.~28, lines 962-968; Zenodo DOI: \url{https://doi.org/10.5281/zenodo.25557047}.
 
 \endgroup
 
@@ -1072,7 +1069,7 @@ and cautious interpretation of hydrological proxies.)
 
 \textbf{Response.}
 
-We added and cited the three recommended publications in the Introduction (p.~3) and the Discussion subsection Comparative Context with Existing Literature (pp.~25-26), where they support the discussion. The evapotranspiration study for product-dependent trends
+We added and cited the three recommended publications in the Introduction (p.~3) and the Discussion subsection Comparative Context with Existing Literature (p.~26), where they support the discussion. The evapotranspiration study for product-dependent trends
 and the distinction between consistency and accuracy {[}47{]}, the
 flood-susceptibility study for spatial validation and comparison with
 parsimonious baselines {[}48{]}, and the wetland-connectivity study for
@@ -1089,20 +1086,26 @@ proxies {[}49{]}.
 \tightlist
 \item
   Added three references to the reference list and cited them in the
-  Introduction (p.~3, lines 113-118) and the Discussion subsection
-  Comparative Context with Existing Literature (marked in the revised manuscript, p.~26, lines 854-857). The added references are {[}47{]} Quayson et al., Water
+  Introduction (pp.~3-4, lines 113-118) and the Discussion subsection
+  Comparative Context with Existing Literature (marked in the revised manuscript, p.~26, lines 862-865). The added references are {[}47{]} Quayson et al., Water
   18, 1897 (2026); {[}48{]} Quayson et al., Hydrology 13, 268 (2026);
   {[}49{]} Quayson et al., Geomatics 6, 121 (2026).
 \item
-  The compiled reference list contains 57 cited entries (pp.~38-42).
+  The compiled reference list contains 57 cited entries (pp.~29-33).
 \end{itemize}
 
-\textbf{Where.} Introduction, p.~3, lines 113-118; the Comparative Context with Existing Literature subsection, pp.~25-26, lines 844-860;
-references {[}47{]}-{[}49{]}, p.~42, lines 1097-1106
+\textbf{Where.} Introduction, pp.~3-4, lines 113-118; the Comparative Context with Existing Literature subsection, p.~26, lines 852-868;
+references {[}47{]}-{[}49{]}, p.~32, lines 1103-1112
 
 \endgroup
 
 \section{Reviewer 2}\label{reviewer-2}
+
+\begingroup\color{responseblue}
+
+We combined each item in the summary report with its matching major and minor comment. This lets us answer the full point once and keep the replies consistent.
+
+\endgroup
 
 \subsection{General comments on typographical and grammatical corrections
 (items 1--4; Summary, Minor Corrections item
@@ -1154,16 +1157,16 @@ Area Estimation subsection (``Restrict the record\ldots'' changed to
 \begin{itemize}
 \tightlist
 \item
-  In the Algorithmic Divergence in Water Area Estimation subsection, we changed ``Restrict the record\ldots'' to ``Restricting the record\ldots'' (marked in the revised manuscript, p.~12, lines 450-451) and reworded the sentence noted for ``On other hand''.
+  In the Algorithmic Divergence in Water Area Estimation subsection, we changed ``Restrict the record\ldots'' to ``Restricting the record\ldots'' (marked in the revised manuscript, p.~13, lines 455-456) and reworded the sentence noted for ``On other hand''.
 \item
   Supplementary Figure S1 regenerated with corrected labels and
-  terminology (p.~34); caption corrected (marked in the revised manuscript, p.~34).
+  terminology (p.~2); caption corrected (marked in the revised manuscript, p.~2).
 \item
   We regenerated Figure 3 from the seed-42 models and removed the old ``Theoritical'' legend error (p.~18).
 \end{itemize}
 
 \textbf{Where.} The Algorithmic Divergence in Water Area Estimation
-subsection, p.~12, lines 450-451; Figure 3, p.~18; Supplementary Figure S1, p.~34
+subsection, p.~13, lines 455-456; Figure 3, p.~18; Supplementary Figure S1, p.~2
 
 \endgroup
 
@@ -1228,8 +1231,8 @@ We addressed the formatting points. We shortened the abstract to below the 200-w
   Confirmed numbered citations and reference count within the limit.
 \end{itemize}
 
-\textbf{Where.} Abstract, pp.~1-2, lines 17-36; Introduction, p.~3,
-lines 113-118; Supplementary Tables S1-S9, pp.~29-33; Supplementary Figures S1-S6, pp.~34-37; References, pp.~38-42, lines 967-1126
+\textbf{Where.} Abstract, pp.~1-2, lines 17-36; Introduction, pp.~3-4,
+lines 113-118; Supplementary Tables S1-S9, pp.~7-11; Supplementary Figures S1-S6, pp.~2-5; References, pp.~29-33, lines 974-1132
 
 \endgroup
 
@@ -1298,8 +1301,8 @@ training points. The results changed by less than 0.7 percentage points when we 
 \end{itemize}
 
 \textbf{Where.} The Classifier Implementation and Areal Extraction
-subsection, pp.~9-10, lines 317-355; the Algorithmic Divergence in Water
-Area Estimation subsection, p.~13, lines 480-490; Supplementary Table S9, p.~33; Supplementary Figure S6, p.~37
+subsection, p.~10, lines 322-360; the Algorithmic Divergence in Water
+Area Estimation subsection, p.~13, lines 485-495; Supplementary Table S9, p.~11; Supplementary Figure S6, p.~5
 
 \endgroup
 
@@ -1369,7 +1372,7 @@ Otsu is no longer used as a reference or as truth. Otsu now appears only as a vi
 \end{itemize}
 
 \textbf{Where.} Abstract, pp.~1-2, lines 17-36; Introduction, pp.~2-4,
-lines 40-157; Methods, pp.~5-12, lines 158-440; Results, pp.~12-23, lines 441-735; Discussion, pp.~23-27, lines 736-905; Conclusion, pp.~27-28, lines 906-946; Figure 3, p.~18
+lines 40-157; Methods, pp.~5-12, lines 158-445; Results, pp.~12-23, lines 446-741; Discussion, pp.~23-27, lines 742-913; Conclusion, pp.~27-28, lines 914-954; Figure 3, p.~18
 
 \endgroup
 
@@ -1415,8 +1418,7 @@ Disagreement in Feature Space.
 \end{itemize}
 
 \textbf{Where.} N/A - ensemble removed; trend analyses in the
-Algorithmic Divergence in Water Area Estimation subsection, p.~16, lines
-531-541
+Algorithmic Divergence in Water Area Estimation subsection, pp.~15-16, lines 536-546
 
 \endgroup
 
@@ -1442,7 +1444,7 @@ subscripts) across Sections 2.1.1--2.1.3.
 
 \textbf{Response.}
 
-We checked equation numbering and mathematical notation throughout. We now number the classifier-specific GAM in the Classifier-Specific Climate Fingerprints subsection as Eq. (10), number the earlier equations in Decision Boundary Geometry and Areal Discrepancy and Propagation into Hydrological Metrics sequentially (1--9), and restore the summation, integral, fraction and subscript operators in the typeset equations. We rechecked all in-text equation references against the numbered equations.
+We checked equation numbering and mathematical notation throughout. We now number the classifier-specific GAM in the Classifier-Specific Climate Fingerprints subsection as Eq. (12), number the earlier equations in Decision Boundary Geometry and Areal Discrepancy and Propagation into Hydrological Metrics sequentially (1--11), and restore the summation, integral, fraction and subscript operators in the typeset equations. We rechecked all in-text equation references against the numbered equations.
 
 \endgroup
 
@@ -1454,18 +1456,18 @@ We checked equation numbering and mathematical notation throughout. We now numbe
 \tightlist
 \item
   GAM formulation in the Classifier-Specific Climate Fingerprints
-  subsection numbered Eq. (10); sequential numbering of Eqs. (1)-(10)
-  verified (p.~20, line 626).
+  subsection numbered Eq. (12); sequential numbering of Eqs. (1)-(12)
+  verified (p.~19, line 620).
 \item
   Restored summation, integral, fraction and subscript notation in Eqs.
-  (1)--(10) in the LaTeX manuscript.
+  (1)--(12) in the LaTeX manuscript.
 \item
   Rechecked in-text equation cross-references.
 \end{itemize}
 
 \textbf{Where.} Decision Boundary Geometry and Areal Discrepancy and
-Propagation into Hydrological Metrics, pp.~5-8, lines 167-282 (Eqs.
-1-9); the Classifier-Specific Climate Fingerprints subsection, p.~20, line 626 (Eq. 10)
+Propagation into Hydrological Metrics, pp.~5-8, lines 167-287 (Eqs.
+1-11); the Classifier-Specific Climate Fingerprints subsection, p.~19, line 620 (Eq. 12)
 
 \endgroup
 
@@ -1534,7 +1536,7 @@ after coverage correction (Supplementary Table S2).
 \end{itemize}
 
 \textbf{Where.} The Classifier-Specific Climate Fingerprints subsection,
-pp.~22-23, lines 722-735; Supplementary Figure S5, p.~36
+p.~23, lines 728-741; Supplementary Figure S5, p.~4
 
 \endgroup
 
@@ -1615,8 +1617,8 @@ We now report the coverage-scaled GAM fits in Table 4, Supplementary Table S5 an
 \item
   Corrected the Methods description of masked-pixel handling and added
   the coverage-fraction, rescaling and threshold procedure (the
-  Classifier Implementation and Areal Extraction subsection, pp.~10-11,
-  lines 362-383).
+  Classifier Implementation and Areal Extraction subsection, p.~11,
+  lines 367-388).
 \item
   Added valid-area fraction and scenes-per-month rows to Table 2 and
   added the coverage results to the Results subsection Algorithmic
@@ -1637,14 +1639,14 @@ We now report the coverage-scaled GAM fits in Table 4, Supplementary Table S5 an
 \end{itemize}
 
 \textbf{Where.} The Classifier Implementation and Areal Extraction
-subsection, pp.~10-11, lines 362-383; the Algorithmic Divergence in
-Water Area Estimation subsection, pp.~14-15, lines 505-530; Table 2,
-p.~15; the Algorithmic Divergence in Water Area Estimation subsection,
-p.~16, lines 531-541; Table 3, p.~16; the Classifier-Specific Climate
-Fingerprints subsection, pp.~20-23, lines 613-735; Table 4, p.~21;
-Discussion, pp.~24-25, lines 767-843; Supplementary Table S2, p.~30;
-Supplementary Table S5, p.~31; Supplementary Figure S3, p.~35;
-Supplementary Figure S4, p.~35; Supplementary Figure S5, p.~36
+subsection, p.~11, lines 367-388; the Algorithmic Divergence in
+Water Area Estimation subsection, pp.~14-15, lines 510-535; Table 2,
+p.~16; the Algorithmic Divergence in Water Area Estimation subsection,
+pp.~15-16, lines 536-546; Table 3, p.~16; the Classifier-Specific Climate
+Fingerprints subsection, pp.~19-23, lines 618-741; Table 4, p.~21;
+Discussion, pp.~24-26, lines 774-851; Supplementary Table S2, p.~8;
+Supplementary Table S5, p.~9; Supplementary Figure S3, p.~3;
+Supplementary Figure S4, p.~3; Supplementary Figure S5, p.~4
 
 \endgroup
 
@@ -1681,7 +1683,7 @@ We added a paragraph to the Discussion explaining why we did not include U-Net/C
   (marked in the revised manuscript, p.~26).
 \end{itemize}
 
-\textbf{Where.} The Future Research Directions subsection, p.~26, lines 867-879
+\textbf{Where.} The Future Research Directions subsection, p.~26, lines 875-887
 
 \endgroup
 
@@ -1720,7 +1722,7 @@ We added recent and more critical literature to the Introduction. The revised te
   references added earlier.
 \end{itemize}
 
-\textbf{Where.} The Introduction, p.~3, lines 113-118
+\textbf{Where.} The Introduction, pp.~3-4, lines 113-118
 
 \endgroup
 
@@ -1740,7 +1742,7 @@ available only upon request.
 
 \textbf{Response.}
 
-We agree that the analysis code and derived data should be publicly available rather than available only on request. We are preparing a public repository with the analysis scripts, derived monthly water-area series, valid-area masks, sample metadata and the monthly exclusion log. We will insert the repository DOI in the response and in the Data availability statement before resubmission.
+We have deposited the analysis code and derived data in a public Zenodo repository at \url{https://doi.org/10.5281/zenodo.25557047}. The archive contains the Google Earth Engine and Python analysis scripts, derived monthly water-area series, monthly valid-area coverage data, sample metadata, spatial-validation data and the monthly exclusion log. We updated the Data availability statement in the manuscript to cite the repository DOI.
 
 \endgroup
 
@@ -1751,15 +1753,13 @@ We agree that the analysis code and derived data should be publicly available ra
 \begin{itemize}
 \tightlist
 \item
-  Data availability statement to cite the public repository DOI (pending
-  deposit).
+  Updated the Data availability statement to cite the public repository DOI (\url{https://doi.org/10.5281/zenodo.25557047}).
 \item
-  Repository contents include analysis scripts, derived monthly water-area
-  series, masks, sample metadata and exclusion log.
+  Added a public Zenodo repository with analysis scripts, derived monthly water-area series, monthly valid-area coverage data, sample metadata, spatial-validation data and exclusion log.
 \end{itemize}
 
-\textbf{Where.} Data availability (Declarations), p.~38, lines 957-962;
-repository DOI pending.
+\textbf{Where.} Data availability (Declarations), p.~28, lines 962-968;
+Zenodo DOI: \url{https://doi.org/10.5281/zenodo.25557047}.
 
 \endgroup
 
@@ -1801,7 +1801,7 @@ We added recent and more critical literature to the Introduction. The revised te
   references added earlier.
 \end{itemize}
 
-\textbf{Where.} The Introduction, p.~3, lines 113-118
+\textbf{Where.} The Introduction, pp.~3-4, lines 113-118
 
 \endgroup
 
@@ -1839,8 +1839,7 @@ axis-parallel staircase, and Random Forest as a piecewise-constant ensemble boun
 \tightlist
 \item
   Kept and cite the paragraph at the end of the Introduction motivating
-  the four classifiers by decision-boundary geometry (p.~4, lines
-  148-155, marked in the revised manuscript).
+  the four classifiers by decision-boundary geometry (p.~4, lines 148-155, marked in the revised manuscript).
 \item
   Removed all XGBoost and ensemble rationale, sections, figures and
   claims.
@@ -1914,8 +1913,8 @@ We now report the coverage-scaled GAM fits in Table 4, Supplementary Table S5 an
 \item
   Corrected the Methods description of masked-pixel handling and added
   the coverage-fraction, rescaling and threshold procedure (the
-  Classifier Implementation and Areal Extraction subsection, pp.~10-11,
-  lines 362-383).
+  Classifier Implementation and Areal Extraction subsection, p.~11,
+  lines 367-388).
 \item
   Added valid-area fraction and scenes-per-month rows to Table 2 and
   added the coverage results to the Results subsection Algorithmic
@@ -1936,14 +1935,14 @@ We now report the coverage-scaled GAM fits in Table 4, Supplementary Table S5 an
 \end{itemize}
 
 \textbf{Where.} The Classifier Implementation and Areal Extraction
-subsection, pp.~10-11, lines 362-383; the Algorithmic Divergence in
-Water Area Estimation subsection, pp.~14-15, lines 505-530; Table 2,
-p.~15; the Algorithmic Divergence in Water Area Estimation subsection,
-p.~16, lines 531-541; Table 3, p.~16; the Classifier-Specific Climate
-Fingerprints subsection, pp.~20-23, lines 613-735; Table 4, p.~21;
-Discussion, pp.~24-25, lines 767-843; Supplementary Table S2, p.~30;
-Supplementary Table S5, p.~31; Supplementary Figure S3, p.~35;
-Supplementary Figure S4, p.~35; Supplementary Figure S5, p.~36
+subsection, p.~11, lines 367-388; the Algorithmic Divergence in
+Water Area Estimation subsection, pp.~14-15, lines 510-535; Table 2,
+p.~16; the Algorithmic Divergence in Water Area Estimation subsection,
+pp.~15-16, lines 536-546; Table 3, p.~16; the Classifier-Specific Climate
+Fingerprints subsection, pp.~19-23, lines 618-741; Table 4, p.~21;
+Discussion, pp.~24-26, lines 774-851; Supplementary Table S2, p.~8;
+Supplementary Table S5, p.~9; Supplementary Figure S3, p.~3;
+Supplementary Figure S4, p.~3; Supplementary Figure S5, p.~4
 
 \endgroup
 
@@ -2002,7 +2001,7 @@ Abstract, Introduction, Discussion and Conclusion. The paper now focuses on our 
 \end{itemize}
 
 \textbf{Where.} Abstract, pp.~1-2, lines 17-36; Introduction, pp.~2-4,
-lines 40-157; Methods, pp.~5-12, lines 158-440; Results, pp.~12-23, lines 441-735; Discussion, pp.~23-27, lines 736-905; Conclusion, pp.~27-28, lines 906-946; Figure 3, p.~18
+lines 40-157; Methods, pp.~5-12, lines 158-445; Results, pp.~12-23, lines 446-741; Discussion, pp.~23-27, lines 742-913; Conclusion, pp.~27-28, lines 914-954; Figure 3, p.~18
 
 \endgroup
 
@@ -2046,7 +2045,7 @@ subsections.
 
 \textbf{Where.} N/A - ensemble removed; four-classifier comparison in
 the Theoretical Framework and Classifier Implementation subsections,
-pp.~5-11, lines 159-282 and 317-415
+pp.~5-8 and 10-12, lines 159-287 and 322-420
 
 \endgroup
 
@@ -2092,8 +2091,7 @@ series are study outcomes, not predictors in a combined model.
 \end{itemize}
 
 \textbf{Where.} N/A - ensemble removed; four-classifier design in the
-Classifier Implementation and Areal Extraction subsection, p.~10, lines
-329-362
+Classifier Implementation and Areal Extraction subsection, pp.~10-11, lines 334-367
 
 \endgroup
 
@@ -2153,7 +2151,7 @@ Otsu is no longer used as a reference or as truth. Otsu now appears only as a vi
 \end{itemize}
 
 \textbf{Where.} Abstract, pp.~1-2, lines 17-36; Introduction, pp.~2-4,
-lines 40-157; Methods, pp.~5-12, lines 158-440; Results, pp.~12-23, lines 441-735; Discussion, pp.~23-27, lines 736-905; Conclusion, pp.~27-28, lines 906-946; Figure 3, p.~18
+lines 40-157; Methods, pp.~5-12, lines 158-445; Results, pp.~12-23, lines 446-741; Discussion, pp.~23-27, lines 742-913; Conclusion, pp.~27-28, lines 914-954; Figure 3, p.~18
 
 \endgroup
 
@@ -2196,7 +2194,7 @@ We removed the XGBoost stacked ensemble and the entire ensemble evaluation from 
 \end{itemize}
 
 \textbf{Where.} N/A - ensemble removed; see the Classifier
-Implementation and Areal Extraction subsection, p.~10, lines 329-355
+Implementation and Areal Extraction subsection, p.~10, lines 334-360
 
 \endgroup
 
@@ -2233,8 +2231,8 @@ We agree that our observational regression and GAM results do not establish temp
   Replaced causal ``driver/control'' wording with
   ``association/covariate'' in the Abstract (pp.~1-2), the Propagation
   into Hydrological Metrics subsection (p.~8), the Classifier-Specific
-  Climate Fingerprints subsection (pp.~20-23), Supplementary Figure S5
-  caption (p.~36), the Climate Sensitivity and Covariate Attribution
+  Climate Fingerprints subsection (pp.~19-23), Supplementary Figure S5
+  caption (p.~4), the Climate Sensitivity and Covariate Attribution
   subsection (p.~25) and the Conclusion (pp.~27-28) (marked in the revised manuscript).
 \item
   Renamed the Climate Sensitivity and Covariate Attribution subsection
@@ -2248,8 +2246,8 @@ We agree that our observational regression and GAM results do not establish temp
 \end{itemize}
 
 \textbf{Where.} Abstract, pp.~1-2, lines 28-36; the Propagation into
-Hydrological Metrics subsection, pp.~7-8, lines 244-282; the
-Classifier-Specific Climate Fingerprints subsection, pp.~20-23, lines 613-735; Supplementary Figure S5 caption, p.~36; the Climate Sensitivity and Covariate Attribution subsection, p.~25, lines 817-843; the Conclusion, pp.~27-28, lines 906-946
+Hydrological Metrics subsection, pp.~7-8, lines 245-287; the
+Classifier-Specific Climate Fingerprints subsection, pp.~19-23, lines 618-741; Supplementary Figure S5 caption, p.~4; the Climate Sensitivity and Covariate Attribution subsection, pp.~25-26, lines 824-851; the Conclusion, pp.~27-28, lines 914-954
 
 \endgroup
 
@@ -2315,8 +2313,8 @@ significantly from each other (MD-NB +28.8, -21.5 to 68.5; MD-RF -31.4,
 \end{itemize}
 
 \textbf{Where.} The Methods subsection Validation and Trend Analysis,
-p.~12, lines 416-440; the Results subsection Algorithmic Divergence in
-Water Area Estimation, p.~16, lines 531-541; the Discussion subsection Trend Detection and Vulnerability, p.~24, lines 768-799; Supplementary Tables S3-S4, p.~31
+p.~12, lines 421-445; the Results subsection Algorithmic Divergence in
+Water Area Estimation, pp.~15-16, lines 536-546; the Discussion subsection Trend Detection and Vulnerability, pp.~24-25, lines 775-806; Supplementary Tables S3-S4, p.~9
 
 \endgroup
 
@@ -2362,7 +2360,7 @@ The manuscript now states clearly that this score measures agreement among class
 \end{itemize}
 
 \textbf{Where.} The Propagation into Hydrological Metrics subsection,
-pp.~7-8, lines 244-282; Figure 4 caption, p.~19; Discussion, p.~23, lines 755-764
+pp.~7-8, lines 245-287; Figure 4 caption, p.~20; Discussion, p.~24, lines 761-771
 
 \endgroup
 
@@ -2402,7 +2400,7 @@ masking; Collection 2 reflectance scaling (multiplicative factor
 \end{itemize}
 
 \textbf{Where.} The Study Area and Data Pre-processing subsection,
-pp.~8-9, lines 301-316
+p.~9, lines 306-321
 
 \endgroup
 
@@ -2438,15 +2436,15 @@ Our main conclusions are therefore not sensitive to the 70\% choice.
 \tightlist
 \item
   Added the threshold justification and sensitivity design to Methods
-  (p.~11, lines 380-383).
+  (p.~11, lines 385-388).
 \item
   Added the 50\%-90\% sensitivity results to the Discussion (p.~24,
-  lines 782-790); added Supplementary Table S8 with mean water areas for
+  lines 789-797); added Supplementary Table S8 with mean water areas for
   all four classifiers, valid fractions, accuracy ranges and annual
   trend p-value ranges across thresholds.
 \end{itemize}
 
-\textbf{Where.} Methods, p.~11, lines 380-383; Discussion, p.~24, lines 782-790; Supplementary Table S8, p.~32
+\textbf{Where.} Methods, p.~11, lines 385-388; Discussion, p.~24, lines 789-797; Supplementary Table S8, p.~10
 
 \endgroup
 
@@ -2490,11 +2488,11 @@ filter).
   Added the reference-point generation, visual checking and
   local-knowledge description to the Classifier Implementation and Areal
   Extraction subsection (marked in the revised manuscript,
-  pp.~9-10, lines 317-328).
+  p.~10, lines 322-333).
 \end{itemize}
 
 \textbf{Where.} The Classifier Implementation and Areal Extraction
-subsection, pp.~9-10, lines 317-328
+subsection, p.~10, lines 322-333
 
 \endgroup
 
@@ -2528,19 +2526,18 @@ had positive but non-significant trends (Supplementary Table S7). The monthly-av
 \tightlist
 \item
   Added the annual-averaging statement and annual-composite sensitivity
-  design to Methods (p.~11, lines 378-380).
+  design to Methods (p.~11, lines 383-385).
 \item
   Added the annual-composite results and qualifications to Discussion
-  (p.~24, lines 782-790), Abstract (p.~1, lines 24-28) and Conclusion
-  (p.~27, lines 916-917).
+  (p.~24, lines 789-797), Abstract (p.~1, lines 24-28) and Conclusion
+  (p.~27, lines 924-925).
 \item
   Added Supplementary Table S7 with annual-composite versus
   monthly-average means, ratios and Mann-Kendall results for all four
   classifiers including Gaussian NB.
 \end{itemize}
 
-\textbf{Where.} Methods, p.~11, lines 378-380; Abstract, p.~1, lines
-24-28; Discussion, p.~24, lines 782-790; Conclusion, p.~27, lines 916-917; Supplementary Table S7, p.~32
+\textbf{Where.} Methods, p.~11, lines 383-385; Abstract, p.~1, lines 24-28; Discussion, p.~24, lines 789-797; Conclusion, p.~27, lines 924-925; Supplementary Table S7, p.~10
 
 \endgroup
 
@@ -2587,7 +2584,7 @@ same 135 months and does not depend on a 34/82-month split.
 \end{itemize}
 
 \textbf{Where.} The Algorithmic Divergence in Water Area Estimation
-subsection, p.~12, lines 445-450
+subsection, pp.~12-13, lines 450-455
 
 \endgroup
 
@@ -2646,9 +2643,9 @@ Supplementary Table S1 gives the full metrics for both classes. The old
 \end{itemize}
 
 \textbf{Where.} The Classifier Implementation and Areal Extraction
-subsection, p.~10, lines 329-354; the Algorithmic Divergence in Water
-Area Estimation subsection, pp.~12-13, lines 456-490; Table 1, p.~14;
-Supplementary Table S1, p.~29
+subsection, p.~10, lines 334-359; the Algorithmic Divergence in Water
+Area Estimation subsection, p.~13, lines 461-495; Table 1, p.~14;
+Supplementary Table S1, p.~7
 
 \endgroup
 
@@ -2717,7 +2714,7 @@ CART-NB p = 0.202). The slopes of difference against pair mean were
 \end{itemize}
 
 \textbf{Where.} The Results subsection Algorithmic Divergence in Water
-Area Estimation, pp.~13-14, lines 491-504; the Discussion subsection Trend Detection and Vulnerability, pp.~24-25, lines 800-816; Supplementary Table S6, p.~31; Supplementary Figure S2, p.~34
+Area Estimation, p.~14, lines 496-509; the Discussion subsection Trend Detection and Vulnerability, p.~25, lines 807-823; Supplementary Table S6, p.~9; Supplementary Figure S2, p.~2
 
 \endgroup
 
@@ -2771,8 +2768,8 @@ the white cloud-masked areas and the enlarged views.
 \end{itemize}
 
 \textbf{Where.} The Decision Boundaries and Spatial Disagreement in
-Feature Space subsection, p.~17, lines 582-601; Figure 4 and caption,
-p.~19
+Feature Space subsection, pp.~17-19, lines 587-606; Figure 4 and caption,
+p.~20
 
 \endgroup
 
@@ -2809,9 +2806,8 @@ Equation (6) now uses only observed quantities, namely \(V_{\mathrm{trend}} = \s
   classifiers.
 \end{itemize}
 
-\textbf{Where.} Propagation into Hydrological Metrics, pp.~7-8, lines 244-282; Results subsection Classifier-Specific Climate Fingerprints, p.~22, lines
-716-722; Discussion subsection Trend Detection and Vulnerability, p.~24, line 782;
-Supplementary Table S3, p.~31; Supplementary Figure S5, p.~36
+\textbf{Where.} Propagation into Hydrological Metrics, pp.~7-8, lines 245-287; Results subsection Classifier-Specific Climate Fingerprints, p.~23, lines 722-728; Discussion subsection Trend Detection and Vulnerability, p.~24, line 789;
+Supplementary Table S3, p.~9; Supplementary Figure S5, p.~4
 
 \endgroup
 
@@ -2882,7 +2878,7 @@ with numberOfTrees = 100, minLeafPopulation = 15 and seed = 42. We now fit a Gau
 \end{itemize}
 
 \textbf{Where.} The Classifier Implementation and Areal Extraction
-subsection, p.~11, lines 384-394
+subsection, p.~11, lines 389-399
 
 \endgroup
 
@@ -2900,7 +2896,7 @@ number has already been used on Page 7.
 
 \textbf{Response.}
 
-We checked equation numbering and mathematical notation throughout. We now number the classifier-specific GAM in the Classifier-Specific Climate Fingerprints subsection as Eq. (10), number the earlier equations in Decision Boundary Geometry and Areal Discrepancy and Propagation into Hydrological Metrics sequentially (1--9), and restore the summation, integral, fraction and subscript operators in the typeset equations. We rechecked all in-text equation references against the numbered equations.
+We checked equation numbering and mathematical notation throughout. We now number the classifier-specific GAM in the Classifier-Specific Climate Fingerprints subsection as Eq. (12), number the earlier equations in Decision Boundary Geometry and Areal Discrepancy and Propagation into Hydrological Metrics sequentially (1--11), and restore the summation, integral, fraction and subscript operators in the typeset equations. We rechecked all in-text equation references against the numbered equations.
 
 \endgroup
 
@@ -2912,18 +2908,18 @@ We checked equation numbering and mathematical notation throughout. We now numbe
 \tightlist
 \item
   GAM formulation in the Classifier-Specific Climate Fingerprints
-  subsection numbered Eq. (10); sequential numbering of Eqs. (1)-(10)
-  verified (p.~20, line 626).
+  subsection numbered Eq. (12); sequential numbering of Eqs. (1)-(12)
+  verified (p.~19, line 620).
 \item
   Restored summation, integral, fraction and subscript notation in Eqs.
-  (1)--(10) in the LaTeX manuscript.
+  (1)--(12) in the LaTeX manuscript.
 \item
   Rechecked in-text equation cross-references.
 \end{itemize}
 
 \textbf{Where.} Decision Boundary Geometry and Areal Discrepancy and
-Propagation into Hydrological Metrics, pp.~5-8, lines 167-282 (Eqs.
-1-9); the Classifier-Specific Climate Fingerprints subsection, p.~20, line 626 (Eq. 10)
+Propagation into Hydrological Metrics, pp.~5-8, lines 167-287 (Eqs.
+1-11); the Classifier-Specific Climate Fingerprints subsection, p.~19, line 620 (Eq. 12)
 
 \endgroup
 
@@ -2965,7 +2961,7 @@ limitations retained.
   We kept the caution that we cannot separate reservoir/barrage operations, upstream inflows, urban water management and seasonal effects.
 \end{itemize}
 
-\textbf{Where.} Conclusion, pp.~27-28, lines 906-946; the Discussion, pp.~26-27, lines 861-905
+\textbf{Where.} Conclusion, pp.~27-28, lines 914-954; the Discussion, pp.~26-27, lines 869-913
 
 \endgroup
 
